@@ -175,10 +175,10 @@ en:{connections:'Connections',h1:'One place to start your resilience program.',
  svgDocs:'Your documents',svgAnalyze:'analyze',svgB1:'Business',svgB2:'processes',svgT1:'Technology',svgT2:'assets',svgA1:'Applications',svgA2:'and data',
  howTitle:'Each analysis builds on the one before it.',
  howLead:'The API reads what the company already has. The BIA decides what matters. The technology and application analyses check whether the systems underneath can meet those targets.',
- note:'Each module opens with <code>?org=&lt;company ID&gt;&amp;org_name=&lt;company name&gt;&amp;lang=&lt;language&gt;</code>, as the shared data spec sets out. Addresses and the company ID are kept in this browser only. Module status reflects whether an address is set, not whether the system is online.',
+ note:'Each module opens with <code>?org=&lt;company ID&gt;&amp;org_name=&lt;company name&gt;&amp;lang=&lt;language&gt;</code>, as the shared data spec sets out. Addresses you change and the company ID are kept in this browser only. The status badge checks each module’s <code>/health</code> address when this page opens; a module on a free hosting plan can take up to a minute to wake up.',
  idHelp:'Sent to every module as <code>org</code>. Keep the generated one, or paste the ID a module already uses for this company.',
  footer:'Pilot Resilience Suite · prototype',cancel:'Cancel',save:'Save',
- soon:'Coming soon',on:'Connected',off:'Not set up',setAddr:'Set address',
+ soon:'Coming soon',checking:'Checking…',online:'Online',offline:'Offline',off:'Not set up',setAddr:'Set address',
  addrHelp:'Web address of this system',addrLater:'Leave empty until this module exists',
  mods:{
   api:{step:'Step 0 · optional',name:'Install Pilot Resilience API',short:'Pilot Resilience API',desc:'Connect to your company documents (policies, plans, process maps, contracts) and let the API pre-fill the analyses below.',cta:'Connect API',chain:'Reads existing documents and extracts processes, owners, systems and vendors.'},
@@ -192,10 +192,10 @@ pt:{connections:'Conexões',h1:'Um só lugar para começar seu programa de resil
  svgDocs:'Seus documentos',svgAnalyze:'analisar',svgB1:'Processos',svgB2:'de negócio',svgT1:'Ativos de',svgT2:'tecnologia',svgA1:'Aplicações',svgA2:'e dados',
  howTitle:'Cada análise se apoia na anterior.',
  howLead:'A API lê o que a empresa já tem. A BIA define o que importa. As análises de tecnologia e de aplicações verificam se os sistemas por trás conseguem cumprir essas metas.',
- note:'Cada módulo abre com <code>?org=&lt;ID da empresa&gt;&amp;org_name=&lt;nome da empresa&gt;&amp;lang=&lt;idioma&gt;</code>, conforme a especificação de dados compartilhados. Os endereços e o ID da empresa ficam guardados apenas neste navegador. O status do módulo indica se há um endereço definido, não se o sistema está no ar.',
+ note:'Cada módulo abre com <code>?org=&lt;ID da empresa&gt;&amp;org_name=&lt;nome da empresa&gt;&amp;lang=&lt;idioma&gt;</code>, conforme a especificação de dados compartilhados. Os endereços que você alterar e o ID da empresa ficam guardados apenas neste navegador. O selo de status consulta o endereço <code>/health</code> de cada módulo quando esta página abre; um módulo em plano de hospedagem gratuito pode levar até um minuto para acordar.',
  idHelp:'Enviado a todos os módulos como <code>org</code>. Mantenha o ID gerado ou cole o ID que um módulo já usa para esta empresa.',
  footer:'Pilot Resilience Suite · protótipo',cancel:'Cancelar',save:'Salvar',
- soon:'Em breve',on:'Conectado',off:'Não configurado',setAddr:'Definir endereço',
+ soon:'Em breve',checking:'Verificando…',online:'No ar',offline:'Fora do ar',off:'Não configurado',setAddr:'Definir endereço',
  addrHelp:'Endereço web deste sistema',addrLater:'Deixe em branco até este módulo existir',
  mods:{
   api:{step:'Etapa 0 · opcional',name:'Instalar a Pilot Resilience API',short:'Pilot Resilience API',desc:'Conecte os documentos da sua empresa (políticas, planos, mapas de processos, contratos) e deixe a API pré-preencher as análises abaixo.',cta:'Conectar API',chain:'Lê os documentos existentes e extrai processos, responsáveis, sistemas e fornecedores.'},
@@ -209,10 +209,10 @@ es:{connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resil
  svgDocs:'Sus documentos',svgAnalyze:'analizar',svgB1:'Procesos',svgB2:'de negocio',svgT1:'Activos',svgT2:'tecnológicos',svgA1:'Aplicaciones',svgA2:'y datos',
  howTitle:'Cada análisis se apoya en el anterior.',
  howLead:'La API lee lo que la empresa ya tiene. El BIA define lo que importa. Los análisis de tecnología y de aplicaciones verifican si los sistemas que los sostienen pueden cumplir esas metas.',
- note:'Cada módulo se abre con <code>?org=&lt;ID de la empresa&gt;&amp;org_name=&lt;nombre de la empresa&gt;&amp;lang=&lt;idioma&gt;</code>, según la especificación de datos compartidos. Las direcciones y el ID de la empresa se guardan solo en este navegador. El estado del módulo indica si hay una dirección definida, no si el sistema está en línea.',
+ note:'Cada módulo se abre con <code>?org=&lt;ID de la empresa&gt;&amp;org_name=&lt;nombre de la empresa&gt;&amp;lang=&lt;idioma&gt;</code>, según la especificación de datos compartidos. Las direcciones que cambie y el ID de la empresa se guardan solo en este navegador. La insignia de estado consulta la dirección <code>/health</code> de cada módulo al abrir esta página; un módulo en un plan de alojamiento gratuito puede tardar hasta un minuto en activarse.',
  idHelp:'Se envía a todos los módulos como <code>org</code>. Mantenga el ID generado o pegue el ID que un módulo ya usa para esta empresa.',
  footer:'Pilot Resilience Suite · prototipo',cancel:'Cancelar',save:'Guardar',
- soon:'Próximamente',on:'Conectado',off:'No configurado',setAddr:'Definir dirección',
+ soon:'Próximamente',checking:'Verificando…',online:'En línea',offline:'Fuera de línea',off:'No configurado',setAddr:'Definir dirección',
  addrHelp:'Dirección web de este sistema',addrLater:'Déjelo vacío hasta que este módulo exista',
  mods:{
   api:{step:'Paso 0 · opcional',name:'Instalar Pilot Resilience API',short:'Pilot Resilience API',desc:'Conecte los documentos de su empresa (políticas, planes, mapas de procesos, contratos) y deje que la API complete de antemano los análisis siguientes.',cta:'Conectar API',chain:'Lee los documentos existentes y extrae procesos, responsables, sistemas y proveedores.'},
@@ -225,6 +225,8 @@ bia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3
 tia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>',
 aia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>'};
 const MODS=[{id:'api',ready:true},{id:'bia',ready:true},{id:'tia',ready:false},{id:'aia',ready:false}];
+// Public addresses built into the hub. No keys here: this page is public.
+const DEFAULTS={api:'https://pilot-resilience-api.onrender.com'};
 const KEY='pr-suite-urls',OKEY='pr-suite-org',IKEY='pr-suite-org-id',LKEY='pr-suite-lang';
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -245,8 +247,26 @@ org.addEventListener('input',()=>{save(OKEY,org.value);render()});
 const newId=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
 let orgId=load(IKEY);if(!orgId){orgId=newId();save(IKEY,orgId)}
 
+const addr=id=>urls[id]||DEFAULTS[id]||'';
+const health={},tokens={};
+function healthUrl(u){const x=new URL(u);x.pathname=x.pathname.replace(/\/?$/,'/health');x.search='';x.hash='';return x.href}
+async function check(id){
+  const u=addr(id),tok=(tokens[id]||0)+1;tokens[id]=tok;
+  if(!u){delete health[id];return}
+  health[id]='checking';render();
+  let ok=false,h;
+  try{h=healthUrl(u)}catch(e){health[id]='offline';render();return}
+  try{const r=await fetch(h,{cache:'no-store',signal:AbortSignal.timeout(75000)});ok=r.ok}
+  catch(e){
+    // No CORS header yet: an opaque reply still proves the server answered.
+    if(e&&e.name!=='TimeoutError'){try{await fetch(h,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(75000)});ok=true}catch(e2){ok=false}}
+  }
+  if(tokens[id]!==tok)return;
+  health[id]=ok?'online':'offline';render();
+}
+const checkAll=()=>MODS.forEach(m=>check(m.id));
 function link(m){
-  const u=urls[m.id];if(!u)return '';
+  const u=addr(m.id);if(!u)return '';
   try{const x=new URL(u);x.searchParams.set('org',orgId);const n=org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
 }
 function applyStatic(){
@@ -263,7 +283,8 @@ function render(){
   $('orgIdShow').textContent=s.companyId+': '+orgId;
   $('mods').innerHTML=MODS.map(m=>{
     const h=link(m),x=s.mods[m.id];
-    const chip=!m.ready&&!h?`<span class="chip soon">${s.soon}</span>`:h?`<span class="chip on">${s.on}</span>`:`<span class="chip off">${s.off}</span>`;
+    const st=health[m.id]||'checking';
+    const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
     const btn=h?`<a class="btn go" href="${esc(h)}" target="_blank" rel="noopener">${x.cta}</a>`
       :`<button type="button" class="go" aria-disabled="true" data-cfg="${m.id}">${x.cta}</button>`;
     return `<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
@@ -273,7 +294,7 @@ function render(){
 }
 function openCfg(focus){
   const s=t();
-  $('cfgFields').innerHTML=MODS.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(urls[m.id]||'')}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
+  $('cfgFields').innerHTML=MODS.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
   $('u-orgid').value=orgId;
   $('cfg').showModal();
   if(focus)$('u-'+focus)?.focus();
@@ -284,10 +305,10 @@ $('cfgCancel').addEventListener('click',()=>$('cfg').close());
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(b)openCfg(b.dataset.cfg)});
 $('cfgForm').addEventListener('submit',()=>{
   const id=$('u-orgid').value.trim();if(id){orgId=id;save(IKEY,orgId)}
-  MODS.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v))urls[m.id]=v;else delete urls[m.id]});
-  save(KEY,JSON.stringify(urls));render();
+  MODS.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
+  save(KEY,JSON.stringify(urls));render();checkAll();
 });
-applyStatic();render();
+applyStatic();render();checkAll();
 }
 </script>
 </body>
