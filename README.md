@@ -8,7 +8,7 @@ Live page: https://pilotres.github.io/pilot-resilience-suite/
 
 1. Open **Connections** and paste each module's web address.
 2. The hub opens each module with `?org=<company ID>&org_name=<company name>&lang=<en|pt|es>`.
-3. Addresses and the company ID are kept in the visitor's browser only. Nothing is sent to a server by the hub itself.
+3. Addresses the visitor changes and the company ID are kept in their browser only. The hub calls each module's `/health` address for the status badge and sends no company data to it.
 
 Force a language with a link such as `https://pilotres.github.io/pilot-resilience-suite/?lang=pt`.
 
@@ -24,4 +24,4 @@ The fields, codes and endpoints the modules share are set out in the Pilot Resil
 
 ## Status
 
-Prototype. TIA and AIA are marked "Coming soon". Module status shows whether an address is set, not whether the system is online.
+Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
