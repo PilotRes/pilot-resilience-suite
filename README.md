@@ -12,6 +12,14 @@ Live page: https://pilotres.github.io/pilot-resilience-suite/
 
 Force a language with a link such as `https://pilotres.github.io/pilot-resilience-suite/?lang=pt`.
 
+Give each client a fixed company code in their hub link, so every module reopens the same assessment from any browser:
+`https://pilotres.github.io/pilot-resilience-suite/?org=acme-pagamentos&org_name=Acme%20Pagamentos&lang=pt`
+The code uses 1–64 letters, digits, `-`, `_` or `.`. Without one, the hub generates an ID per browser.
+
+Built-in module addresses:
+- API: https://pilot-resilience-api.onrender.com
+- BIA: https://pilot-resilience-bia.onrender.com
+
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
 
 ## Status
