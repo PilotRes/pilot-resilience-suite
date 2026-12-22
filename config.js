@@ -2,4 +2,13 @@
 // clerkPublishableKey: the Clerk key that starts with pk_test_ or pk_live_. It is public by design.
 // Never put a Secret key (sk_...) here.
 // While it is empty, the hub works without sign-in.
-window.PR_CONFIG={clerkPublishableKey:''};
+// returnTo: addresses the sign-in page (login.html) may send people back to, besides this hub.
+window.PR_CONFIG={
+  clerkPublishableKey:'',
+  returnTo:[
+    'https://pilot-resilience-api.onrender.com',
+    'https://pilot-resilience-bia.onrender.com',
+    'https://pilot-resilience-tia.onrender.com',
+    'https://pilot-resilience-aia.onrender.com'
+  ]
+};

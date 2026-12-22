@@ -42,6 +42,10 @@ Each organization's public metadata: `{ "org_code": "acme-pagamentos", "modules"
 
 `?org=` only picks which of the user's own companies to open. It never grants access.
 
+`login.html` is the one sign-in page of the whole Suite (password, e-mail code, two-step setup, backup codes, choice of company). The hub and the modules have no sign-in form of their own: they send people to `login.html?next=<address>&lang=<en|pt|es>`, and the page brings them back with `?signed-in=1`. It only returns to this hub and to the addresses in `returnTo` (`config.js`); any other `next` goes to the hub. `mfa-texts.js` fills the two-step texts missing from Clerk's translations.
+
+A test copy can run as a static site with this build command, so no `pk_test_` key enters the repository: `sh scripts/test-config.sh` (it reads `CLERK_PUBLISHABLE_KEY` and `RETURN_TO`, comma separated).
+
 To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.server 8080` (or `npx serve -l 8080`) in this folder and open http://localhost:8080. Do not publish the hub with a `pk_test_` key.
 
 `vendor/` holds Clerk's own Portuguese and Spanish texts.
