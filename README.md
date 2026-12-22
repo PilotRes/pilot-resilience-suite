@@ -1,6 +1,6 @@
 # Pilot Resilience Suite
 
-The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
+The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA), plus the AI Contingency module. It is a static site in English, Portuguese and Spanish: the hub is `index.html` and the AI Contingency module lives in `ai/`.
 
 Live page: https://pilotres.github.io/pilot-resilience-suite/
 
@@ -21,6 +21,15 @@ Built-in module addresses:
 - BIA: https://pilot-resilience-bia.onrender.com
 
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
+
+## AI Contingency module (`ai/`)
+
+The user picks the AI they use and the one they want as backup (Claude, ChatGPT, Gemini, Microsoft Copilot, Perplexity, Mistral, Grok or another). The page writes a procedure to extract, encrypt, back up, check and recover the data, followed by validation tests.
+
+- `ai/content.js` holds the platform facts, the commands for each system and the step text in the three languages. `ai/index.html` is the screen.
+- Platform menus change. Review `aiPlatforms` regularly and update `AI_CHECKED`, which the page shows to the user. Facts marked `ok: false` were not confirmed on an official page, and the screen says so.
+- Progress is kept in the browser only, per company code. The page never receives the user's data, passwords or exports.
+- Direct link: `https://pilotres.github.io/pilot-resilience-suite/ai/?src=claude&tgt=perplexity&lang=pt`
 
 ## Status
 
