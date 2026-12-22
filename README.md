@@ -64,7 +64,7 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | AI Contingency | `aic` | `ai/` in this repository |
 | Third-Party Resilience | `tpr` | `pilot-resilience-tpr` |
 | Exercises and Tests | `exercises` | `pilot-resilience-exercises` |
-| Climate Risk | `climate` | "Coming soon": when the portal is published, add its address to `DEFAULTS`, set `ready:true` in `MODS` (`index.html`) and add it to `returnTo` (`config.js`) |
+| Climate Risk | `climate` | `pilot-resilience-climate` |
 
 ## AI Contingency module (`ai/`)
 

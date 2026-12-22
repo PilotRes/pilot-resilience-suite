@@ -15,6 +15,7 @@ window.PR_CONFIG={
     'https://pilot-resilience-training.onrender.com',
     'https://pilot-resilience-incidents.onrender.com',
     'https://pilot-resilience-tpr.onrender.com',
-    'https://pilot-resilience-exercises.onrender.com'
+    'https://pilot-resilience-exercises.onrender.com',
+    'https://pilot-resilience-climate.onrender.com'
   ]
 };

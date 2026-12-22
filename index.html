@@ -286,11 +286,11 @@ aic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3
 // ready:false shows "Coming soon" while the module has no address in DEFAULTS.
 // ready:false = "Coming soon". host/path: a page inside another module, with that module's address, status and plan.
 // local: a page of this same site. The id is also the module's code in the company's plan (`modules`).
-const MODS=[{id:'governance',ready:true},{id:'api',ready:true},{id:'risk',ready:true,host:'bia',path:'risks'},{id:'climate',ready:false},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true},{id:'tpr',ready:true},{id:'drp',ready:true},{id:'exercises',ready:true},{id:'training',ready:true},{id:'incidents',ready:true},{id:'aic',ready:true,local:'ai/'}];
+const MODS=[{id:'governance',ready:true},{id:'api',ready:true},{id:'risk',ready:true,host:'bia',path:'risks'},{id:'climate',ready:true},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true},{id:'tpr',ready:true},{id:'drp',ready:true},{id:'exercises',ready:true},{id:'training',ready:true},{id:'incidents',ready:true},{id:'aic',ready:true,local:'ai/'}];
 const hostOf=m=>m.host||m.id;
 const OWN=MODS.filter(m=>!m.host&&!m.local);
 // Public addresses built into the hub. No keys here: this page is public.
-const DEFAULTS={api:'https://pilot-resilience-api.onrender.com',bia:'https://pilot-resilience-bia.onrender.com',tia:'https://pilot-resilience-tia.onrender.com',aia:'https://pilot-resilience-aia.onrender.com',governance:'https://pilot-resilience-governance.onrender.com',drp:'https://pilot-resilience-drp.onrender.com',training:'https://pilot-resilience-training.onrender.com',incidents:'https://pilot-resilience-incidents.onrender.com',tpr:'https://pilot-resilience-tpr.onrender.com',exercises:'https://pilot-resilience-exercises.onrender.com',...(window.PR_CONFIG||{}).modules};
+const DEFAULTS={api:'https://pilot-resilience-api.onrender.com',bia:'https://pilot-resilience-bia.onrender.com',tia:'https://pilot-resilience-tia.onrender.com',aia:'https://pilot-resilience-aia.onrender.com',governance:'https://pilot-resilience-governance.onrender.com',drp:'https://pilot-resilience-drp.onrender.com',training:'https://pilot-resilience-training.onrender.com',incidents:'https://pilot-resilience-incidents.onrender.com',tpr:'https://pilot-resilience-tpr.onrender.com',exercises:'https://pilot-resilience-exercises.onrender.com',climate:'https://pilot-resilience-climate.onrender.com',...(window.PR_CONFIG||{}).modules};
 const KEY='pr-suite-urls',OKEY='pr-suite-org',IKEY='pr-suite-org-id',LKEY='pr-suite-lang';
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
