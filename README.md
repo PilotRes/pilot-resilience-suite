@@ -22,6 +22,17 @@ Built-in module addresses:
 
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
 
+## Incident and crisis module (`incidents/`)
+
+A page of this site, opened from the hub with the same `org`, `org_name` and `lang`. It covers declaring an incident, RTO clocks per affected service, timeline, roles and actions, crisis assessment and committee, decision log, situation reports, message approval, authority deadlines and the post-incident review.
+
+- `model.js`: rules, with no DOM or storage. `store.js`: the only file that saves data. `app.js`: interface. `i18n.js`: EN/PT/ES.
+- Services and RTOs can be imported from the TIA data file (`pilot-resilience-tia`). A file of another company is refused.
+- **Data stays in the visitor's browser** (`localStorage`, one record per company). There is no login, alerting or sharing between people yet. That needs a server like the other portals: replace `store.js` and reuse `model.js`.
+- Regulatory deadlines are starting points; legal confirms whether each applies.
+
+Run `npm test` for the rules and translations. To open it locally: `python3 -m http.server`, then `/incidents/`.
+
 ## Status
 
 Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
