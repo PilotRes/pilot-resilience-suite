@@ -66,6 +66,10 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | Exercises and Tests | `exercises` | `pilot-resilience-exercises` |
 | Climate Risk | `climate` | `pilot-resilience-climate` |
 
+## Service status
+
+Below the cards, everyone sees the status of the access (sign-in) and of each module. The access is checked every minute; the modules when the page opens and with **Check again**, so an open page does not keep them awake. When the Incidents module says `contingency: true` in `/health`, the hub shows a link straight to it.
+
 ## AI Contingency module (`ai/`)
 
 The user picks the AI they use and the one they want as backup (Claude, ChatGPT, Gemini, Microsoft Copilot, Perplexity, Mistral, Grok or another). The page writes a procedure to extract, encrypt, back up, check and recover the data, followed by validation tests.

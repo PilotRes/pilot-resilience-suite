@@ -39,9 +39,9 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;paddi
 // Clerk's own form does the whole job: password, e-mail code, two-step setup, backup codes and choice of company.
 (()=>{
 const T={
-  en:{load:'Loading the sign-in…',back:'You are signed in. Opening…',err:'The sign-in did not load. Reload the page; if it goes on, write to contact@pilotresilience.com.',off:'Sign-in is not switched on here yet.'},
-  pt:{load:'Carregando a entrada…',back:'Você já entrou. Abrindo…',err:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',off:'O login ainda não está ligado aqui.'},
-  es:{load:'Cargando el acceso…',back:'Ya ha iniciado sesión. Abriendo…',err:'El servicio de acceso no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',off:'El acceso aún no está activado aquí.'}};
+  en:{status:'See the status of the services',load:'Loading the sign-in…',back:'You are signed in. Opening…',err:'The sign-in did not load. Reload the page; if it goes on, write to contact@pilotresilience.com.',off:'Sign-in is not switched on here yet.'},
+  pt:{status:'Ver o status dos serviços',load:'Carregando a entrada…',back:'Você já entrou. Abrindo…',err:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',off:'O login ainda não está ligado aqui.'},
+  es:{status:'Ver el estado de los servicios',load:'Cargando el acceso…',back:'Ya ha iniciado sesión. Abriendo…',err:'El servicio de acceso no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',off:'El acceso aún no está activado aquí.'}};
 const LKEY='pr-suite-lang',CFG=window.PR_CONFIG||{},q=new URLSearchParams(location.search),load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lang=[q.get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en',s=T[lang];
 const msg=k=>{document.getElementById('msg').textContent=k?s[k]:''};
@@ -56,15 +56,19 @@ function target(){
   return home.href;
 }
 const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.crossOrigin='anonymous';for(const k in attrs||{})e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.append(e)});
+function failed(){msg('err');const a=document.createElement('a');a.href='./?lang='+lang+'#status';a.textContent=s.status;a.style.cssText='display:block;margin-top:12px';document.getElementById('msg').append(a)}
+let slow=0;
 (async()=>{
   const pk=String(CFG.clerkPublishableKey||'').trim();if(!pk)return msg('off');
   msg('load');
   if(!/^pk_(test|live)_/.test(pk))throw new Error('Publishable key expected');
   const host=atob(pk.split('_')[2]).replace(/\$$/,'');if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
   const f={pt:['pt-BR','ptBR'],es:['es-ES','esES']}[lang];
+  slow=setTimeout(failed,20000); // the service never answered
   const [loc]=await Promise.all([f?Promise.all([import('./vendor/clerk-'+f[0]+'.js'),import('./mfa-texts.js')]).then(([m,x])=>({...m[f[1]],...x.extra[lang]})).catch(()=>undefined):undefined,
     addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),
     addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':pk})]);
+  clearTimeout(slow);msg('load');
   const clerk=window.Clerk,next=target();
   await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:loc,allowedRedirectOrigins:allowed,appearance:{variables:{colorPrimary:'#0F7F72'}}});
   const ses=clerk.session;
@@ -72,7 +76,7 @@ const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElemen
   if(ses&&ses.status==='active'&&!ses.currentTask){msg('back');location.replace(clerk.buildUrlWithAuth(next));return}
   clerk.mountSignIn(document.getElementById('box'),{routing:'hash',withSignUp:false,forceRedirectUrl:next});
   msg('');
-})().catch(e=>{console.error('Sign-in:',e&&e.message);msg('err')});
+})().catch(e=>{console.error('Sign-in:',e&&e.message);clearTimeout(slow);failed()});
 })();
 </script>
 </body>

@@ -42,6 +42,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .mods{margin-top:-84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(11,42,51,.12)}
 .mod .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stat{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.stat h2{font-size:21px}.stat .sum{margin:4px 0 0;color:var(--sub);font-size:15px}
+.stat ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.stat li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.stat li.acc{font-weight:600;grid-column:1/-1}
+.alt{margin-top:18px;background:light-dark(#FDEBD0,#4A3A1A);color:light-dark(#6B3F08,#F7D9A8);border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .mod.wide{grid-column:1/-1}.mod.wide p{max-width:60em}
 .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:light-dark(#E2F4F1,#123F4A)}
 .chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
@@ -122,6 +129,7 @@ dialog small{color:var(--sub);font-weight:400}
       <p data-t="intro">Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.</p>
       <div class="org" id="orgSignedIn" hidden><span data-t="company">Company</span><b id="orgName"></b><select id="orgPick" hidden></select><span id="orgCode" class="oid"></span></div>
       <p class="gate" id="gate" role="status" hidden></p>
+      <div class="alt" id="alt" role="status" hidden></div>
       <div class="org" id="orgTyped"><label for="org" data-t="company">Company</label><input id="org" maxlength="150" placeholder="Your company name" autocomplete="organization"><span id="orgIdShow" class="oid"></span></div>
     </div>
     <figure class="flow" style="margin:0">
@@ -159,6 +167,8 @@ dialog small{color:var(--sub);font-weight:400}
 
 <main class="wrap">
   <div class="mods" id="mods"></div>
+  <section class="stat" id="status" aria-labelledby="stTitle"><div class="hd"><div><h2 id="stTitle" data-t="stTitle">Service status</h2><p class="sum" id="stSum" role="status"></p></div>
+    <button type="button" class="lnk" id="stBtn" data-t="stAgain">Check again</button></div><ul id="stList"></ul></section>
 </main>
 
 <section class="how">
@@ -185,7 +195,8 @@ dialog small{color:var(--sub);font-weight:400}
 <script>
 {
 const T={
-en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',expired:'Plan expired',signToOpen:'Sign in to open',
+en:{stTitle:'Service status',stAgain:'Check again',stAccess:'Access (sign-in)',stAll:'All services are online.',stSome:'Services offline: ',stWait:'Checking the services…',stAt:'Checked at ',
+ alt:'The usual sign-in is unavailable. Incident and Crisis Management accepts the contingency access.',altGo:'Open incidents',altOn:'The contingency access of Incident and Crisis Management is on.',signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',expired:'Plan expired',signToOpen:'Sign in to open',
  gOut:'Access is by invitation. Sign in to open your company’s modules.',gLoading:'Checking your sign-in…',gTask:'One step is left before you can go on.',gError:'The sign-in service did not load. Reload the page; if it happens again, write to contact@pilotresilience.com.',gNoOrg:'Your account is not linked to a company yet. Write to contact@pilotresilience.com.',gNoCode:'This company is not fully set up yet. Write to contact@pilotresilience.com.',
  connections:'Connections',h1:'One place to start your resilience program.',
  intro:'Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.',
@@ -213,7 +224,8 @@ en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',
   training:{step:'People · any time',name:'Awareness and Training',short:'Awareness and Training',desc:'Trainings for each audience and tabletop exercises built from your processes, people responsible and recovery times. Use ready-made templates or let the AI write them.',cta:'Start training',chain:'Prepares people to decide and act within those limits, and records the gaps found.'},
   incidents:{step:'When something happens',name:'Incident and Crisis Management',desc:'Declare the incident, follow each affected service against its RTO, decide whether it is a crisis, record decisions and approve messages.',cta:'Open incidents',short:'Incident and Crisis Management',chain:'Runs the response against the same targets when something fails.'},
   aic:{step:'Additional module',name:'AI Contingency',short:'AI Contingency',desc:'Choose the AI you use and the one you want as backup. Get a step-by-step procedure to export, encrypt, back up, check and recover your data, with tests that show whether the backup works.',cta:'Start AI contingency'}}},
-pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',signToOpen:'Entre para abrir',
+pt:{stTitle:'Status dos serviços',stAgain:'Verificar de novo',stAccess:'Acesso (login)',stAll:'Todos os serviços estão no ar.',stSome:'Serviços fora do ar: ',stWait:'Verificando os serviços…',stAt:'Verificado às ',
+ alt:'O login normal está indisponível. A Gestão de Incidentes e de Crise aceita o acesso de contingência.',altGo:'Abrir incidentes',altOn:'O acesso de contingência da Gestão de Incidentes e de Crise está ligado.',signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',signToOpen:'Entre para abrir',
  gOut:'O acesso é por convite. Entre para abrir os módulos da sua empresa.',gLoading:'Verificando seu acesso…',gTask:'Falta uma etapa para continuar.',gError:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',gNoOrg:'Sua conta ainda não está ligada a uma empresa. Escreva para contact@pilotresilience.com.',gNoCode:'A configuração desta empresa ainda não terminou. Escreva para contact@pilotresilience.com.',
  connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
  intro:'Defina a governança, conecte os documentos da sua empresa e faça as análises de impacto em ordem. Cada módulo é um sistema próprio; esta tela liga todos eles e informa quem você é.',
@@ -241,7 +253,8 @@ pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta'
   training:{step:'Pessoas · a qualquer momento',name:'Conscientização e Treinamento',short:'Conscientização e Treinamento',desc:'Treinamentos para cada público e exercícios de mesa (tabletop) montados com seus processos, responsáveis e tempos de recuperação. Use modelos prontos ou deixe a IA escrever.',cta:'Iniciar treinamento',chain:'Prepara as pessoas para decidir e agir dentro desses limites e registra as lacunas encontradas.'},
   incidents:{step:'Quando algo acontece',name:'Gestão de Incidentes e de Crise',desc:'Declare o incidente, acompanhe cada serviço afetado em relação ao RTO, avalie se é uma crise, registre as decisões e aprove as mensagens.',cta:'Abrir incidentes',short:'Gestão de Incidentes e de Crise',chain:'Conduz a resposta pelas mesmas metas quando algo falha.'},
   aic:{step:'Módulo adicional',name:'Contingência de IA',short:'Contingência de IA',desc:'Escolha a IA que você usa e a que quer ter como backup. Receba um procedimento passo a passo para extrair, criptografar, guardar, checar e recuperar seus dados, com testes que mostram se a contingência funciona.',cta:'Iniciar contingência de IA'}}},
-es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',signToOpen:'Inicie sesión para abrir',
+es:{stTitle:'Estado de los servicios',stAgain:'Verificar de nuevo',stAccess:'Acceso (inicio de sesión)',stAll:'Todos los servicios están en línea.',stSome:'Servicios fuera de línea: ',stWait:'Verificando los servicios…',stAt:'Verificado a las ',
+ alt:'El inicio de sesión normal no está disponible. La Gestión de Incidentes y de Crisis acepta el acceso de contingencia.',altGo:'Abrir incidentes',altOn:'El acceso de contingencia de la Gestión de Incidentes y de Crisis está activo.',signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',signToOpen:'Inicie sesión para abrir',
  gOut:'El acceso es por invitación. Inicie sesión para abrir los módulos de su empresa.',gLoading:'Verificando su acceso…',gTask:'Falta un paso para continuar.',gError:'El servicio de inicio de sesión no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',gNoOrg:'Su cuenta aún no está vinculada a una empresa. Escriba a contact@pilotresilience.com.',gNoCode:'La configuración de esta empresa aún no ha terminado. Escriba a contact@pilotresilience.com.',
  connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
  intro:'Defina la gobernanza, conecte los documentos de su empresa y realice los análisis de impacto en orden. Cada módulo es un sistema propio; esta pantalla los conecta e informa quién es usted.',
@@ -334,7 +347,7 @@ async function check(id){
   health[id]='checking';render();
   let ok=false,h;
   try{h=healthUrl(u)}catch(e){health[id]='offline';render();return}
-  try{const r=await fetch(h,{cache:'no-store',signal:AbortSignal.timeout(75000)});ok=r.ok}
+  try{const r=await fetch(h,{cache:'no-store',signal:AbortSignal.timeout(75000)});ok=r.ok;if(id==='incidents'){const j=await r.json().catch(()=>({}));if(tokens[id]===tok)contingency=j.contingency===true}}
   catch(e){
     // No CORS header yet: an opaque reply still proves the server answered.
     if(e&&e.name!=='TimeoutError'){try{await fetch(h,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(75000)});ok=true}catch(e2){ok=false}}
@@ -342,7 +355,27 @@ async function check(id){
   if(tokens[id]!==tok)return;
   health[id]=ok?'online':'offline';render();
 }
-const checkAll=()=>OWN.forEach(m=>check(m.id));
+let contingency=false,access='checking',accessN=0,checkedAt=null;
+// The sign-in service answers its own health check. Checked every minute; the modules only on request, so an open page does not keep them awake.
+async function checkAccess(){
+  if(!LOGIN)return;
+  const n=++accessN;let ok=false;
+  try{const r=await fetch('https://'+atob(PK.split('_')[2]).replace(/\$$/,'')+'/v1/health',{cache:'no-store',signal:AbortSignal.timeout(10000)});ok=r.ok}catch(e){}
+  if(n!==accessN)return;
+  const v=ok&&auth.state!=='error'?'online':'offline';
+  if(v!==access){access=v;if(v==='offline')check('incidents')} // is the contingency access on?
+  renderStatus();
+}
+const checkAll=()=>{checkedAt=new Date();if(access==='offline')access='checking';checkAccess();return OWN.forEach(m=>check(m.id))};
+function renderStatus(){
+  const s=t(),chip=v=>v==='online'?`<span class="chip on">${s.online}</span>`:v==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
+  const rows=MODS.map(m=>({n:s.mods[m.id].name,v:health[hostOf(m)]||'checking'}));
+  const all=LOGIN?[{n:s.stAccess,v:access,a:1},...rows]:rows,down=all.filter(r=>r.v==='offline').length,wait=all.some(r=>r.v==='checking');
+  $('stSum').textContent=(down?s.stSome+down+'.':wait?s.stWait:s.stAll)+(checkedAt&&!wait?' '+s.stAt+checkedAt.toLocaleTimeString(lang==='pt'?'pt-BR':lang,{hour:'2-digit',minute:'2-digit'})+'.':'');
+  $('stList').innerHTML=all.map(r=>`<li${r.a?' class="acc"':''}><span>${r.n}</span>${chip(r.v)}</li>`).join('');
+  const on=LOGIN&&contingency;$('alt').hidden=!on;
+  if(on){const u=new URL(addr('incidents'));u.searchParams.set('lang',lang);$('alt').innerHTML=`<span>${access==='offline'?s.alt:s.altOn}</span><a class="btn go" href="${esc(u.href)}" target="_blank" rel="noopener">${s.altGo}</a>`}
+}
 // The modules are other sites and cannot see this sign-in. login.html, already signed in, sends the person on at once.
 function viaLogin(x){
   if(!LOGIN||!((window.PR_CONFIG||{}).returnTo||[]).includes(x.origin))return x.href;
@@ -362,7 +395,7 @@ function applyStatic(){
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
 }
 function render(){
-  const s=t();
+  const s=t();renderStatus();
   $('orgIdShow').textContent=s.companyId+': '+orgId;
   if(LOGIN)renderAuth();
   $('mods').innerHTML=MODS.map(m=>{
@@ -393,6 +426,7 @@ document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.c
   if(LOGIN){const u=new URL(location.href);if(u.searchParams.has('lang'))u.searchParams.set('lang',lang);if(u.href===location.href)location.reload();else location.replace(u.href);return}
   applyStatic();render()});
 $('openCfg').addEventListener('click',()=>openCfg());
+$('stBtn').addEventListener('click',()=>checkAll());
 $('cfgCancel').addEventListener('click',()=>$('cfg').close());
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(b)openCfg(b.dataset.cfg)});
 $('cfgForm').addEventListener('submit',()=>{
@@ -442,16 +476,18 @@ async function sync(){
   set('in',{orgName:name,admin,manager:c.suite_role==='org:admin',modules:Array.isArray(c.modules)?c.modules:[],until:String(c.plan_until||'')});
 }
 const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.crossOrigin='anonymous';for(const k in attrs||{})e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.append(e)});
+let slow=0;
 async function startLogin(){
   try{
     if(!/^pk_(test|live)_/.test(PK))throw new Error('Publishable key expected');
     const host=atob(PK.split('_')[2]).replace(/\$$/,'');
     if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
     const f={pt:['pt-BR','ptBR'],es:['es-ES','esES']}[lang];
+    slow=setTimeout(()=>fail(new Error('timeout')),20000); // a sign-in service that never answers
     const [loc]=await Promise.all([f?import('./vendor/clerk-'+f[0]+'.js').then(m=>m[f[1]]).catch(()=>undefined):undefined,
       addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),
       addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':PK})]);
-    clerk=window.Clerk;
+    clearTimeout(slow);clerk=window.Clerk;
     await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:loc,appearance:{variables:{colorPrimary:'#0F7F72'}}});
     let last='';
     clerk.addListener(({session,organization})=>{
@@ -460,7 +496,7 @@ async function startLogin(){
     if(!last)await sync();
   }catch(e){fail(e)}
 }
-function fail(e){console.error('Sign-in:',e&&e.message);auth.state='error';render()}
+function fail(e){console.error('Sign-in:',e&&e.message);auth.state='error';render();checkAccess()}
 if(LOGIN){
   $('signIn').addEventListener('click',()=>{const u=new URL('login.html',location.href);u.searchParams.set('next',location.href);u.searchParams.set('lang',lang);location.href=u.href});
   $('signOut').addEventListener('click',()=>clerk.signOut({redirectUrl:location.href}));
@@ -468,7 +504,7 @@ if(LOGIN){
   $('team').addEventListener('click',()=>clerk.openOrganizationProfile());
   $('orgPick').addEventListener('change',e=>clerk.setActive({organization:e.target.value}).catch(fail));
 }
-applyStatic();render();checkAll();if(LOGIN)startLogin();
+applyStatic();render();checkAll();if(LOGIN){startLogin();setInterval(checkAccess,60000)}
 }
 </script>
 </body>
