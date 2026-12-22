@@ -23,7 +23,7 @@ header{background:var(--deep);color:var(--mist)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif}
 .brand span{color:var(--teal)}
-.tools{display:flex;align-items:center;gap:10px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
 .langs button{background:transparent;color:#BFD7D8;border-radius:0;padding:0 12px;min-width:44px;justify-content:center;font-size:14px}
 .langs button[aria-pressed=true]{background:var(--teal);color:#062A2A}
@@ -53,6 +53,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .go{background:var(--teal);color:#062A2A}
 .go:hover{background:#38C7B6}
 .go[aria-disabled=true]{background:light-dark(#E3ECEC,#1A3A44);color:var(--sub);cursor:default}
+.mod a.sec{border:1px solid var(--line)}
 .lnk{background:transparent;color:var(--sub);padding:0 8px}
 .lnk:hover{color:var(--ink)}
 .step{font:700 13px Manrope,sans-serif;color:var(--amber)}
@@ -64,6 +65,12 @@ section.how h2{font-size:clamp(26px,3.4vw,36px);max-width:22em}
 .chain div{padding:18px 18px 0 0}
 .chain b{display:block;font:700 17px Manrope,sans-serif;margin-bottom:4px}
 .chain span{color:var(--sub);font-size:15px}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.org select{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid #2E6474;background:var(--deeper);color:var(--mist);padding:0 12px;max-width:100%}
+.org b{color:var(--mist);font-size:16px}
+.gate{margin-top:20px;color:#F7D9A8;font-size:15px}
+#task{margin-top:16px;max-width:100%}
+[hidden]{display:none!important}
 .note{margin-top:34px;font-size:14px;color:var(--sub)}
 
 footer{background:var(--deeper);color:#9FBEC1;font-size:14px;padding:22px 0}
@@ -97,6 +104,12 @@ dialog small{color:var(--sub);font-weight:400}
         <button type="button" data-lang="es" lang="es" title="Español">ES</button>
       </div>
       <button type="button" class="ghost" id="openCfg" data-t="connections">Connections</button>
+      <div class="who" id="who" hidden>
+        <button type="button" class="ghost" id="team" data-t="team" hidden>Manage team</button>
+        <button type="button" class="ghost" id="me" hidden></button>
+        <button type="button" class="ghost" id="signOut" data-t="signOut" hidden>Sign out</button>
+        <button type="button" class="go" id="signIn" data-t="signIn" hidden>Sign in</button>
+      </div>
     </div>
   </div>
 </header>
@@ -106,7 +119,10 @@ dialog small{color:var(--sub);font-weight:400}
     <div>
       <h1 data-t="h1">One place to start your resilience program.</h1>
       <p data-t="intro">Connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.</p>
-      <div class="org"><label for="org" data-t="company">Company</label><input id="org" maxlength="150" placeholder="Your company name" autocomplete="organization"><span id="orgIdShow" class="oid"></span></div>
+      <div class="org" id="orgSignedIn" hidden><span data-t="company">Company</span><b id="orgName"></b><select id="orgPick" hidden></select><span id="orgCode" class="oid"></span></div>
+      <p class="gate" id="gate" role="status" hidden></p>
+      <div id="task"></div>
+      <div class="org" id="orgTyped"><label for="org" data-t="company">Company</label><input id="org" maxlength="150" placeholder="Your company name" autocomplete="organization"><span id="orgIdShow" class="oid"></span></div>
     </div>
     <figure class="flow" style="margin:0">
       <svg id="flowSvg" viewBox="0 0 560 300" role="img" aria-label="Documents feed the Pilot Resilience API, which feeds Business, Technology and Application Impact Analysis">
@@ -150,7 +166,7 @@ dialog small{color:var(--sub);font-weight:400}
     <h2 data-t="howTitle">Each analysis builds on the one before it.</h2>
     <p class="lead2" data-t="howLead">The API reads what the company already has. The BIA decides what matters. The technology and application analyses check whether the systems underneath can meet those targets.</p>
     <div class="chain" id="chain"></div>
-    <p class="note" data-h="note"></p>
+    <p class="note" id="note" data-h="note"></p>
   </div>
 </section>
 
@@ -165,10 +181,13 @@ dialog small{color:var(--sub);font-weight:400}
   </form>
 </dialog>
 
+<script src="config.js"></script>
 <script>
 {
 const T={
-en:{connections:'Connections',h1:'One place to start your resilience program.',
+en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',signToOpen:'Sign in to open',
+ gOut:'Access is by invitation. Sign in to open your company’s modules.',gLoading:'Checking your sign-in…',gTask:'One step is left before you can go on.',gError:'The sign-in service did not load. Reload the page; if it happens again, write to contact@pilotresilience.com.',gNoOrg:'Your account is not linked to a company yet. Write to contact@pilotresilience.com.',gNoCode:'This company is not fully set up yet. Write to contact@pilotresilience.com.',
+ connections:'Connections',h1:'One place to start your resilience program.',
  intro:'Connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.',
  company:'Company',companyPh:'Your company name',companyId:'Company ID',
  svgLabel:'Documents feed the Pilot Resilience API, which feeds Business, Technology and Application Impact Analysis',
@@ -185,7 +204,9 @@ en:{connections:'Connections',h1:'One place to start your resilience program.',
   bia:{step:'Step 1',name:'Business Impact Analysis',short:'Business Impact Analysis',desc:'Start from the beginning: list critical processes, impact over time, RTO, RPO and minimum resources.',cta:'Start BIA',chain:'Sets which processes are critical and how long each can stop.'},
   tia:{step:'Step 2',name:'Technology Impact Analysis',short:'Technology Impact Analysis',desc:'Map infrastructure, sites and vendors behind each critical process and compare recovery capability with BIA targets.',cta:'Start TIA',chain:'Checks whether infrastructure and vendors can recover within those limits.'},
   aia:{step:'Step 3',name:'Application Impact Analysis',short:'Application Impact Analysis',desc:'Assess each application and its data: dependencies, recovery time, data loss tolerance and gaps.',cta:'Start AIA',chain:'Checks each application and its data against the same targets.'}}},
-pt:{connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
+pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',signToOpen:'Entre para abrir',
+ gOut:'O acesso é por convite. Entre para abrir os módulos da sua empresa.',gLoading:'Verificando seu acesso…',gTask:'Falta uma etapa para continuar.',gError:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',gNoOrg:'Sua conta ainda não está ligada a uma empresa. Escreva para contact@pilotresilience.com.',gNoCode:'A configuração desta empresa ainda não terminou. Escreva para contact@pilotresilience.com.',
+ connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
  intro:'Conecte os documentos da sua empresa e faça as análises de impacto em ordem. Cada módulo é um sistema próprio; esta tela liga todos eles e informa quem você é.',
  company:'Empresa',companyPh:'Nome da sua empresa',companyId:'ID da empresa',
  svgLabel:'Os documentos alimentam a Pilot Resilience API, que alimenta as análises de impacto no negócio, em tecnologia e em aplicações',
@@ -202,7 +223,9 @@ pt:{connections:'Conexões',h1:'Um só lugar para começar seu programa de resil
   bia:{step:'Etapa 1',name:'Análise de Impacto no Negócio (BIA)',short:'Análise de Impacto no Negócio',desc:'Comece do início: liste os processos críticos, o impacto ao longo do tempo, RTO, RPO e recursos mínimos.',cta:'Iniciar BIA',chain:'Define quais processos são críticos e por quanto tempo cada um pode parar.'},
   tia:{step:'Etapa 2',name:'Análise de Impacto em Tecnologia (TIA)',short:'Análise de Impacto em Tecnologia',desc:'Mapeie a infraestrutura, os locais e os fornecedores por trás de cada processo crítico e compare a capacidade de recuperação com as metas da BIA.',cta:'Iniciar TIA',chain:'Verifica se a infraestrutura e os fornecedores conseguem se recuperar dentro desses limites.'},
   aia:{step:'Etapa 3',name:'Análise de Impacto em Aplicações (AIA)',short:'Análise de Impacto em Aplicações',desc:'Avalie cada aplicação e seus dados: dependências, tempo de recuperação, tolerância à perda de dados e lacunas.',cta:'Iniciar AIA',chain:'Verifica cada aplicação e seus dados em relação às mesmas metas.'}}},
-es:{connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
+es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',signToOpen:'Inicie sesión para abrir',
+ gOut:'El acceso es por invitación. Inicie sesión para abrir los módulos de su empresa.',gLoading:'Verificando su acceso…',gTask:'Falta un paso para continuar.',gError:'El servicio de inicio de sesión no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',gNoOrg:'Su cuenta aún no está vinculada a una empresa. Escriba a contact@pilotresilience.com.',gNoCode:'La configuración de esta empresa aún no ha terminado. Escriba a contact@pilotresilience.com.',
+ connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
  intro:'Conecte los documentos de su empresa y realice los análisis de impacto en orden. Cada módulo es un sistema propio; esta pantalla los conecta e informa quién es usted.',
  company:'Empresa',companyPh:'Nombre de su empresa',companyId:'ID de la empresa',
  svgLabel:'Los documentos alimentan la Pilot Resilience API, que alimenta los análisis de impacto al negocio, tecnológico y en aplicaciones',
@@ -245,14 +268,22 @@ const t=()=>T[lang];
 const org=$('org');org.value=load(OKEY)||'';
 org.addEventListener('input',()=>{save(OKEY,org.value);render()});
 const newId=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
-let orgId=load(IKEY);if(!orgId){orgId=newId();save(IKEY,orgId)}
+// Sign-in is on when config.js carries a Clerk Publishable key.
+const PK=String((window.PR_CONFIG||{}).clerkPublishableKey||'').trim(),LOGIN=PK!=='';
+const CONTACT='https://pilotresilience.com/#contato';
+// state: loading | out | task | error | noorg | nocode | in
+const auth={state:'loading',modules:[],until:'',admin:false,manager:false,orgName:''};
+let clerk=null;
+let orgId=LOGIN?'':load(IKEY);if(!LOGIN&&!orgId){orgId=newId();save(IKEY,orgId)}
 // A hub link can carry a fixed company code: ?org=acme-pagamentos&org_name=Acme%20Pagamentos
 const ORG_RE=/^[A-Za-z0-9._-]{1,64}$/;
-{const q=new URLSearchParams(location.search),qo=q.get('org'),qn=q.get('org_name');
+if(!LOGIN){const q=new URLSearchParams(location.search),qo=q.get('org'),qn=q.get('org_name');
  if(qo&&ORG_RE.test(qo)){orgId=qo;save(IKEY,orgId)}
  if(qn){org.value=qn.slice(0,150);save(OKEY,org.value)}}
 
-const addr=id=>urls[id]||DEFAULTS[id]||'';
+const addr=id=>((!LOGIN||auth.admin)&&urls[id])||DEFAULTS[id]||'';
+// Display only: each module checks the plan again on its own server.
+const inPlan=id=>auth.state==='in'&&auth.modules.includes(id)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)&&auth.until>=new Date().toISOString().slice(0,10);
 const health={},tokens={};
 function healthUrl(u){const x=new URL(u);x.pathname=x.pathname.replace(/\/?$/,'/health');x.search='';x.hash='';return x.href}
 async function check(id){
@@ -272,7 +303,7 @@ async function check(id){
 const checkAll=()=>MODS.forEach(m=>check(m.id));
 function link(m){
   const u=addr(m.id);if(!u)return '';
-  try{const x=new URL(u);x.searchParams.set('org',orgId);const n=org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
+  try{const x=new URL(u);x.searchParams.set('org',orgId);const n=LOGIN?auth.orgName:org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
 }
 function applyStatic(){
   const s=t();
@@ -286,34 +317,113 @@ function applyStatic(){
 function render(){
   const s=t();
   $('orgIdShow').textContent=s.companyId+': '+orgId;
+  if(LOGIN)renderAuth();
   $('mods').innerHTML=MODS.map(m=>{
-    const h=link(m),x=s.mods[m.id];
+    const x=s.mods[m.id],head=c=>`<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
+      <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>`;
+    if(LOGIN&&auth.state!=='in')return head(s.signToOpen)+'</article>';
+    if(LOGIN&&!inPlan(m.id))return head(s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
+    const h=link(m);
     const st=health[m.id]||'checking';
     const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
     const btn=h?`<a class="btn go" href="${esc(h)}" target="_blank" rel="noopener">${x.cta}</a>`
-      :`<button type="button" class="go" aria-disabled="true" data-cfg="${m.id}">${x.cta}</button>`;
+      :`<button type="button" class="go" aria-disabled="true"${!LOGIN||auth.admin?` data-cfg="${m.id}"`:''}>${x.cta}</button>`;
     return `<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
-      <div class="act">${btn}<button type="button" class="lnk" data-cfg="${m.id}">${s.setAddr}</button></div></article>`}).join('');
+      <div class="act">${btn}${!LOGIN||auth.admin?`<button type="button" class="lnk" data-cfg="${m.id}">${s.setAddr}</button>`:''}</div></article>`}).join('');
   $('chain').innerHTML=MODS.map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
   const s=t();
   $('cfgFields').innerHTML=MODS.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
-  $('u-orgid').value=orgId;
+  $('u-orgid').value=orgId;$('u-orgid').disabled=LOGIN;
   $('cfg').showModal();
   if(focus)$('u-'+focus)?.focus();
 }
-document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;save(LKEY,lang);applyStatic();render()});
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;save(LKEY,lang);
+  // Clerk takes its language when it loads, so a signed-in page reloads.
+  if(LOGIN){const u=new URL(location.href);if(u.searchParams.has('lang'))u.searchParams.set('lang',lang);if(u.href===location.href)location.reload();else location.replace(u.href);return}
+  applyStatic();render()});
 $('openCfg').addEventListener('click',()=>openCfg());
 $('cfgCancel').addEventListener('click',()=>$('cfg').close());
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(b)openCfg(b.dataset.cfg)});
 $('cfgForm').addEventListener('submit',()=>{
-  const id=$('u-orgid').value.trim();if(ORG_RE.test(id)){orgId=id;save(IKEY,orgId)}
+  const id=$('u-orgid').value.trim();if(!LOGIN&&ORG_RE.test(id)){orgId=id;save(IKEY,orgId)}
   MODS.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
   save(KEY,JSON.stringify(urls));render();checkAll();
 });
-applyStatic();render();checkAll();
+// ---- Sign-in with Clerk ----
+const claimsOf=j=>{try{const b=j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return {}}};
+function renderAuth(){
+  const s=t(),inn=auth.state==='in',user=clerk&&clerk.user,has=!!(clerk&&clerk.session);
+  $('who').hidden=false;$('orgTyped').hidden=true;
+  $('openCfg').hidden=!auth.admin;$('note').hidden=!auth.admin;
+  $('signIn').hidden=auth.state!=='out';$('signOut').hidden=!has;
+  $('team').hidden=!(inn&&(auth.manager||auth.admin));
+  $('me').hidden=!user||auth.state==='task';
+  if(user){$('me').textContent=user.fullName||(user.primaryEmailAddress&&user.primaryEmailAddress.emailAddress)||s.account;$('me').title=s.account}
+  const g={out:s.gOut,loading:s.gLoading,task:s.gTask,error:s.gError,noorg:s.gNoOrg,nocode:s.gNoCode}[auth.state]||'';
+  $('gate').textContent=g;$('gate').hidden=!g;
+  const ms=user&&auth.state!=='task'?user.organizationMemberships||[]:[],many=ms.length>1,cur=clerk&&clerk.organization;
+  $('orgSignedIn').hidden=!cur||auth.state==='task';
+  $('orgName').textContent=auth.orgName;$('orgName').hidden=many;
+  $('orgPick').hidden=!many;$('orgPick').setAttribute('aria-label',s.company);
+  $('orgPick').innerHTML=many?ms.map(m=>`<option value="${esc(m.organization.id)}"${cur&&m.organization.id===cur.id?' selected':''}>${esc(m.organization.name)}</option>`).join(''):'';
+  $('orgCode').textContent=auth.admin&&orgId?s.companyId+': '+orgId:'';
+}
+let hint=new URLSearchParams(location.search).get('org'),syncN=0,shownTask='';
+async function sync(){
+  const n=++syncN,ses=clerk.session;
+  const set=(state,o)=>{if(n!==syncN)return;Object.assign(auth,{modules:[],until:'',admin:false,manager:false,orgName:''},o,{state});if(state!=='in')orgId='';render()};
+  const task=ses&&ses.currentTask?ses.currentTask.key:'';
+  if(task!==shownTask){
+    shownTask=task;$('task').replaceChildren();
+    const mount={'setup-mfa':'mountTaskSetupMFA','choose-organization':'mountTaskChooseOrganization','reset-password':'mountTaskResetPassword'}[task];
+    if(mount){const d=document.createElement('div');$('task').append(d);clerk[mount](d,{redirectUrlComplete:location.href})}
+  }
+  if(!ses)return set('out');
+  if(task||ses.status==='pending')return set('task');
+  const ms=clerk.user.organizationMemberships||[];
+  // ?org= only picks which of the user's own companies to open.
+  const want=hint&&ms.find(m=>(m.organization.publicMetadata||{}).org_code===hint);hint='';
+  const target=want?want.organization:clerk.organization||(ms[0]&&ms[0].organization);
+  if(!target)return set('noorg');
+  if(!clerk.organization||clerk.organization.id!==target.id){set('loading');await clerk.setActive({organization:target.id});return sync()}
+  let c;try{c=claimsOf(await clerk.session.getToken({skipCache:true}))}catch(e){return set('error')}
+  if(n!==syncN)return;
+  const name=clerk.organization.name,admin=c.platform_admin===true||c.platform_admin==='true';
+  if(!ORG_RE.test(c.org_code||''))return set('nocode',{orgName:name,admin});
+  orgId=c.org_code;
+  set('in',{orgName:name,admin,manager:c.suite_role==='org:admin',modules:Array.isArray(c.modules)?c.modules:[],until:String(c.plan_until||'')});
+}
+const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.crossOrigin='anonymous';for(const k in attrs||{})e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.append(e)});
+async function startLogin(){
+  try{
+    if(!/^pk_(test|live)_/.test(PK))throw new Error('Publishable key expected');
+    const host=atob(PK.split('_')[2]).replace(/\$$/,'');
+    if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
+    const f={pt:['pt-BR','ptBR'],es:['es-ES','esES']}[lang];
+    const [loc]=await Promise.all([f?import('./vendor/clerk-'+f[0]+'.js').then(m=>m[f[1]]).catch(()=>undefined):undefined,
+      addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),
+      addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':PK})]);
+    clerk=window.Clerk;
+    await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:loc,appearance:{variables:{colorPrimary:'#0F7F72'}}});
+    let last='';
+    clerk.addListener(({session,organization})=>{
+      const k=[session&&session.id,session&&session.status,session&&session.currentTask&&session.currentTask.key,organization&&organization.id].join('|');
+      if(k!==last){last=k;sync().catch(fail)}});
+    if(!last)await sync();
+  }catch(e){fail(e)}
+}
+function fail(e){console.error('Sign-in:',e&&e.message);auth.state='error';render()}
+if(LOGIN){
+  $('signIn').addEventListener('click',()=>clerk.openSignIn({withSignUp:false,fallbackRedirectUrl:location.href}));
+  $('signOut').addEventListener('click',()=>clerk.signOut({redirectUrl:location.href}));
+  $('me').addEventListener('click',()=>clerk.openUserProfile());
+  $('team').addEventListener('click',()=>clerk.openOrganizationProfile());
+  $('orgPick').addEventListener('change',e=>clerk.setActive({organization:e.target.value}).catch(fail));
+}
+applyStatic();render();checkAll();if(LOGIN)startLogin();
 }
 </script>
 </body>

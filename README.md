@@ -22,6 +22,30 @@ Built-in module addresses:
 
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
 
+## Sign-in (Clerk)
+
+`config.js` holds the Clerk **Publishable key**. While it is empty the hub works without sign-in. With a key, visitors sign in by invitation and see only their company's modules. Never put a Secret key (`sk_...`) in this repository.
+
+The hub reads five claims from the Clerk session token:
+
+```json
+{
+  "org_code": "{{org.public_metadata.org_code}}",
+  "suite_role": "{{org.role}}",
+  "modules": "{{org.public_metadata.modules}}",
+  "plan_until": "{{org.public_metadata.plan_until}}",
+  "platform_admin": "{{user.public_metadata.platform_admin}}"
+}
+```
+
+Each organization's public metadata: `{ "org_code": "acme-pagamentos", "modules": ["bia"], "plan_until": "2027-12-31" }`. The plan is valid through the end of `plan_until` (UTC); a missing code, module or date locks the card. Locked cards are display only: each module must check the same claims on its own server.
+
+`?org=` only picks which of the user's own companies to open. It never grants access.
+
+To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.server 8080` (or `npx serve -l 8080`) in this folder and open http://localhost:8080. Do not publish the hub with a `pk_test_` key.
+
+`vendor/` holds Clerk's own Portuguese and Spanish texts.
+
 ## Status
 
 Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
