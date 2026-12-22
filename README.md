@@ -1,6 +1,6 @@
 # Pilot Resilience Suite
 
-The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
+The start screen for the Pilot Resilience modules: Resilience Governance, the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
 
 Live page: https://pilotres.github.io/pilot-resilience-suite/
 
@@ -52,4 +52,4 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 
 ## Status
 
-Prototype. All four modules open from the hub. Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
+Prototype. The API, BIA, TIA and AIA open from the hub. Governance shows "Coming soon" until its portal is published: then add its address to `DEFAULTS` and set `ready:true` in `MODS` (`index.html`), add it to `returnTo` (`config.js`) and `governance` to the `modules` of the companies that have it. Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
