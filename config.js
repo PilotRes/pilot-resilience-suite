@@ -13,6 +13,8 @@ window.PR_CONFIG={
     'https://pilot-resilience-governance.onrender.com',
     'https://pilot-resilience-drp.onrender.com',
     'https://pilot-resilience-training.onrender.com',
-    'https://pilot-resilience-incidents.onrender.com'
+    'https://pilot-resilience-incidents.onrender.com',
+    'https://pilot-resilience-tpr.onrender.com',
+    'https://pilot-resilience-exercises.onrender.com'
   ]
 };
