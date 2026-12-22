@@ -1,6 +1,6 @@
 # Pilot Resilience Suite
 
-The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
+The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA), Application Impact Analysis (AIA) and Exercises and Tests. It is a single static page (`index.html`) in English, Portuguese and Spanish.
 
 Live page: https://pilotres.github.io/pilot-resilience-suite/
 
@@ -24,4 +24,4 @@ The fields, codes and endpoints the modules share are set out in the Pilot Resil
 
 ## Status
 
-Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
+Prototype. TIA, AIA and Exercises and Tests are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
