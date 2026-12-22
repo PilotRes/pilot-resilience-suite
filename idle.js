@@ -1,19 +1,19 @@
-// Signs a person of the Suite out after one hour without use. The same file in the hub and in every module.
+// Signs a person of the Suite out after 15 minutes without use. The same file in the hub and in every module.
 //
 // Clerk's own inactivity limit only counts once every page of the Suite is closed: an open page renews the session by
 // itself. This file measures real use (mouse, keyboard, touch) and ends the session for all pages together.
 // The pages are on different addresses, so the time of the last use travels in the person's own Clerk profile
-// (unsafeMetadata.pr_active: { <session id>: <time> }), written at most every four minutes and only while in use.
+// (unsafeMetadata.pr_active: { <session id>: <time> }), written at most every two minutes and only while in use.
 // A recording in progress counts as use, and so does whatever the page says in `hold` (an open incident).
-export const LIMIT = 60 * 60e3;
-export const WARN = 55 * 60e3;
-const SHARE = 4 * 60e3;
-const LOOK = 20e3;        // while the warning is on screen, how often to look at the other pages
+export const LIMIT = 15 * 60e3;
+export const WARN = 14 * 60e3;
+const SHARE = 2 * 60e3;
+const LOOK = 10e3;        // while the warning is on screen, how often to look at the other pages
 const KEY = 'pr-last-use'; // pages on the same address also share it in the browser
 const TEXTS = {
-  en: { title: 'Are you still there?', body: 'For your security, the Suite signs you out after 1 hour without use. It will happen in {n} min. Save what you have not saved yet.', stay: 'Stay signed in', bye: 'Signing out after 1 hour without use…' },
-  pt: { title: 'Você ainda está aí?', body: 'Por segurança, a Suite encerra a sua entrada após 1 hora sem uso. Isso vai acontecer em {n} min. Salve o que ainda não salvou.', stay: 'Continuar conectado', bye: 'Encerrando a entrada após 1 hora sem uso…' },
-  es: { title: '¿Sigue ahí?', body: 'Por seguridad, la Suite cierra su sesión tras 1 hora sin uso. Ocurrirá en {n} min. Guarde lo que todavía no guardó.', stay: 'Seguir conectado', bye: 'Cerrando la sesión tras 1 hora sin uso…' },
+  en: { title: 'Are you still there?', body: 'For your security, the Suite signs you out after 15 minutes without use. It will happen in {n} min. Save what you have not saved yet.', stay: 'Stay signed in', bye: 'Signing out after 15 minutes without use…' },
+  pt: { title: 'Você ainda está aí?', body: 'Por segurança, a Suite encerra a sua entrada após 15 minutos sem uso. Isso vai acontecer em {n} min. Salve o que ainda não salvou.', stay: 'Continuar conectado', bye: 'Encerrando a entrada após 15 minutos sem uso…' },
+  es: { title: '¿Sigue ahí?', body: 'Por seguridad, la Suite cierra su sesión tras 15 minutos sin uso. Ocurrirá en {n} min. Guarde lo que todavía no guardó.', stay: 'Seguir conectado', bye: 'Cerrando la sesión tras 15 minutos sin uso…' },
 };
 
 let page = null;          // what start() received
@@ -36,8 +36,10 @@ function used() {
   // The first move after a long absence (a computer that was asleep) must not bring the session back.
   if (page && session() && now - last >= LIMIT) { tick(); return; }
   if (now - last > 5e3 || now - local() > 5e3) local(now);
+  const back = now - last >= SHARE;
   last = now;
   hide();
+  if (back) tick(); // tells the other pages at once: they may be about to end the session
 }
 function onUse(e) {
   if (!e.isTrusted || box?.open) return; // with the warning on screen, the answer is its button (or Esc)
