@@ -68,7 +68,7 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 
 ## Service status
 
-Below the cards, everyone sees the status of the access (sign-in) and of each module. The access is checked every minute; the modules when the page opens and with **Check again**, so an open page does not keep them awake. When the Incidents module says `contingency: true` in `/health`, the hub shows a link straight to it.
+Below the cards, everyone sees the status of the access (sign-in) and of each module. The access is checked every minute; the modules when the page opens and with **Check again**, so an open page does not keep them awake. Pilot Resilience accounts also see whether each module's daily security copy is up to date (`backup` in `/health`). When the Incidents module says `contingency: true` in `/health`, the hub shows a link straight to it.
 
 ## AI Contingency module (`ai/`)
 
