@@ -374,7 +374,7 @@ function render(){
     return `<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
       <div class="act">${btn}${!m.local&&(!LOGIN||auth.admin)?`<button type="button" class="lnk" data-cfg="${hostOf(m)}">${s.setAddr}</button>`:''}</div></article>`}).join('');
-  $('chain').innerHTML=MODS.map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
+  $('chain').innerHTML=MODS.filter(m=>!m.local).map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
   const s=t();
