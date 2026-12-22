@@ -9,6 +9,10 @@ window.PR_CONFIG={
     'https://pilot-resilience-api.onrender.com',
     'https://pilot-resilience-bia.onrender.com',
     'https://pilot-resilience-tia.onrender.com',
-    'https://pilot-resilience-aia.onrender.com'
+    'https://pilot-resilience-aia.onrender.com',
+    'https://pilot-resilience-governance.onrender.com',
+    'https://pilot-resilience-drp.onrender.com',
+    'https://pilot-resilience-training.onrender.com',
+    'https://pilot-resilience-incidents.onrender.com'
   ]
 };

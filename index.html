@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilot Resilience Suite</title>
-<meta name="claude:search" content="A launcher hub for the Pilot Resilience suite: one start screen with the brand logo and five modules, Resilience Governance, the document-analysis API and Business, Technology and Application Impact Analysis. Each module card opens its own system, and a settings panel stores the address of each one. English, Portuguese and Spanish. Deep teal screen with teal and amber accents, like an app home screen or product portal.">
+<meta name="claude:search" content="The start screen of the Pilot Resilience suite: one sign-in and a card for each module, from governance, risks and the impact analyses to recovery plans, exercises, training, incidents and AI contingency. English, Portuguese and Spanish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,6 +42,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .mods{margin-top:-84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(11,42,51,.12)}
 .mod .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mod.wide{grid-column:1/-1}.mod.wide p{max-width:60em}
 .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:light-dark(#E2F4F1,#123F4A)}
 .chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .chip.on{background:light-dark(#D8F2EE,#134A47);color:light-dark(#0D6B60,#7FE0D3)}
@@ -203,7 +204,15 @@ en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',
   api:{step:'Step 0 · optional',name:'Install Pilot Resilience API',short:'Pilot Resilience API',desc:'Connect to your company documents (policies, plans, process maps, contracts) and let the API pre-fill the analyses below.',cta:'Connect API',chain:'Reads existing documents and extracts processes, owners, systems and vendors.'},
   bia:{step:'Step 1',name:'Business Impact Analysis',short:'Business Impact Analysis',desc:'Start from the beginning: list critical processes, impact over time, RTO, RPO and minimum resources.',cta:'Start BIA',chain:'Sets which processes are critical and how long each can stop.'},
   tia:{step:'Step 2',name:'Technology Impact Analysis',short:'Technology Impact Analysis',desc:'Map infrastructure, sites and vendors behind each critical process and compare recovery capability with BIA targets.',cta:'Start TIA',chain:'Checks whether infrastructure and vendors can recover within those limits.'},
-  aia:{step:'Step 3',name:'Application Impact Analysis',short:'Application Impact Analysis',desc:'Assess each application and its data: dependencies, recovery time, data loss tolerance and gaps.',cta:'Start AIA',chain:'Checks each application and its data against the same targets.'}}},
+  aia:{step:'Step 3',name:'Application Impact Analysis',short:'Application Impact Analysis',desc:'Assess each application and its data: dependencies, recovery time, data loss tolerance and gaps.',cta:'Start AIA',chain:'Checks each application and its data against the same targets.'},
+  risk:{step:'Company-wide',name:'Risk Assessment',short:'Risk Assessment',desc:'An agent interviews you about the company as a whole and suggests its main risks. You accept, reject or edit each one.',cta:'Start risk assessment',chain:'Shows what could disrupt the company as a whole.'},
+  climate:{step:'Company-wide',name:'Climate Risk',short:'Climate Risk',desc:'See which natural hazards threaten each of your sites and what to prepare for.',cta:'Assess climate risk',chain:'Adds the natural hazards of each site to the risks.'},
+  tpr:{step:'After the BIA',name:'Third-Party Resilience',short:'Third-Party Resilience',desc:'Bring in the third parties found in the BIA, record the contingency for each one and compare it with the RTO.',cta:'Open third parties',chain:'Checks whether each supplier has a contingency that starts in time.'},
+  drp:{step:'After the analyses',name:'Disaster Recovery Plan',short:'Disaster Recovery Plan',desc:'Turn the TIA results into a recovery plan: teams, order of recovery, a runbook for each system and tests against the RTO.',cta:'Start DRP',chain:'Says who recovers what, in which order, and shows with tests whether the target is met.'},
+  ex:{step:'After the analyses',name:'Exercises and Tests',short:'Exercises and Tests',desc:'Say or write how you would like the exercise to be. Get a ready template, or a plan personalised by AI with the data of the other modules.',cta:'Plan an exercise',chain:'Proves, with people and systems, that the targets can be met.'},
+  training:{step:'People · any time',name:'Awareness and Training',short:'Awareness and Training',desc:'Trainings for each audience and tabletop exercises built from your processes, people responsible and recovery times. Use ready-made templates or let the AI write them.',cta:'Start training',chain:'Prepares people to decide and act within those limits, and records the gaps found.'},
+  incidents:{step:'When something happens',name:'Incident and Crisis Management',desc:'Declare the incident, follow each affected service against its RTO, decide whether it is a crisis, record decisions and approve messages.',cta:'Open incidents',short:'Incident and Crisis Management',chain:'Runs the response against the same targets when something fails.'},
+  aic:{step:'Additional module',name:'AI Contingency',short:'AI Contingency',desc:'Choose the AI you use and the one you want as backup. Get a step-by-step procedure to export, encrypt, back up, check and recover your data, with tests that show whether the backup works.',cta:'Start AI contingency'}}},
 pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',signToOpen:'Entre para abrir',
  gOut:'O acesso é por convite. Entre para abrir os módulos da sua empresa.',gLoading:'Verificando seu acesso…',gTask:'Falta uma etapa para continuar.',gError:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',gNoOrg:'Sua conta ainda não está ligada a uma empresa. Escreva para contact@pilotresilience.com.',gNoCode:'A configuração desta empresa ainda não terminou. Escreva para contact@pilotresilience.com.',
  connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
@@ -223,7 +232,15 @@ pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta'
   api:{step:'Etapa 0 · opcional',name:'Instalar a Pilot Resilience API',short:'Pilot Resilience API',desc:'Conecte os documentos da sua empresa (políticas, planos, mapas de processos, contratos) e deixe a API pré-preencher as análises abaixo.',cta:'Conectar API',chain:'Lê os documentos existentes e extrai processos, responsáveis, sistemas e fornecedores.'},
   bia:{step:'Etapa 1',name:'Análise de Impacto no Negócio (BIA)',short:'Análise de Impacto no Negócio',desc:'Comece do início: liste os processos críticos, o impacto ao longo do tempo, RTO, RPO e recursos mínimos.',cta:'Iniciar BIA',chain:'Define quais processos são críticos e por quanto tempo cada um pode parar.'},
   tia:{step:'Etapa 2',name:'Análise de Impacto em Tecnologia (TIA)',short:'Análise de Impacto em Tecnologia',desc:'Mapeie a infraestrutura, os locais e os fornecedores por trás de cada processo crítico e compare a capacidade de recuperação com as metas da BIA.',cta:'Iniciar TIA',chain:'Verifica se a infraestrutura e os fornecedores conseguem se recuperar dentro desses limites.'},
-  aia:{step:'Etapa 3',name:'Análise de Impacto em Aplicações (AIA)',short:'Análise de Impacto em Aplicações',desc:'Avalie cada aplicação e seus dados: dependências, tempo de recuperação, tolerância à perda de dados e lacunas.',cta:'Iniciar AIA',chain:'Verifica cada aplicação e seus dados em relação às mesmas metas.'}}},
+  aia:{step:'Etapa 3',name:'Análise de Impacto em Aplicações (AIA)',short:'Análise de Impacto em Aplicações',desc:'Avalie cada aplicação e seus dados: dependências, tempo de recuperação, tolerância à perda de dados e lacunas.',cta:'Iniciar AIA',chain:'Verifica cada aplicação e seus dados em relação às mesmas metas.'},
+  risk:{step:'Empresa toda',name:'Avaliação de Riscos',short:'Avaliação de Riscos',desc:'Um agente entrevista você sobre a empresa como um todo e sugere os principais riscos. Você aceita, rejeita ou edita cada um.',cta:'Iniciar avaliação de riscos',chain:'Mostra o que pode interromper a empresa como um todo.'},
+  climate:{step:'Empresa toda',name:'Risco Climático',short:'Risco Climático',desc:'Veja quais ameaças naturais atingem cada uma das suas unidades e para o que se preparar.',cta:'Avaliar risco climático',chain:'Soma aos riscos as ameaças naturais de cada unidade.'},
+  tpr:{step:'Depois da BIA',name:'Resiliência de Terceiros',short:'Resiliência de Terceiros',desc:'Traga os terceiros identificados na BIA, registre a contingência de cada um e compare com o RTO.',cta:'Abrir terceiros',chain:'Verifica se cada fornecedor tem uma contingência que entra em operação a tempo.'},
+  drp:{step:'Depois das análises',name:'Plano de Recuperação de Desastres (DRP)',short:'Plano de Recuperação de Desastres',desc:'Transforme o resultado da TIA em um plano de recuperação: equipes, ordem de recuperação, roteiro de cada sistema e testes em relação ao RTO.',cta:'Iniciar DRP',chain:'Diz quem recupera o quê, em que ordem, e mostra com testes se a meta é cumprida.'},
+  ex:{step:'Depois das análises',name:'Exercícios e Testes',short:'Exercícios e Testes',desc:'Fale ou escreva como gostaria que o exercício fosse. Receba um modelo pronto ou um plano personalizado por IA com os dados dos outros módulos.',cta:'Planejar exercício',chain:'Comprova, com pessoas e sistemas, que as metas podem ser cumpridas.'},
+  training:{step:'Pessoas · a qualquer momento',name:'Conscientização e Treinamento',short:'Conscientização e Treinamento',desc:'Treinamentos para cada público e exercícios de mesa (tabletop) montados com seus processos, responsáveis e tempos de recuperação. Use modelos prontos ou deixe a IA escrever.',cta:'Iniciar treinamento',chain:'Prepara as pessoas para decidir e agir dentro desses limites e registra as lacunas encontradas.'},
+  incidents:{step:'Quando algo acontece',name:'Gestão de Incidentes e de Crise',desc:'Declare o incidente, acompanhe cada serviço afetado em relação ao RTO, avalie se é uma crise, registre as decisões e aprove as mensagens.',cta:'Abrir incidentes',short:'Gestão de Incidentes e de Crise',chain:'Conduz a resposta pelas mesmas metas quando algo falha.'},
+  aic:{step:'Módulo adicional',name:'Contingência de IA',short:'Contingência de IA',desc:'Escolha a IA que você usa e a que quer ter como backup. Receba um procedimento passo a passo para extrair, criptografar, guardar, checar e recuperar seus dados, com testes que mostram se a contingência funciona.',cta:'Iniciar contingência de IA'}}},
 es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',signToOpen:'Inicie sesión para abrir',
  gOut:'El acceso es por invitación. Inicie sesión para abrir los módulos de su empresa.',gLoading:'Verificando su acceso…',gTask:'Falta un paso para continuar.',gError:'El servicio de inicio de sesión no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',gNoOrg:'Su cuenta aún no está vinculada a una empresa. Escriba a contact@pilotresilience.com.',gNoCode:'La configuración de esta empresa aún no ha terminado. Escriba a contact@pilotresilience.com.',
  connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
@@ -243,17 +260,37 @@ es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',ac
   api:{step:'Paso 0 · opcional',name:'Instalar Pilot Resilience API',short:'Pilot Resilience API',desc:'Conecte los documentos de su empresa (políticas, planes, mapas de procesos, contratos) y deje que la API complete de antemano los análisis siguientes.',cta:'Conectar API',chain:'Lee los documentos existentes y extrae procesos, responsables, sistemas y proveedores.'},
   bia:{step:'Paso 1',name:'Análisis de Impacto al Negocio (BIA)',short:'Análisis de Impacto al Negocio',desc:'Empiece desde el principio: liste los procesos críticos, el impacto en el tiempo, RTO, RPO y recursos mínimos.',cta:'Iniciar BIA',chain:'Define qué procesos son críticos y cuánto tiempo puede detenerse cada uno.'},
   tia:{step:'Paso 2',name:'Análisis de Impacto Tecnológico (TIA)',short:'Análisis de Impacto Tecnológico',desc:'Mapee la infraestructura, las sedes y los proveedores detrás de cada proceso crítico y compare la capacidad de recuperación con las metas del BIA.',cta:'Iniciar TIA',chain:'Verifica si la infraestructura y los proveedores pueden recuperarse dentro de esos límites.'},
-  aia:{step:'Paso 3',name:'Análisis de Impacto en Aplicaciones (AIA)',short:'Análisis de Impacto en Aplicaciones',desc:'Evalúe cada aplicación y sus datos: dependencias, tiempo de recuperación, tolerancia a la pérdida de datos y brechas.',cta:'Iniciar AIA',chain:'Verifica cada aplicación y sus datos frente a las mismas metas.'}}}};
+  aia:{step:'Paso 3',name:'Análisis de Impacto en Aplicaciones (AIA)',short:'Análisis de Impacto en Aplicaciones',desc:'Evalúe cada aplicación y sus datos: dependencias, tiempo de recuperación, tolerancia a la pérdida de datos y brechas.',cta:'Iniciar AIA',chain:'Verifica cada aplicación y sus datos frente a las mismas metas.'},
+  risk:{step:'Toda la empresa',name:'Evaluación de Riesgos',short:'Evaluación de Riesgos',desc:'Un agente le entrevista sobre la empresa en su conjunto y sugiere sus principales riesgos. Usted acepta, rechaza o edita cada uno.',cta:'Iniciar evaluación de riesgos',chain:'Muestra qué podría interrumpir la empresa en su conjunto.'},
+  climate:{step:'Toda la empresa',name:'Riesgo Climático',short:'Riesgo Climático',desc:'Vea qué amenazas naturales afectan a cada una de sus sedes y para qué prepararse.',cta:'Evaluar riesgo climático',chain:'Suma a los riesgos las amenazas naturales de cada sede.'},
+  tpr:{step:'Después del BIA',name:'Resiliencia de Terceros',short:'Resiliencia de Terceros',desc:'Traiga los terceros identificados en el BIA, registre la contingencia de cada uno y compárela con el RTO.',cta:'Abrir terceros',chain:'Verifica si cada proveedor tiene una contingencia que entra en operación a tiempo.'},
+  drp:{step:'Después de los análisis',name:'Plan de Recuperación ante Desastres (DRP)',short:'Plan de Recuperación ante Desastres',desc:'Convierta el resultado del TIA en un plan de recuperación: equipos, orden de recuperación, guía de cada sistema y pruebas frente al RTO.',cta:'Iniciar DRP',chain:'Dice quién recupera qué, en qué orden, y muestra con pruebas si se cumple la meta.'},
+  ex:{step:'Después de los análisis',name:'Ejercicios y Pruebas',short:'Ejercicios y Pruebas',desc:'Diga o escriba cómo le gustaría que fuera el ejercicio. Reciba una plantilla lista o un plan personalizado por IA con los datos de los otros módulos.',cta:'Planificar ejercicio',chain:'Demuestra, con personas y sistemas, que las metas se pueden cumplir.'},
+  training:{step:'Personas · en cualquier momento',name:'Concientización y Capacitación',short:'Concientización y Capacitación',desc:'Capacitaciones para cada público y ejercicios de mesa (tabletop) armados con sus procesos, responsables y tiempos de recuperación. Use plantillas listas o deje que la IA los escriba.',cta:'Iniciar capacitación',chain:'Prepara a las personas para decidir y actuar dentro de esos límites y registra las brechas encontradas.'},
+  incidents:{step:'Cuando algo ocurre',name:'Gestión de Incidentes y de Crisis',desc:'Declare el incidente, siga cada servicio afectado frente a su RTO, evalúe si es una crisis, registre las decisiones y apruebe los mensajes.',cta:'Abrir incidentes',short:'Gestión de Incidentes y de Crisis',chain:'Conduce la respuesta según las mismas metas cuando algo falla.'},
+  aic:{step:'Módulo adicional',name:'Contingencia de IA',short:'Contingencia de IA',desc:'Elija la IA que usa y la que quiere tener como respaldo. Reciba un procedimiento paso a paso para extraer, cifrar, respaldar, verificar y recuperar sus datos, con pruebas que muestran si la contingencia funciona.',cta:'Iniciar contingencia de IA'}}}};
 const ICON={
 governance:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 2.9 8.3 7 10 4.1-1.7 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10" stroke="#F2A541"/></svg>',
 api:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2A541" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><circle cx="11" cy="14" r="3"/><path d="M13.2 16.2 16 19"/></svg>',
 bia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="12" r="2.5" stroke="#F2A541"/><path d="M7 10.5 10 7M14 7l3 3.5M7 13.5 10 17M14 17l3-3.5"/></svg>',
 tia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>',
-aia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>'};
+aia:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>',
+risk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 20H3z"/><path d="M12 10v4M12 17h.01" stroke="#F2A541"/></svg>',
+climate:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 1 1 .7-7.9A5.5 5.5 0 0 1 18 9a3 3 0 0 1 0 6z"/><path d="m12 14-2 4h3l-2 4" stroke="#F2A541"/></svg>',
+tpr:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5" stroke="#F2A541"/><path d="M7.3 11 16.7 6"/><path stroke-dasharray="2 3.5" d="M7.3 13 16.7 18"/></svg>',
+drp:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 20v-4h4"/><path d="M12 8v4l3 2" stroke="#F2A541"/></svg>',
+ex:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 13 2.5 2.5 4.5-5" stroke="#F2A541"/></svg>',
+training:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6" stroke="#F2A541"/></svg>',
+incidents:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2A541" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+aic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="12" y="12" width="9" height="9" rx="2" stroke="#F2A541"/><path d="M16 4h2a2 2 0 0 1 2 2v2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>'};
 // ready:false shows "Coming soon" while the module has no address in DEFAULTS.
-const MODS=[{id:'governance',ready:false},{id:'api',ready:true},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true}];
+// ready:false = "Coming soon". host/path: a page inside another module, with that module's address, status and plan.
+// local: a page of this same site. The id is also the module's code in the company's plan (`modules`).
+const MODS=[{id:'governance',ready:true},{id:'api',ready:true},{id:'risk',ready:true,host:'bia',path:'risks'},{id:'climate',ready:false},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true},{id:'tpr',ready:false},{id:'drp',ready:true},{id:'ex',ready:false},{id:'training',ready:true},{id:'incidents',ready:true},{id:'aic',ready:true,local:'ai/'}];
+const hostOf=m=>m.host||m.id;
+const OWN=MODS.filter(m=>!m.host&&!m.local);
 // Public addresses built into the hub. No keys here: this page is public.
-const DEFAULTS={api:'https://pilot-resilience-api.onrender.com',bia:'https://pilot-resilience-bia.onrender.com',tia:'https://pilot-resilience-tia.onrender.com',aia:'https://pilot-resilience-aia.onrender.com',...(window.PR_CONFIG||{}).modules};
+const DEFAULTS={api:'https://pilot-resilience-api.onrender.com',bia:'https://pilot-resilience-bia.onrender.com',tia:'https://pilot-resilience-tia.onrender.com',aia:'https://pilot-resilience-aia.onrender.com',governance:'https://pilot-resilience-governance.onrender.com',drp:'https://pilot-resilience-drp.onrender.com',training:'https://pilot-resilience-training.onrender.com',incidents:'https://pilot-resilience-incidents.onrender.com',...(window.PR_CONFIG||{}).modules};
 const KEY='pr-suite-urls',OKEY='pr-suite-org',IKEY='pr-suite-org-id',LKEY='pr-suite-lang';
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -285,10 +322,11 @@ if(!LOGIN){const q=new URLSearchParams(location.search),qo=q.get('org'),qn=q.get
  if(qo&&ORG_RE.test(qo)){orgId=qo;save(IKEY,orgId)}
  if(qn){org.value=qn.slice(0,150);save(OKEY,org.value)}}
 
-const addr=id=>((!LOGIN||auth.admin)&&urls[id])||DEFAULTS[id]||'';
+const LOCAL=Object.fromEntries(MODS.filter(m=>m.local).map(m=>[m.id,new URL(m.local,location.origin+location.pathname).href]));
+const addr=id=>LOCAL[id]||((!LOGIN||auth.admin)&&urls[id])||DEFAULTS[id]||'';
 // Display only: each module checks the plan again on its own server.
 const inPlan=id=>auth.state==='in'&&auth.modules.includes(id)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)&&auth.until>=new Date().toISOString().slice(0,10);
-const health={},tokens={};
+const health=Object.fromEntries(Object.keys(LOCAL).map(id=>[id,'online'])),tokens={}; // local pages are part of this site
 function healthUrl(u){const x=new URL(u);x.pathname=x.pathname.replace(/\/?$/,'/health');x.search='';x.hash='';return x.href}
 async function check(id){
   const u=addr(id),tok=(tokens[id]||0)+1;tokens[id]=tok;
@@ -304,10 +342,10 @@ async function check(id){
   if(tokens[id]!==tok)return;
   health[id]=ok?'online':'offline';render();
 }
-const checkAll=()=>MODS.forEach(m=>check(m.id));
+const checkAll=()=>OWN.forEach(m=>check(m.id));
 function link(m){
-  const u=addr(m.id);if(!u)return '';
-  try{const x=new URL(u);x.searchParams.set('org',orgId);const n=LOGIN?auth.orgName:org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
+  const u=addr(hostOf(m));if(!u)return '';
+  try{const x=new URL(u);if(m.path)x.pathname=x.pathname.replace(/\/?$/,'/'+m.path);x.searchParams.set('org',orgId);const n=LOGIN?auth.orgName:org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
 }
 function applyStatic(){
   const s=t();
@@ -323,23 +361,24 @@ function render(){
   $('orgIdShow').textContent=s.companyId+': '+orgId;
   if(LOGIN)renderAuth();
   $('mods').innerHTML=MODS.map(m=>{
-    const x=s.mods[m.id],head=c=>`<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
+    const x=s.mods[m.id],head=c=>`<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>`;
     if(LOGIN&&auth.state!=='in')return head(s.signToOpen)+'</article>';
-    if(LOGIN&&!inPlan(m.id))return head(auth.modules.includes(m.id)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
+    if(LOGIN&&!m.ready&&!addr(m.id))return head(s.soon)+'</article>';
+    if(LOGIN&&!inPlan(hostOf(m)))return head(auth.modules.includes(hostOf(m))&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
     const h=link(m);
-    const st=health[m.id]||'checking';
+    const st=health[hostOf(m)]||'checking';
     const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
     const btn=h?`<a class="btn go" href="${esc(h)}" target="_blank" rel="noopener">${x.cta}</a>`
-      :`<button type="button" class="go" aria-disabled="true"${!LOGIN||auth.admin?` data-cfg="${m.id}"`:''}>${x.cta}</button>`;
-    return `<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
+      :`<button type="button" class="go" aria-disabled="true"${!LOGIN||auth.admin?` data-cfg="${hostOf(m)}"`:''}>${x.cta}</button>`;
+    return `<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
-      <div class="act">${btn}${!LOGIN||auth.admin?`<button type="button" class="lnk" data-cfg="${m.id}">${s.setAddr}</button>`:''}</div></article>`}).join('');
+      <div class="act">${btn}${!m.local&&(!LOGIN||auth.admin)?`<button type="button" class="lnk" data-cfg="${hostOf(m)}">${s.setAddr}</button>`:''}</div></article>`}).join('');
   $('chain').innerHTML=MODS.map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
   const s=t();
-  $('cfgFields').innerHTML=MODS.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
+  $('cfgFields').innerHTML=OWN.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
   $('u-orgid').value=orgId;$('u-orgid').disabled=LOGIN;
   $('cfg').showModal();
   if(focus)$('u-'+focus)?.focus();
@@ -353,7 +392,7 @@ $('cfgCancel').addEventListener('click',()=>$('cfg').close());
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(b)openCfg(b.dataset.cfg)});
 $('cfgForm').addEventListener('submit',()=>{
   const id=$('u-orgid').value.trim();if(!LOGIN&&ORG_RE.test(id)){orgId=id;save(IKEY,orgId)}
-  MODS.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
+  OWN.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
   save(KEY,JSON.stringify(urls));render();checkAll();
 });
 // ---- Sign-in with Clerk ----

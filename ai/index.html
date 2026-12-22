@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Contingency | Pilot Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--deep:#0F3D4C;--deeper:#0B2A33;--teal:#2BB3A3;--amber:#F2A541;--mist:#EAF4F3;
+--bg:light-dark(#F5FAF9,#081E25);--card:light-dark(#fff,#0F2E38);--ink:light-dark(#0B2A33,#EAF4F3);--sub:light-dark(#4A6670,#A9C4C6);--line:light-dark(#D5E5E4,#1E4552);
+--ok:light-dark(#0D6B60,#7FE0D3);--okbg:light-dark(#D8F2EE,#134A47);--wr:light-dark(#7A490C,#F7C98A);--wrbg:light-dark(#FDF1DE,#3A3020);--bad:light-dark(#A32A1E,#FFB4A8);--badbg:light-dark(#FBE3DF,#4A221D)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;padding:0 18px;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--deep);color:var(--mist)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:inherit;text-decoration:none;min-height:44px}
+.brand span{color:var(--teal)}
+.langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
+.langs button{background:transparent;color:#BFD7D8;border-radius:0;padding:0 12px;min-width:44px;font-size:14px}
+.langs button[aria-pressed=true]{background:var(--teal);color:#062A2A}
+.hero{background:var(--deep);color:var(--mist);padding:28px 0 44px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;max-width:20em}
+.hero p{color:#BFD7D8;max-width:44em;font-size:17px;margin:14px 0 26px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}
+.pair svg{margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.hero label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#BFD7D8;align-content:start}
+.hero select,.hero input{font:16px Inter,sans-serif;min-height:46px;width:100%;border-radius:10px;border:1px solid #2E6474;background:var(--deeper);color:var(--mist);padding:0 12px;color-scheme:dark}
+.pair select{font:700 19px Manrope,sans-serif;min-height:56px}
+[hidden]{display:none!important}
+
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding-top:36px;padding-bottom:64px;align-items:start}
+nav{position:sticky;top:20px}
+nav a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:var(--sub);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav a span{font-weight:500;font-variant-numeric:tabular-nums}
+nav a.full span{color:var(--ok);font-weight:700}
+.acts{display:grid;gap:8px;margin-top:18px}
+.go{background:var(--teal);color:#062A2A}.go:hover{background:#38C7B6}
+.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}.sec:hover{border-color:var(--teal)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--sub);font-size:15px;margin:0 0 30px}
+.sum b{color:var(--ink);font-weight:600}
+.phase{margin-bottom:44px;scroll-margin-top:20px}
+.phase h2{font-size:27px;padding-bottom:12px;border-bottom:3px solid var(--teal)}
+.st{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.st input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;accent-color:#1E8F82;cursor:pointer}
+.st h3{font-size:18px}.st h3 label{cursor:pointer}
+.st p{margin:6px 0 0;color:var(--sub);max-width:46em}
+.st.done h3{color:var(--sub)}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:light-dark(#E6F0EF,#173C48);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.box{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.box div{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 2px 14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--sub)}
+.box button{background:transparent;color:var(--ok);font-size:14px;padding:0 12px}
+.box pre{margin:0;padding:14px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.box.pr pre{font:15px/1.55 Inter,sans-serif;white-space:pre-wrap}
+.st .wr{background:var(--wrbg);color:var(--wr);padding:10px 14px;border-radius:10px;margin-top:12px;font-size:15px}
+.lk{font-size:14px}.lk a{color:var(--ok);margin-right:14px}
+.pf{display:flex;gap:8px;margin-top:12px}
+.pf button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.pf button[aria-pressed=true][data-v=pass]{background:var(--okbg);color:var(--ok);border-color:currentColor}
+.pf button[aria-pressed=true][data-v=fail]{background:var(--badbg);color:var(--bad);border-color:currentColor}
+.ev{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.ev label{display:grid;gap:6px;font-weight:600;font-size:14px;align-content:start}
+.ev input,.ev textarea{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px;width:100%}
+.ev .all{grid-column:1/-1}
+.verdict{margin-top:20px;padding:16px 18px;border-radius:12px;background:light-dark(#E8EEF0,#1E3A44)}
+.verdict b{display:block;font:700 19px Manrope,sans-serif}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.no{background:var(--badbg);color:var(--bad)}
+.note{font-size:14px;color:var(--sub);max-width:50em}
+footer{background:var(--deeper);color:#9FBEC1;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:26px}nav{position:static}#toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.acts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.pair svg{transform:rotate(90deg);margin:0 auto}}
+@media print{:root{color-scheme:light}header .langs,.hero,nav,.box button,footer{display:none!important}header{background:none;color:#0B2A33}.lay{display:block;padding-top:0}.st,.box,.verdict{break-inside:avoid}.phase h2{break-after:avoid}.box pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" id="home" href="../"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg><div>Pilot <span>Resilience</span></div></a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="es" lang="es" title="Español">ES</button></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1 data-t="h1"></h1><p data-t="intro"></p>
+  <div class="pair">
+    <label><span data-t="src"></span><select id="src"></select><input id="srcName" maxlength="40"></label>
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2A541" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    <label><span data-t="tgt"></span><select id="tgt"></select><input id="tgtName" maxlength="40"></label>
+  </div>
+  <div class="opts">
+    <label><span data-t="acct"></span><select id="acct"></select></label>
+    <label><span data-t="os"></span><select id="os"></select></label>
+    <label><span data-t="rpo"></span><select id="rpo"></select></label>
+    <label><span data-t="rto"></span><select id="rto"></select></label>
+  </div>
+</div></section>
+<div class="wrap lay">
+  <nav><div id="toc"></div><div class="acts">
+    <button type="button" class="go" id="print" data-t="print"></button>
+    <button type="button" class="sec" id="md" data-t="md"></button>
+    <button type="button" class="sec" id="fresh" data-t="fresh"></button></div></nav>
+  <main><p class="sum" id="sum"></p><div id="out"></div><p class="note" id="foot"></p></main>
+</div>
+<footer><div class="wrap"><span data-t="footer"></span><span>pilotresilience.com</span></div></footer>
+<script src="content.js"></script>
+<script>
+{
+const UI={
+en:{title:'AI Contingency',h1:'If your AI goes down, keep working in another one.',intro:'Choose the AI you use and the one you want as backup. The procedure below adapts to your choice, from data export to the tests that prove the backup works.',
+ src:'AI I use today',tgt:'Backup AI',nm:'Platform name',other:'Another platform',acct:'Account type',accts:{personal:'Personal',org:'Company (Team, Business, Enterprise)'},os:'Computer',
+ rpo:'Back up every (RPO)',rto:'Be working again within (RTO)',day:'day',days:'days',hour:'hour',hours:'hours',print:'Print or save as PDF',md:'Download (.md)',fresh:'Start new run',
+ freshQ:'Start a new run? The checks, tests and notes of the current one are cleared and a new verification code is created. Download the current record first if you need it as evidence.',
+ run:'Run of',code:'Verification code',company:'Company',cmd:{win:'PowerShell',mac:'Terminal',linux:'Terminal'},prompt:'Prompt',copy:'Copy',copied:'Copied',copyFail:'Select and copy',unsure:'This path was not confirmed on an official page. Check it in the platform before relying on it.',
+ pass:'Passed',fail:'Failed',mins:'Minutes from the start of the clock to the first usable answer',who:'Performed by',notes:'Gaps found and actions',
+ vOk:'Contingency validated',vOkD:(t,m,r)=>`${t} took over in ${m} minutes, within the ${r}-minute RTO.`,vNo:'Contingency not validated',vFail:'Failed: ',vTime:(m,r)=>`Recovery took ${m} minutes and the RTO is ${r}.`,vNoD:'Record the cause and the action below, correct it and repeat the test.',vPend:'Validation pending',vPendD:(a,b,m)=>`${a} steps and ${b} tests still open.${m?' Enter the recovery time.':''}`,
+ foot:d=>`Platform paths reviewed on ${d}. Menus change; when one differs, follow the official link in the step. Progress stays in this browser only. This page never receives your data, exports or passwords.`,footer:'Pilot Resilience Suite · prototype',step:'Step',done:'done',open:'open'},
+pt:{title:'Contingência de IA',h1:'Se a sua IA sair do ar, continue trabalhando em outra.',intro:'Escolha a IA que você usa e a que quer ter como backup. O procedimento abaixo se adapta à sua escolha, da extração dos dados aos testes que provam que a contingência funciona.',
+ src:'IA que uso hoje',tgt:'IA de backup',nm:'Nome da plataforma',other:'Outra plataforma',acct:'Tipo de conta',accts:{personal:'Pessoal',org:'Empresa (Team, Business, Enterprise)'},os:'Computador',
+ rpo:'Fazer backup a cada (RPO)',rto:'Voltar a trabalhar em até (RTO)',day:'dia',days:'dias',hour:'hora',hours:'horas',print:'Imprimir ou salvar em PDF',md:'Baixar (.md)',fresh:'Iniciar nova execução',
+ freshQ:'Iniciar uma nova execução? As marcações, os testes e as anotações da atual serão apagados e um novo código de verificação será criado. Baixe o registro atual antes, se precisar dele como evidência.',
+ run:'Execução de',code:'Código de verificação',company:'Empresa',cmd:{win:'PowerShell',mac:'Terminal',linux:'Terminal'},prompt:'Prompt',copy:'Copiar',copied:'Copiado',copyFail:'Selecione e copie',unsure:'Este caminho não foi confirmado em página oficial. Confira na plataforma antes de depender dele.',
+ pass:'Passou',fail:'Falhou',mins:'Minutos do início do relógio até a primeira resposta aproveitável',who:'Executado por',notes:'Lacunas encontradas e ações',
+ vOk:'Contingência validada',vOkD:(t,m,r)=>`O ${t} assumiu em ${m} minutos, dentro do RTO de ${r} minutos.`,vNo:'Contingência não validada',vFail:'Falhou: ',vTime:(m,r)=>`A recuperação levou ${m} minutos e o RTO é de ${r}.`,vNoD:'Registre a causa e a ação abaixo, corrija e repita o teste.',vPend:'Validação pendente',vPendD:(a,b,m)=>`Etapas em aberto: ${a}. Testes em aberto: ${b}.${m?' Informe o tempo de recuperação.':''}`,
+ foot:d=>`Caminhos das plataformas revisados em ${d}. Os menus mudam; se algum estiver diferente, siga o link oficial da etapa. O progresso fica só neste navegador. Esta página nunca recebe seus dados, exportações ou senhas.`,footer:'Pilot Resilience Suite · protótipo',step:'Etapa',done:'feita',open:'em aberto'},
+es:{title:'Contingencia de IA',h1:'Si su IA deja de funcionar, siga trabajando en otra.',intro:'Elija la IA que usa y la que quiere tener como respaldo. El procedimiento de abajo se adapta a su elección, desde la extracción de los datos hasta las pruebas de que la contingencia funciona.',
+ src:'IA que uso hoy',tgt:'IA de respaldo',nm:'Nombre de la plataforma',other:'Otra plataforma',acct:'Tipo de cuenta',accts:{personal:'Personal',org:'Empresa (Team, Business, Enterprise)'},os:'Computadora',
+ rpo:'Respaldar cada (RPO)',rto:'Volver a trabajar en hasta (RTO)',day:'día',days:'días',hour:'hora',hours:'horas',print:'Imprimir o guardar en PDF',md:'Descargar (.md)',fresh:'Iniciar nueva ejecución',
+ freshQ:'¿Iniciar una nueva ejecución? Las marcas, pruebas y notas de la actual se borrarán y se creará un nuevo código de verificación. Descargue antes el registro actual si lo necesita como evidencia.',
+ run:'Ejecución del',code:'Código de verificación',company:'Empresa',cmd:{win:'PowerShell',mac:'Terminal',linux:'Terminal'},prompt:'Prompt',copy:'Copiar',copied:'Copiado',copyFail:'Seleccione y copie',unsure:'Esta ruta no se confirmó en una página oficial. Verifíquela en la plataforma antes de depender de ella.',
+ pass:'Pasó',fail:'Falló',mins:'Minutos desde el inicio del reloj hasta la primera respuesta utilizable',who:'Ejecutado por',notes:'Brechas encontradas y acciones',
+ vOk:'Contingencia validada',vOkD:(t,m,r)=>`${t} asumió en ${m} minutos, dentro del RTO de ${r} minutos.`,vNo:'Contingencia no validada',vFail:'Falló: ',vTime:(m,r)=>`La recuperación tardó ${m} minutos y el RTO es de ${r}.`,vNoD:'Registre la causa y la acción abajo, corrija y repita la prueba.',vPend:'Validación pendiente',vPendD:(a,b,m)=>`Pasos abiertos: ${a}. Pruebas abiertas: ${b}.${m?' Indique el tiempo de recuperación.':''}`,
+ foot:d=>`Rutas de las plataformas revisadas el ${d}. Los menús cambian; si alguno es distinto, siga el enlace oficial del paso. El progreso queda solo en este navegador. Esta página nunca recibe sus datos, exportaciones ni contraseñas.`,footer:'Pilot Resilience Suite · prototipo',step:'Paso',done:'hecho',open:'abierto'}};
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+// Same keys as the hub, so the company and language carry over.
+const qo=q.get('org'),org=/^[A-Za-z0-9._-]{1,64}$/.test(qo||'')?qo:load('pr-suite-org-id')||'local';
+const orgName=(q.get('org_name')||load('pr-suite-org')||'').slice(0,150);
+let lang='en';for(const c of [q.get('lang'),load('pr-suite-lang'),...(navigator.languages||[navigator.language])]){const s=String(c||'').slice(0,2).toLowerCase();if(UI[s]){lang=s;break}}
+const KEY='pr-ai-'+org,IDS=Object.keys(aiPlatforms('en'));
+const ALLOW={src:IDS,tgt:IDS,acct:['personal','org'],os:['win','mac','linux'],rpo:[1,7,15,30],rto:[1,4,8,24]};
+const st={src:'claude',tgt:'perplexity',acct:'personal',os:/Mac/.test(navigator.userAgent)?'mac':/Linux/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)?'linux':'win',rpo:7,rto:4,srcName:'',tgtName:'',runs:{}};
+try{const o=JSON.parse(load(KEY)||'{}');for(const k in ALLOW)if(ALLOW[k].includes(o[k]))st[k]=o[k];for(const k of ['srcName','tgtName'])if(typeof o[k]==='string')st[k]=o[k];if(o.runs&&typeof o.runs==='object')st.runs=o.runs}catch(e){}
+for(const k of ['src','tgt'])if(IDS.includes(q.get(k)))st[k]=q.get(k);
+const persist=()=>save(KEY,JSON.stringify(st));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const show=s=>new Date(s+'T12:00').toLocaleDateString(lang==='pt'?'pt-BR':lang,{day:'numeric',month:'long',year:'numeric'});
+const newCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(8));const s=[...b].map(x=>a[x%32]).join('');return `PR-${s.slice(0,4)}-${s.slice(4)}`};
+const newRun=()=>({date:iso(new Date()),code:newCode(),done:{},tests:{},mins:'',who:'',notes:''});
+const slugOf=(id,n)=>id==='other'?(n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ai'):id;
+const runKey=()=>[slugOf(st.src,st.srcName),slugOf(st.tgt,st.tgtName),st.acct].join('>');
+const run=()=>st.runs[runKey()]??=newRun();
+function ctx(){
+  const P=aiPlatforms(lang),u=UI[lang],r=run(),named=(id,n)=>({...P[id],name:P[id].name||n.trim()||u.other});
+  const d=new Date(r.date+'T12:00');d.setDate(d.getDate()+st.rpo);
+  return {...st,lang,S:named(st.src,st.srcName),T:named(st.tgt,st.tgtName),slug:slugOf(st.src,st.srcName),date:r.date,code:r.code,next:show(iso(d))};
+}
+function status(ph){
+  const u=UI[lang],r=run(),steps=ph.flatMap(p=>p.steps||[]),tests=ph.flatMap(p=>p.tests||[]);
+  // Return and next-cycle planning included: a contingency nobody can trigger is not ready.
+  const os=steps.filter(s=>!r.done[s.id]).length,ot=tests.filter(t=>!r.tests[t.id]).length,failed=tests.filter(t=>r.tests[t.id]==='fail');
+  const m=Number(r.mins),has=r.mins!==''&&m>=0,lim=st.rto*60,late=has&&m>lim;
+  if(failed.length||late)return{c:'no',t:u.vNo,d:[failed.length&&u.vFail+failed.map(f=>f.t).join('; ')+'.',late&&u.vTime(m,lim),u.vNoD].filter(Boolean).join(' ')};
+  if(os||ot||!has)return{c:'',t:u.vPend,d:u.vPendD(os,ot,!has)};
+  return{c:'ok',t:u.vOk,d:u.vOkD(ctx().T.name,m,lim)};
+}
+let phases=[];
+const box=(kind,label,txt)=>`<div class="box ${kind}"><div>${esc(label)}<button type="button" data-copy>${esc(UI[lang].copy)}</button></div><pre tabindex="0">${esc(txt)}</pre></div>`;
+const extra=s=>{const u=UI[lang];return (s.cmd?box('',u.cmd[st.os],s.cmd):'')+(s.prompt?box('pr',u.prompt,s.prompt):'')+(s.warn?`<p class="wr">${rich(s.warn)}</p>`:'')+(s.unsure?`<p class="wr">${esc(u.unsure)}</p>`:'')+(s.links?.length?`<p class="lk">${s.links.map(([h,n])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</p>`:'')};
+function refresh(){ // counts and verdict only, so typing keeps focus
+  const r=run();
+  $('toc').innerHTML=phases.map((p,i)=>{const all=p.steps||p.tests,n=all.filter(s=>p.steps?r.done[s.id]:r.tests[s.id]==='pass').length;return `<a href="#ph-${p.id}" class="${n===all.length?'full':''}">${i+1}. ${esc(p.name)}<span>${n}/${all.length}</span></a>`}).join('');
+  const v=status(phases);$('verdict').className='verdict '+v.c;$('verdict').innerHTML=`<b>${esc(v.t)}</b>${esc(v.d)}`;
+}
+function render(){
+  const u=UI[lang],c=ctx(),r=run();phases=aiProcedure(c);
+  $('sum').innerHTML=[orgName&&[u.company,orgName],['',`${c.S.name} → ${c.T.name}`],[u.run,show(r.date)],[u.code,r.code]].filter(Boolean).map(([k,v])=>`<span>${k?esc(k)+' ':''}<b>${esc(v)}</b></span>`).join('');
+  $('out').innerHTML=phases.map((p,i)=>`<section class="phase" id="ph-${p.id}"><h2>${i+1}. ${esc(p.name)}</h2>`+
+    (p.steps?p.steps.map(s=>`<div class="st${r.done[s.id]?' done':''}"><input type="checkbox" id="s-${s.id}" data-step="${s.id}"${r.done[s.id]?' checked':''}><div><h3><label for="s-${s.id}">${esc(s.t)}</label></h3><p>${rich(s.d)}</p>${extra(s)}</div></div>`).join('')
+    :p.tests.map((s,n)=>`<div class="st"><b>${n+1}</b><div><h3>${esc(s.t)}</h3><p>${rich(s.d)}</p>${extra(s)}<div class="pf" role="group" aria-label="${esc(s.t)}">${['pass','fail'].map(v=>`<button type="button" data-test="${s.id}" data-v="${v}" aria-pressed="${r.tests[s.id]===v}">${u[v]}</button>`).join('')}</div></div></div>`).join('')+
+     `<div class="ev"><label>${esc(u.mins)}<input type="number" min="0" inputmode="numeric" data-f="mins" value="${esc(r.mins)}"></label><label>${esc(u.who)}<input data-f="who" maxlength="120" value="${esc(r.who)}"></label><label class="all">${esc(u.notes)}<textarea rows="3" data-f="notes" maxlength="4000">${esc(r.notes)}</textarea></label></div><div id="verdict" role="status"></div>`)+'</section>').join('');
+  $('foot').textContent=u.foot(show(AI_CHECKED));
+  refresh();persist();
+}
+function controls(){
+  const u=UI[lang],P=aiPlatforms(lang);
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;document.title=u.title+' | Pilot Resilience';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=u[e.dataset.t]);
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  const fill=(id,o)=>{$(id).innerHTML=o.map(([v,n,dis])=>`<option value="${v}"${dis?' disabled':''}>${esc(n)}</option>`).join('');$(id).value=st[id]};
+  const plats=other=>IDS.map(i=>[i,P[i].name||u.other,i===other&&i!=='other']);
+  fill('src',plats());fill('tgt',plats(st.src));
+  fill('acct',Object.entries(u.accts));fill('os',[['win','Windows'],['mac','macOS'],['linux','Linux']]);
+  fill('rpo',ALLOW.rpo.map(n=>[n,`${n} ${n>1?u.days:u.day}`]));fill('rto',ALLOW.rto.map(n=>[n,`${n} ${n>1?u.hours:u.hour}`]));
+  for(const k of ['src','tgt']){const i=$(k+'Name');i.hidden=st[k]!=='other';i.placeholder=u.nm;i.setAttribute('aria-label',u.nm);i.value=st[k+'Name']}
+  const h=new URL('../',location.origin+location.pathname);h.searchParams.set('lang',lang);if(org!=='local')h.searchParams.set('org',org);if(orgName)h.searchParams.set('org_name',orgName);$('home').href=h.href;
+}
+const fixPair=changed=>{if(st.src===st.tgt&&st.src!=='other'){const o=changed==='src'?'tgt':'src';st[o]=IDS.find(i=>i!==st[changed])}};
+for(const k in ALLOW)$(k).addEventListener('change',e=>{st[k]=typeof ALLOW[k][0]==='number'?Number(e.target.value):e.target.value;fixPair(k);controls();render()});
+for(const k of ['srcName','tgtName'])$(k).addEventListener('change',e=>{st[k]=e.target.value;render()});
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;save('pr-suite-lang',lang);controls();render()});
+$('out').addEventListener('change',e=>{const s=e.target.dataset.step;if(s){run().done[s]=e.target.checked;e.target.closest('.st').classList.toggle('done',e.target.checked);refresh();persist()}});
+$('out').addEventListener('input',e=>{const f=e.target.dataset.f;if(f){run()[f]=e.target.value;refresh();persist()}});
+$('out').addEventListener('click',async e=>{
+  const t=e.target.closest('[data-test]'),b=e.target.closest('[data-copy]');
+  if(t){const r=run(),id=t.dataset.test;r.tests[id]=r.tests[id]===t.dataset.v?'':t.dataset.v;t.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(r.tests[id]===x.dataset.v)));refresh();persist()}
+  if(b){const pre=b.closest('.box').querySelector('pre'),u=UI[lang];
+    try{await navigator.clipboard.writeText(pre.textContent);b.textContent=u.copied}catch(err){getSelection().selectAllChildren(pre);b.textContent=u.copyFail}
+    setTimeout(()=>{b.textContent=u.copy},1800)}
+});
+function markdown(){
+  const u=UI[lang],c=ctx(),r=run(),v=status(phases),o=[`# ${u.title}: ${c.S.name} → ${c.T.name}`,''];
+  if(orgName)o.push(`- ${u.company}: ${orgName}`);
+  o.push(`- ${u.run} ${show(r.date)}`,`- ${u.code}: ${r.code}`,`- ${u.acct}: ${u.accts[st.acct]}`,`- RPO: ${st.rpo} ${st.rpo>1?u.days:u.day}`,`- RTO: ${st.rto} ${st.rto>1?u.hours:u.hour}`,'',`**${v.t}.** ${v.d}`,'');
+  phases.forEach((p,i)=>{o.push(`## ${i+1}. ${p.name}`,'');
+    for(const s of p.steps||p.tests){const res=p.steps?`[${r.done[s.id]?'x':' '}] `:'',tr=p.tests?` (${u[r.tests[s.id]]||u.open})`:'';
+      o.push(p.steps?`- ${res}**${s.t}**`:`- **${s.t}**${tr}`,'',`  ${s.d}`,'');
+      for(const x of [s.cmd,s.prompt])if(x)o.push('  ```',...x.split('\n').map(l=>'  '+l),'  ```','');
+      if(s.warn)o.push(`  > ${s.warn}`,'');if(s.unsure)o.push(`  > ${u.unsure}`,'');
+      if(s.links?.length)o.push('  '+s.links.map(([h,n])=>`[${n}](${h})`).join(' · '),'')}
+    if(p.tests)o.push(`- ${u.mins}: ${r.mins||u.open}`,`- ${u.who}: ${r.who||u.open}`,`- ${u.notes}: ${r.notes.replace(/\n/g,' ')||'-'}`,'')});
+  o.push(u.foot(show(AI_CHECKED)),'');return o.join('\n');
+}
+$('md').addEventListener('click',()=>{const c=ctx(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown'}));a.download=`pilot-resilience-${c.slug}-${slugOf(st.tgt,st.tgtName)}-${run().date}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+$('print').addEventListener('click',()=>print());
+$('fresh').addEventListener('click',()=>{if(confirm(UI[lang].freshQ)){st.runs[runKey()]=newRun();render()}});
+fixPair('src');controls();render();
+}
+</script>
+</body>
+</html>

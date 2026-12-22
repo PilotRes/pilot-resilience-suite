@@ -1,6 +1,6 @@
 # Pilot Resilience Suite
 
-The start screen for the Pilot Resilience modules: Resilience Governance, the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
+The start screen for the Pilot Resilience modules. It is a static site in English, Portuguese and Spanish: the hub is `index.html`, the sign-in page is `login.html` and the AI Contingency module lives in `ai/`.
 
 Live page: https://pilotres.github.io/pilot-resilience-suite/
 
@@ -50,6 +50,29 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 
 `vendor/` holds Clerk's own Portuguese and Spanish texts.
 
+## Modules
+
+| Card | Code in `modules` | Where it lives |
+|---|---|---|
+| Resilience Governance | `governance` | `pilot-resilience-governance` |
+| Document-analysis API | `api` | `pilot-resilience-api` |
+| Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
+| BIA, TIA, AIA | `bia`, `tia`, `aia` | one repository each |
+| Disaster Recovery Plan | `drp` | `pilot-resilience-drp` |
+| Awareness and Training | `training` | `pilot-resilience-training` |
+| Incident and Crisis Management | `incidents` | `pilot-resilience-incidents` |
+| AI Contingency | `aic` | `ai/` in this repository |
+| Climate Risk, Third-Party Resilience, Exercises and Tests | `climate`, `tpr`, `ex` | "Coming soon": when each portal is published, add its address to `DEFAULTS`, set `ready:true` in `MODS` (`index.html`) and add it to `returnTo` (`config.js`) |
+
+## AI Contingency module (`ai/`)
+
+The user picks the AI they use and the one they want as backup (Claude, ChatGPT, Gemini, Microsoft Copilot, Perplexity, Mistral, Grok or another). The page writes a procedure to extract, encrypt, back up, check and recover the data, followed by validation tests.
+
+- `ai/content.js` holds the platform facts, the commands for each system and the step text in the three languages. `ai/index.html` is the screen.
+- Platform menus change. Review `aiPlatforms` regularly and update `AI_CHECKED`, which the page shows to the user. Facts marked `ok: false` were not confirmed on an official page, and the screen says so.
+- Progress is kept in the browser only, per company code. The page never receives the user's data, passwords or exports.
+- Direct link: `https://pilotres.github.io/pilot-resilience-suite/ai/?src=claude&tgt=perplexity&lang=pt`
+
 ## Status
 
-Prototype. The API, BIA, TIA and AIA open from the hub. Governance shows "Coming soon" until its portal is published: then add its address to `DEFAULTS` and set `ready:true` in `MODS` (`index.html`), add it to `returnTo` (`config.js`) and `governance` to the `modules` of the companies that have it. Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
+Prototype. Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` is still to come.
