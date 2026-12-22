@@ -48,4 +48,4 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 
 ## Status
 
-Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
+Prototype. AIA is marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.
