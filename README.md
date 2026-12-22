@@ -1,6 +1,6 @@
 # Pilot Resilience Suite
 
-The start screen for the Pilot Resilience modules: the document-analysis API, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
+The start screen for the Pilot Resilience modules: the document-analysis API, the company-wide risk assessment, Business Impact Analysis (BIA), Technology Impact Analysis (TIA) and Application Impact Analysis (AIA). It is a single static page (`index.html`) in English, Portuguese and Spanish.
 
 Live page: https://pilotres.github.io/pilot-resilience-suite/
 
@@ -19,6 +19,7 @@ The code uses 1–64 letters, digits, `-`, `_` or `.`. Without one, the hub gene
 Built-in module addresses:
 - API: https://pilot-resilience-api.onrender.com
 - BIA: https://pilot-resilience-bia.onrender.com
+- Risk assessment: the `/risks` page of the BIA, so it follows the BIA address and status
 
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
 
