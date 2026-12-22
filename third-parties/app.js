@@ -77,7 +77,7 @@ function card(x, i) {
   const finds = r.level === 'ok' ? `<li class="ok">${s.okMsg}</li>` : r.findings.map((f) => `<li class="${f.level}">${esc(findingText(f, a))}</li>`).join('');
   const editLabel = plan ? s.edit : a.status === 'no' ? (a.plan || a.planType ? s.planEdit : s.planBtn) : '';
   return `<article class="item" data-key="${esc(x.key)}">
-    <div class="top"><h2>${esc(x.name)}</h2><span class="chip ${r.level}">${s[r.level]}</span></div>
+    <div class="top"><h2>${esc(x.name)}</h2><span class="chip ${r.level}">${s.chip[r.level]}</span></div>
     <p class="lbl">${s.processes}</p><ul class="procs">${x.processes.map((p) => `<li><b>${esc(p.name)}</b> · ${p.rto === null ? s.noRto : `${s.rto} ${dur(p.rto)}`}${p.criticality ? ` · ${s.crits[p.criticality]}` : ''}</li>`).join('')}</ul>
     <fieldset><legend class="lbl">${s.question}</legend><div class="opts">${R.STATUSES.map((v) => `<label><input type="radio" name="st${i}" value="${v}"${a.status === v ? ' checked' : ''}>${s[v]}</label>`).join('')}</div></fieldset>
     ${det}${finds ? `<ul class="finds">${finds}</ul>` : ''}
@@ -243,7 +243,7 @@ function csv() {
   const rows = R.listSuppliers(state).map((x) => {
     const a = state.answers[x.key] || {}, r = R.assess(x, a, today()), plan = R.WITH_PLAN.includes(a.status);
     const areas = [...new Set(x.processes.map((p) => (p.ref === 'manual' ? s.manual : p.area)))].filter(Boolean).join('; ');
-    return [x.name, s[r.level], areas, x.processes.map(procText).join('; '), x.criticality && s.crits[x.criticality], x.minRto === null ? '' : dur(x.minRto), a.status ? s[a.status] : '',
+    return [x.name, s.chip[r.level], areas, x.processes.map(procText).join('; '), x.criticality && s.crits[x.criticality], x.minRto === null ? '' : dur(x.minRto), a.status ? s[a.status] : '',
       plan ? s.types[a.type] : a.status === 'no' ? s.types[a.planType] : '', plan ? a.desc : a.status === 'no' ? a.plan : '', plan && a.hours !== null ? dur(a.hours) : '', plan ? a.tested : '', r.findings.map((f) => findingText(f, a)).join(' ')];
   });
   const head = [s.name, s.status, s.area, s.processes, s.crit, s.rto, s.question, s.type, `${s.contingency} / ${s.plan}`, s.starts, s.testedOn, s.findings];
