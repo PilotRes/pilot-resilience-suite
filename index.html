@@ -185,7 +185,7 @@ dialog small{color:var(--sub);font-weight:400}
 <script>
 {
 const T={
-en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',signToOpen:'Sign in to open',
+en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',expired:'Plan expired',signToOpen:'Sign in to open',
  gOut:'Access is by invitation. Sign in to open your company’s modules.',gLoading:'Checking your sign-in…',gTask:'One step is left before you can go on.',gError:'The sign-in service did not load. Reload the page; if it happens again, write to contact@pilotresilience.com.',gNoOrg:'Your account is not linked to a company yet. Write to contact@pilotresilience.com.',gNoCode:'This company is not fully set up yet. Write to contact@pilotresilience.com.',
  connections:'Connections',h1:'One place to start your resilience program.',
  intro:'Connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.',
@@ -204,7 +204,7 @@ en:{signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',
   bia:{step:'Step 1',name:'Business Impact Analysis',short:'Business Impact Analysis',desc:'Start from the beginning: list critical processes, impact over time, RTO, RPO and minimum resources.',cta:'Start BIA',chain:'Sets which processes are critical and how long each can stop.'},
   tia:{step:'Step 2',name:'Technology Impact Analysis',short:'Technology Impact Analysis',desc:'Map infrastructure, sites and vendors behind each critical process and compare recovery capability with BIA targets.',cta:'Start TIA',chain:'Checks whether infrastructure and vendors can recover within those limits.'},
   aia:{step:'Step 3',name:'Application Impact Analysis',short:'Application Impact Analysis',desc:'Assess each application and its data: dependencies, recovery time, data loss tolerance and gaps.',cta:'Start AIA',chain:'Checks each application and its data against the same targets.'}}},
-pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',signToOpen:'Entre para abrir',
+pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',signToOpen:'Entre para abrir',
  gOut:'O acesso é por convite. Entre para abrir os módulos da sua empresa.',gLoading:'Verificando seu acesso…',gTask:'Falta uma etapa para continuar.',gError:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',gNoOrg:'Sua conta ainda não está ligada a uma empresa. Escreva para contact@pilotresilience.com.',gNoCode:'A configuração desta empresa ainda não terminou. Escreva para contact@pilotresilience.com.',
  connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
  intro:'Conecte os documentos da sua empresa e faça as análises de impacto em ordem. Cada módulo é um sistema próprio; esta tela liga todos eles e informa quem você é.',
@@ -223,7 +223,7 @@ pt:{signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta'
   bia:{step:'Etapa 1',name:'Análise de Impacto no Negócio (BIA)',short:'Análise de Impacto no Negócio',desc:'Comece do início: liste os processos críticos, o impacto ao longo do tempo, RTO, RPO e recursos mínimos.',cta:'Iniciar BIA',chain:'Define quais processos são críticos e por quanto tempo cada um pode parar.'},
   tia:{step:'Etapa 2',name:'Análise de Impacto em Tecnologia (TIA)',short:'Análise de Impacto em Tecnologia',desc:'Mapeie a infraestrutura, os locais e os fornecedores por trás de cada processo crítico e compare a capacidade de recuperação com as metas da BIA.',cta:'Iniciar TIA',chain:'Verifica se a infraestrutura e os fornecedores conseguem se recuperar dentro desses limites.'},
   aia:{step:'Etapa 3',name:'Análise de Impacto em Aplicações (AIA)',short:'Análise de Impacto em Aplicações',desc:'Avalie cada aplicação e seus dados: dependências, tempo de recuperação, tolerância à perda de dados e lacunas.',cta:'Iniciar AIA',chain:'Verifica cada aplicação e seus dados em relação às mesmas metas.'}}},
-es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',signToOpen:'Inicie sesión para abrir',
+es:{signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',signToOpen:'Inicie sesión para abrir',
  gOut:'El acceso es por invitación. Inicie sesión para abrir los módulos de su empresa.',gLoading:'Verificando su acceso…',gTask:'Falta un paso para continuar.',gError:'El servicio de inicio de sesión no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',gNoOrg:'Su cuenta aún no está vinculada a una empresa. Escriba a contact@pilotresilience.com.',gNoCode:'La configuración de esta empresa aún no ha terminado. Escriba a contact@pilotresilience.com.',
  connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
  intro:'Conecte los documentos de su empresa y realice los análisis de impacto en orden. Cada módulo es un sistema propio; esta pantalla los conecta e informa quién es usted.',
@@ -322,7 +322,7 @@ function render(){
     const x=s.mods[m.id],head=c=>`<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>`;
     if(LOGIN&&auth.state!=='in')return head(s.signToOpen)+'</article>';
-    if(LOGIN&&!inPlan(m.id))return head(s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
+    if(LOGIN&&!inPlan(m.id))return head(auth.modules.includes(m.id)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
     const h=link(m);
     const st=health[m.id]||'checking';
     const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
