@@ -491,6 +491,8 @@ async function startLogin(){
       addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':PK})]);
     clearTimeout(slow);clerk=window.Clerk;
     await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:loc,appearance:{variables:{colorPrimary:'#0F7F72'}}});
+    // One hour without use in any page of the Suite ends the session (idle.js, the same file in every module).
+    import('./idle.js').then(m=>m.startIdle({clerk:()=>clerk,lang:()=>lang,loginUrl:()=>{const u=new URL('login.html',location.href);u.searchParams.set('next',location.href);u.searchParams.set('lang',lang);return u.href}})).catch(e=>console.error('Idle:',e&&e.message));
     let last='';
     clerk.addListener(({session,organization})=>{
       const k=[session&&session.id,session&&session.status,session&&session.currentTask&&session.currentTask.key,organization&&organization.id].join('|');

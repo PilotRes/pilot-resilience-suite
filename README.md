@@ -82,3 +82,7 @@ The user picks the AI they use and the one they want as backup (Claude, ChatGPT,
 ## Status
 
 Prototype. Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` is still to come.
+
+## Sign-out without use
+
+`idle.js` ends the session of the whole Suite after 1 hour without mouse, keyboard or touch, with a warning 5 minutes before; then `login.html?idle=1` says why and brings the person back. The file is the same in the hub and in every module: change it in all of them together. The time of the last use travels between modules in the person's Clerk profile (`unsafeMetadata.pr_active`), written at most every 4 minutes. Clerk's own limits (1 hour with the Suite closed, 12 hours in total) are set in Clerk.
