@@ -343,9 +343,14 @@ async function check(id){
   health[id]=ok?'online':'offline';render();
 }
 const checkAll=()=>OWN.forEach(m=>check(m.id));
+// The modules are other sites and cannot see this sign-in. login.html, already signed in, sends the person on at once.
+function viaLogin(x){
+  if(!LOGIN||!((window.PR_CONFIG||{}).returnTo||[]).includes(x.origin))return x.href;
+  const l=new URL('login.html',location.origin+location.pathname);l.searchParams.set('next',x.href);l.searchParams.set('lang',lang);return l.href;
+}
 function link(m){
   const u=addr(hostOf(m));if(!u)return '';
-  try{const x=new URL(u);if(m.path)x.pathname=x.pathname.replace(/\/?$/,'/'+m.path);x.searchParams.set('org',orgId);const n=LOGIN?auth.orgName:org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
+  try{const x=new URL(u);if(m.path)x.pathname=x.pathname.replace(/\/?$/,'/'+m.path);x.searchParams.set('org',orgId);const n=LOGIN?auth.orgName:org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return viaLogin(x)}catch(e){return ''}
 }
 function applyStatic(){
   const s=t();
