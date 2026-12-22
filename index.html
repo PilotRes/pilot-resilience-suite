@@ -376,10 +376,18 @@ async function sync(){
   const n=++syncN,ses=clerk.session;
   const set=(state,o)=>{if(n!==syncN)return;Object.assign(auth,{modules:[],until:'',admin:false,manager:false,orgName:''},o,{state});if(state!=='in')orgId='';render()};
   const task=ses&&ses.currentTask?ses.currentTask.key:'';
+  // A finished task still shows the backup codes; Clerk then reloads the page by itself.
+  if(shownTask&&ses&&!task)return;
   if(task!==shownTask){
     shownTask=task;$('task').replaceChildren();
     const mount={'setup-mfa':'mountTaskSetupMFA','choose-organization':'mountTaskChooseOrganization','reset-password':'mountTaskResetPassword'}[task];
-    if(mount){const d=document.createElement('div');$('task').append(d);clerk[mount](d,{redirectUrlComplete:location.href})}
+    if(mount){
+      // Only one copy of the task: each one asks Clerk for a new QR code and only the last code works.
+      clerk.closeSignIn();
+      const d=document.createElement('div');$('task').append(d);
+      const open=()=>{if(!d.isConnected)return;if(document.querySelector('.cl-modalBackdrop'))return setTimeout(open,50);clerk[mount](d,{redirectUrlComplete:location.origin+location.pathname+location.search})};
+      open();
+    }
   }
   if(!ses)return set('out');
   if(task||ses.status==='pending')return set('task');
