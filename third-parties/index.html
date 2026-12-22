@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Third-Party Resilience · Pilot Resilience</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" id="home" href="../"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg><b>Pilot <span>Resilience</span></b></a>
+  <div class="tools"><div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="es" lang="es" title="Español">ES</button>
+  </div><a class="btn ghost" id="back" href="../" data-t="back"></a></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1 data-t="h1"></h1><p data-t="intro"></p><p class="oid" id="org"></p>
+  <div class="acts"><button type="button" class="go" id="import" data-t="importBtn"></button><button type="button" class="ghost" id="add" data-t="addBtn"></button></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</div></section>
+<main class="wrap">
+  <p class="msg" id="msg" role="alert" hidden></p>
+  <div id="stats" class="stats"></div>
+  <div id="bar" class="bar"></div>
+  <div id="list"></div>
+  <p class="note" data-t="privacy"></p>
+</main>
+<footer><div class="wrap"><span data-t="footer"></span><span>pilotresilience.com</span></div></footer>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<dialog id="ask" aria-labelledby="askT"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

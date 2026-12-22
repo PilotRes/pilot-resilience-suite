@@ -22,6 +22,18 @@ Built-in module addresses:
 
 The fields, codes and endpoints the modules share are set out in the Pilot Resilience shared data spec (schema version 0.1).
 
+## Third-Party Resilience (`third-parties/`)
+
+A page of this site, opened from the hub after the BIA. It has no server.
+
+1. The visitor imports the file from the BIA button "Download BIA data (JSON)", picks which third parties to bring in and allows them to be stored.
+2. For each third party they answer whether a contingency exists (tested, not tested, partly, no, don't know), by typing or by voice.
+3. The page compares the time the contingency takes to start with the RTO and MTPD of every process that depends on the third party.
+
+Data is kept in the visitor's browser only, one record per company code, with CSV export and a backup file. Voice uses the browser's own speech recognition, after a notice; some browsers send the audio to their maker. There is no internet search for alternative suppliers yet.
+
+Tests: `node --test third-parties/rules.test.mjs`
+
 ## Status
 
 Prototype. TIA and AIA are marked "Coming soon". Each card's badge shows Online or Offline from the module's `/health` check; progress from `/summary` waits for single sign-on.

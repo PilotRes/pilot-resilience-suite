@@ -39,7 +39,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .flow svg{width:100%;height:auto;display:block}
 .oid{font:12.5px ui-monospace,Menlo,monospace;color:#8FB3B6;flex-basis:100%;overflow-wrap:anywhere}
 
-.mods{margin-top:-84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px}
+.mods{margin-top:-84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(11,42,51,.12)}
 .mod .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:light-dark(#E2F4F1,#123F4A)}
@@ -60,7 +60,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 section.how{padding:64px 0 72px}
 section.how h2{font-size:clamp(26px,3.4vw,36px);max-width:22em}
 .lead2{color:var(--sub);max-width:42em;margin:12px 0 30px}
-.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:3px solid var(--teal)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:3px solid var(--teal)}
 .chain div{padding:18px 18px 0 0}
 .chain b{display:block;font:700 17px Manrope,sans-serif;margin-bottom:4px}
 .chain span{color:var(--sub);font-size:15px}
@@ -231,6 +231,13 @@ const KEY='pr-suite-urls',OKEY='pr-suite-org',IKEY='pr-suite-org-id',LKEY='pr-su
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let urls={};try{urls=JSON.parse(load(KEY)||'{}')||{}}catch(e){urls={}}
+// Third-Party Resilience is a page of this site, not a separate server: no address to set and no /health to check.
+DEFAULTS.tpr=new URL('third-parties/',location.href.split(/[?#]/)[0]).href;
+MODS.splice(2,0,{id:'tpr',ready:true,local:true});
+ICON.tpr='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5" stroke="#F2A541"/><path d="M7.3 11 16.7 6"/><path stroke-dasharray="2 3.5" d="M7.3 13 16.7 18"/></svg>';
+T.en.mods.tpr={step:'After the BIA',name:'Third-Party Resilience',short:'Third-Party Resilience',desc:'Bring in the third parties found in the BIA, record the contingency for each one and compare it with the RTO.',cta:'Open third parties',chain:'Checks whether each supplier has a contingency that starts in time.'};
+T.pt.mods.tpr={step:'Depois da BIA',name:'Resiliência de Terceiros',short:'Resiliência de Terceiros',desc:'Traga os terceiros identificados na BIA, registre a contingência de cada um e compare com o RTO.',cta:'Abrir terceiros',chain:'Verifica se cada fornecedor tem uma contingência que entra em operação a tempo.'};
+T.es.mods.tpr={step:'Después del BIA',name:'Resiliencia de Terceros',short:'Resiliencia de Terceros',desc:'Traiga los terceros identificados en el BIA, registre la contingencia de cada uno y compárela con el RTO.',cta:'Abrir terceros',chain:'Verifica si cada proveedor tiene una contingencia que entra en operación a tiempo.'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
 
@@ -269,7 +276,7 @@ async function check(id){
   if(tokens[id]!==tok)return;
   health[id]=ok?'online':'offline';render();
 }
-const checkAll=()=>MODS.forEach(m=>check(m.id));
+const checkAll=()=>MODS.forEach(m=>{if(m.local){health[m.id]='online';render()}else check(m.id)});
 function link(m){
   const u=addr(m.id);if(!u)return '';
   try{const x=new URL(u);x.searchParams.set('org',orgId);const n=org.value.trim();if(n)x.searchParams.set('org_name',n);else x.searchParams.delete('org_name');x.searchParams.set('lang',lang);return x.href}catch(e){return ''}
@@ -294,12 +301,12 @@ function render(){
       :`<button type="button" class="go" aria-disabled="true" data-cfg="${m.id}">${x.cta}</button>`;
     return `<article class="mod"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
-      <div class="act">${btn}<button type="button" class="lnk" data-cfg="${m.id}">${s.setAddr}</button></div></article>`}).join('');
+      <div class="act">${btn}${m.local?'':`<button type="button" class="lnk" data-cfg="${m.id}">${s.setAddr}</button>`}</div></article>`}).join('');
   $('chain').innerHTML=MODS.map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
   const s=t();
-  $('cfgFields').innerHTML=MODS.map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
+  $('cfgFields').innerHTML=MODS.filter(m=>!m.local).map(m=>`<label for="u-${m.id}">${s.mods[m.id].name}<input id="u-${m.id}" type="url" placeholder="https://" value="${esc(addr(m.id))}"><small>${m.ready?s.addrHelp:s.addrLater}</small></label>`).join('');
   $('u-orgid').value=orgId;
   $('cfg').showModal();
   if(focus)$('u-'+focus)?.focus();
@@ -310,7 +317,7 @@ $('cfgCancel').addEventListener('click',()=>$('cfg').close());
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(b)openCfg(b.dataset.cfg)});
 $('cfgForm').addEventListener('submit',()=>{
   const id=$('u-orgid').value.trim();if(ORG_RE.test(id)){orgId=id;save(IKEY,orgId)}
-  MODS.forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
+  MODS.filter(m=>!m.local).forEach(m=>{const v=$('u-'+m.id).value.trim();if(v&&/^https?:\/\//i.test(v)&&v!==DEFAULTS[m.id])urls[m.id]=v;else delete urls[m.id]});
   save(KEY,JSON.stringify(urls));render();checkAll();
 });
 applyStatic();render();checkAll();
