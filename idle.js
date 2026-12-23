@@ -11,9 +11,9 @@ const SHARE = 2 * 60e3;
 const LOOK = 10e3;        // while the warning is on screen, how often to look at the other pages
 const KEY = 'pr-last-use'; // pages on the same address also share it in the browser
 const TEXTS = {
-  en: { title: 'Are you still there?', body: 'For your security, the Suite signs you out after 15 minutes without use. It will happen in {n} min. Save what you have not saved yet.', stay: 'Stay signed in', bye: 'Signing out after 15 minutes without use…' },
-  pt: { title: 'Você ainda está aí?', body: 'Por segurança, a Suite encerra a sua entrada após 15 minutos sem uso. Isso vai acontecer em {n} min. Salve o que ainda não salvou.', stay: 'Continuar conectado', bye: 'Encerrando a entrada após 15 minutos sem uso…' },
-  es: { title: '¿Sigue ahí?', body: 'Por seguridad, la Suite cierra su sesión tras 15 minutos sin uso. Ocurrirá en {n} min. Guarde lo que todavía no guardó.', stay: 'Seguir conectado', bye: 'Cerrando la sesión tras 15 minutos sin uso…' },
+  en: { title: 'Are you still there?', body: 'For your security, the Suite signs you out after 15 minutes without use. It will happen in {n} min. {keep}', keep: 'What you typed and did not save is kept and will be back when you sign in again.', lose: 'Save what you have not saved yet.', stay: 'Stay signed in', bye: 'Signing out after 15 minutes without use…' },
+  pt: { title: 'Você ainda está aí?', body: 'Por segurança, a Suite encerra a sua entrada após 15 minutos sem uso. Isso vai acontecer em {n} min. {keep}', keep: 'O que você digitou e não salvou fica guardado e volta quando você entrar de novo.', lose: 'Salve o que ainda não salvou.', stay: 'Continuar conectado', bye: 'Encerrando a entrada após 15 minutos sem uso…' },
+  es: { title: '¿Sigue ahí?', body: 'Por seguridad, la Suite cierra su sesión tras 15 minutos sin uso. Ocurrirá en {n} min. {keep}', keep: 'Lo que escribió y no guardó se conserva y vuelve cuando inicie sesión de nuevo.', lose: 'Guarde lo que todavía no guardó.', stay: 'Seguir conectado', bye: 'Cerrando la sesión tras 15 minutos sin uso…' },
 };
 
 let page = null;          // what start() received
@@ -85,7 +85,7 @@ function show(minutes) {
   }
   const x = texts();
   box.querySelector('h2').textContent = x.title;
-  const p = box.querySelector('p'); const text = x.body.replace('{n}', minutes);
+  const p = box.querySelector('p'); const text = x.body.replace('{n}', minutes).replace('{keep}', page.save ? x.keep : x.lose);
   if (p.textContent !== text) p.textContent = text;
   box.querySelector('button').textContent = x.stay;
   if (!box.open) box.showModal();
@@ -105,6 +105,7 @@ function uncover() { box?.close(); box?.remove(); box = null; }
 async function leave() {
   leaving = true;
   cover();
+  if (page.save) await Promise.race([page.save(), new Promise((ok) => setTimeout(ok, 4e3))]); // a slow network must not keep the session open
   try {
     if (page.clerk().session) await page.clerk().signOut(() => {}); // with a callback, Clerk does not navigate by itself
   } catch (err) { console.error('Sign-out:', err?.message); leaving = false; return; } // tick() tries again; the page stays covered
@@ -138,13 +139,14 @@ async function tick() {
   idle = Date.now() - last;
   if (idle >= LIMIT) await leave();
   else if (box?.querySelector('button').hidden) uncover();
-  else if (idle >= WARN) show(Math.max(1, Math.ceil((LIMIT - idle) / 60e3)));
+  else if (idle >= WARN) { page.save?.(); show(Math.max(1, Math.ceil((LIMIT - idle) / 60e3))); }
   else hide();
 }
 
 /**
  * clerk: () => the loaded Clerk, or null. lang: () => 'en' | 'pt' | 'es'. loginUrl: () => the Suite's sign-in page, with
- * the way back. hold: () => true while the page must not sign out by itself.
+ * the way back. hold: () => true while the page must not sign out by itself. save: async () => keeps what was typed and
+ * not saved (draft.js), called with the warning and again before signing out.
  */
 export function startIdle(options) {
   if (page) return;
