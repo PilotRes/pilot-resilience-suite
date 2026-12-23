@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<title>Pilot Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#F5FAF9;color:#0B2A33;font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:#0F3D4C;color:#EAF4F3;padding:12px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:inherit;text-decoration:none}.brand span{color:#2BB3A3}
+.langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
+.langs button{background:transparent;color:#BFD7D8;border:0;padding:0 12px;min-width:44px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#2BB3A3;color:#062A2A}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:36px 16px 56px}
+h1{font:800 clamp(28px,5vw,38px)/1.12 Manrope,sans-serif;margin:0 0 10px;text-wrap:balance}
+main p{margin:0 0 14px;color:#4A6670}
+a{color:#0F7F72}
+.test{background:#FFF4DF;color:#6B4300;border:1px solid #F0CF94;border-radius:12px;padding:12px 16px;margin:18px 0}
+.test a{color:inherit;font-weight:600}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.all{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px;align-content:start}
+label.f small{font-weight:400;color:#4A6670;font-size:14px}
+label.f input,label.f select,label.f textarea{font:16px Inter,sans-serif;width:100%;min-height:46px;border-radius:10px;border:1px solid #8FA9AC;background:#fff;color:inherit;padding:9px 12px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0F7F72}
+.go{font:600 16px Inter,sans-serif;min-height:48px;border:0;border-radius:10px;padding:0 24px;background:#0F7F72;color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:default}
+main p.err{color:#A62B1F;margin:0;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){form,.svc{grid-template-columns:minmax(0,1fr)}.go{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="home" href="./"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg>
+    Pilot <span>Resilience</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="es" lang="es">ES</button>
+  </div>
+</header>
+<main>
+  <section id="ask">
+    <h1 data-t="h1"></h1><p data-t="lead"></p><p data-t="mate"></p>
+    <div class="test" id="test" hidden><span data-t="test"></span> <a data-t="testLink" data-contact></a></div>
+    <form id="form" novalidate>
+      <label class="f"><span data-t="name"></span><input name="name" maxlength="120" autocomplete="name" required></label>
+      <label class="f"><span data-t="email"></span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+      <label class="f"><span data-t="company"></span><input name="company" maxlength="150" autocomplete="organization" required></label>
+      <label class="f"><span data-t="job"></span><input name="job" maxlength="120" autocomplete="organization-title" required></label>
+      <label class="f all"><span data-t="size"></span><select name="size" required></select></label>
+      <fieldset class="all"><legend data-t="services"></legend><div class="svc" id="svc"></div></fieldset>
+      <label class="f all"><span data-t="message"></span><textarea name="message" maxlength="3000"></textarea><small data-t="messageHelp"></small></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="ck all"><input type="checkbox" name="consent" required><span><span data-t="consent"></span> <a href="https://pilotresilience.com/privacy" target="_blank" rel="noopener" data-t="privacy"></a></span></label>
+      <p class="err all" id="err" role="alert" hidden></p>
+      <div class="all"><button class="go" id="send" data-t="send"></button></div>
+    </form>
+  </section>
+  <section id="done" hidden><h1 tabindex="-1" id="doneTitle" data-t="doneTitle"></h1><p data-t="doneText"></p><p><a href="https://pilotresilience.com/" data-t="site"></a></p></section>
+</main>
+<script src="config.js"></script>
+<script>
+// A visitor's request for a proposal. It goes to the list that Pilot Resilience reviews (page /requests of the BIA
+// service, src/access-requests.js) and gives access to nothing. The codes of the services are the same there.
+(()=>{
+const T={
+en:{h1:'Request a proposal',lead:'Tell us about your company and what you need. We read every request and answer by email. Access to the Suite comes after the contract.',mate:'Does your company already use the Suite? Ask its administrator for the invitation.',
+ test:'This page is a rehearsal: requests sent here may be lost.',testLink:'To talk to us now, use the contact page.',name:'Name',email:'Work email',company:'Company',job:'Job title',size:'Company size (employees)',pick:'Select…',
+ services:'Which services interest you?',message:'Message (optional)',messageHelp:'Please do not include confidential information.',consent:'I agree that Pilot Resilience uses these details to answer my request. They are kept for up to 24 months, or until I ask for their deletion.',privacy:'Privacy policy',
+ send:'Send request',sending:'Sending… it can take up to a minute',doneTitle:'Request received',doneText:'We will review it and answer by email.',site:'Back to pilotresilience.com',
+ eAll:'Fill in name, email, company, job title and company size.',eEmail:'Enter a valid email address.',eSvc:'Choose at least one service.',eOk:'Accept the use of your details to send the request.',eMany:'Too many requests from this network. Try again in one hour, or write to contact@pilotresilience.com.',eNet:'The request was not sent. Your answers are still here: try again, or write to contact@pilotresilience.com.',
+ svc:{governance:'Program & governance',continuity:'Business continuity',risk:'Operational risk',technology:'Technology resilience',thirdparty:'Third-party resilience',incidents:'Incident & crisis management',testing:'Testing & improvement',unsure:'Not sure yet'}},
+pt:{h1:'Solicite uma proposta',lead:'Conte sobre a sua empresa e o que você precisa. Lemos cada pedido e respondemos por e-mail. O acesso à Suite vem depois do contrato.',mate:'Sua empresa já usa a Suite? Peça o convite ao administrador dela.',
+ test:'Esta página é um ensaio: os pedidos enviados aqui podem se perder.',testLink:'Para falar conosco agora, use a página de contato.',name:'Nome',email:'E-mail corporativo',company:'Empresa',job:'Cargo',size:'Tamanho da empresa (funcionários)',pick:'Selecione…',
+ services:'Quais serviços interessam?',message:'Mensagem (opcional)',messageHelp:'Não inclua informações confidenciais.',consent:'Concordo que a Pilot Resilience use estes dados para responder ao meu pedido. Eles ficam guardados por até 24 meses, ou até eu pedir a exclusão.',privacy:'Política de privacidade',
+ send:'Enviar pedido',sending:'Enviando… pode levar até um minuto',doneTitle:'Pedido recebido',doneText:'Vamos analisar e responder por e-mail.',site:'Voltar para pilotresilience.com',
+ eAll:'Preencha nome, e-mail, empresa, cargo e tamanho da empresa.',eEmail:'Digite um e-mail válido.',eSvc:'Escolha pelo menos um serviço.',eOk:'Aceite o uso dos seus dados para enviar o pedido.',eMany:'Muitos pedidos vindos desta rede. Tente de novo em uma hora ou escreva para contact@pilotresilience.com.',eNet:'O pedido não foi enviado. Suas respostas continuam aqui: tente de novo ou escreva para contact@pilotresilience.com.',
+ svc:{governance:'Programa e governança',continuity:'Continuidade de negócios',risk:'Risco operacional',technology:'Resiliência tecnológica',thirdparty:'Resiliência de terceiros',incidents:'Gestão de incidentes e crises',testing:'Testes e melhoria',unsure:'Ainda não sei'}},
+es:{h1:'Solicite una propuesta',lead:'Cuéntenos sobre su empresa y lo que necesita. Leemos cada solicitud y respondemos por correo. El acceso a la Suite llega después del contrato.',mate:'¿Su empresa ya usa la Suite? Pida la invitación a su administrador.',
+ test:'Esta página es un ensayo: las solicitudes enviadas aquí pueden perderse.',testLink:'Para hablar con nosotros ahora, use la página de contacto.',name:'Nombre',email:'Correo corporativo',company:'Empresa',job:'Cargo',size:'Tamaño de la empresa (empleados)',pick:'Seleccione…',
+ services:'¿Qué servicios le interesan?',message:'Mensaje (opcional)',messageHelp:'No incluya información confidencial.',consent:'Acepto que Pilot Resilience use estos datos para responder a mi solicitud. Se guardan hasta 24 meses, o hasta que yo pida su eliminación.',privacy:'Política de privacidad',
+ send:'Enviar solicitud',sending:'Enviando… puede tardar hasta un minuto',doneTitle:'Solicitud recibida',doneText:'La revisaremos y responderemos por correo.',site:'Volver a pilotresilience.com',
+ eAll:'Complete nombre, correo, empresa, cargo y tamaño de la empresa.',eEmail:'Ingrese un correo válido.',eSvc:'Elija al menos un servicio.',eOk:'Acepte el uso de sus datos para enviar la solicitud.',eMany:'Demasiadas solicitudes desde esta red. Inténtelo de nuevo en una hora o escriba a contact@pilotresilience.com.',eNet:'La solicitud no se envió. Sus respuestas siguen aquí: inténtelo de nuevo o escriba a contact@pilotresilience.com.',
+ svc:{governance:'Programa y gobierno',continuity:'Continuidad del negocio',risk:'Riesgo operacional',technology:'Resiliencia tecnológica',thirdparty:'Resiliencia de terceros',incidents:'Gestión de incidentes y crisis',testing:'Pruebas y mejora',unsure:'Todavía no lo sé'}}};
+const SIZES=['1-50','51-250','251-1,000','1,001-5,000','5,001+'],LKEY='pr-suite-lang',CFG=window.PR_CONFIG||{},$=i=>document.getElementById(i),f=$('form');
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let lang=[new URLSearchParams(location.search).get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en',err='',busy=false;
+const API=((CFG.modules||{}).bia||'https://pilot-resilience-bia.onrender.com').replace(/\/$/,'')+'/api/access-requests';
+$('test').hidden=!/^pk_test_/.test(CFG.clerkPublishableKey||'');
+document.querySelector('[data-contact]').href='https://pilotresilience.com/contact';
+f.size.innerHTML='<option value=""></option>'+SIZES.map(s=>`<option>${s}</option>`).join('');
+$('svc').innerHTML=Object.keys(T.en.svc).map(k=>`<label class="ck"><input type="checkbox" name="services" value="${k}"><span data-s="${k}"></span></label>`).join('');
+// Changing the language keeps what was typed.
+function draw(){
+  const s=T[lang];document.documentElement.lang=lang==='pt'?'pt-BR':lang;document.title=s.h1+' | Pilot Resilience';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=s[e.dataset.t]});
+  document.querySelectorAll('[data-s]').forEach(e=>{e.textContent=s.svc[e.dataset.s]});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  f.size.options[0].textContent=s.pick;$('home').href='./?lang='+lang;
+  $('send').disabled=busy;if(busy)$('send').textContent=s.sending;
+  $('err').hidden=!err;$('err').textContent=err?s[err]:'';
+}
+document.querySelector('.langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch(x){}draw()};
+f.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const d=new FormData(f),v=k=>String(d.get(k)||'').trim(),body={name:v('name'),email:v('email'),company:v('company'),job:v('job'),size:v('size'),services:d.getAll('services'),message:v('message'),website:v('website'),consent:d.has('consent'),lang};
+  const empty=['name','email','company','job','size'].find(k=>!body[k]);
+  const at=empty?['eAll',f.elements[empty]]:!/^\S+@\S+\.\S+$/.test(body.email)?['eEmail',f.email]:!body.services.length?['eSvc',f.querySelector('[name=services]')]:!body.consent?['eOk',f.consent]:null;
+  if(at){err=at[0];draw();at[1].focus();return}
+  err='';busy=true;draw();
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'pilot-app'},body:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+    if(r.status===429)err='eMany';else if(!r.ok)err='eNet';
+  }catch(x){err='eNet'}
+  busy=false;draw();
+  if(!err){f.reset();$('ask').hidden=true;$('done').hidden=false;$('doneTitle').focus();scrollTo(0,0)}
+};
+draw();
+})();
+</script>
+</body>
+</html>

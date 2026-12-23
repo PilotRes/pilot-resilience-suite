@@ -44,6 +44,8 @@ Each organization's public metadata: `{ "org_code": "acme-pagamentos", "modules"
 
 `login.html` is the one sign-in page of the whole Suite (password, e-mail code, two-step setup, backup codes, choice of company). The hub and the modules have no sign-in form of their own: they send people to `login.html?next=<address>&lang=<en|pt|es>`, and the page brings them back with `?signed-in=1`. It only returns to this hub and to the addresses in `returnTo` (`config.js`); any other `next` goes to the hub. `mfa-texts.js` fills the two-step texts missing from Clerk's translations.
 
+`request.html` is the public form "Request a proposal", linked from the closed hub and from `login.html`. It sends the request to the BIA service (`modules.bia` in `config.js`), where only Pilot Resilience reads and approves it at `/requests`; the "Requests" button in the header is for the platform administrator. With a `pk_test_` key it warns that requests may be lost and points to the contact page. The codes of the services must match `public/access-options.js` of the BIA repository.
+
 A test copy can run as a static site with this build command, so no `pk_test_` key enters the repository: `sh scripts/test-config.sh` (it reads `CLERK_PUBLISHABLE_KEY` and `RETURN_TO`, comma separated).
 
 To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.server 8080` (or `npx serve -l 8080`) in this folder and open http://localhost:8080. Do not publish the hub with a `pk_test_` key.
