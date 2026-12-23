@@ -68,12 +68,17 @@ let slow=0;
   const host=atob(pk.split('_')[2]).replace(/\$$/,'');if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
   const f={pt:['pt-BR','ptBR'],es:['es-ES','esES']}[lang];
   slow=setTimeout(failed,20000); // the service never answered
-  const [loc]=await Promise.all([f?Promise.all([import('./vendor/clerk-'+f[0]+'.js'),import('./mfa-texts.js')]).then(([m,x])=>({...m[f[1]],...x.extra[lang]})).catch(()=>undefined):undefined,
+  const [loc]=await Promise.all([f?Promise.all([import('./vendor/clerk-'+f[0]+'.js'),import('./mfa-texts.js')]).then(([m,x])=>{const c=m[f[1]],{password,...t}=x.firstAccess[lang];return {...c,...x.extra[lang],formFieldInputPlaceholder__signUpPassword:password,signUp:{...c.signUp,continue:{...c.signUp.continue,...t}}}}).catch(()=>undefined):undefined,
     addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),
     addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':pk})]);
   clearTimeout(slow);msg('load');
   const clerk=window.Clerk,next=target();
   await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:loc,allowedRedirectOrigins:allowed,appearance:{variables:{colorPrimary:'#0F7F72'}}});
+  // An invitation: Clerk brings the person here with a ticket and says whether the account exists (sign_in) or not (sign_up).
+  // Someone else signed in on this browser leaves first, or the ticket would not be accepted.
+  const invited=q.has('__clerk_ticket')&&['sign_in','sign_up'].includes(q.get('__clerk_status'));
+  if(invited){document.querySelector('.ask').hidden=true;if(clerk.session)await clerk.signOut(()=>{})}
+  if(invited&&q.get('__clerk_status')==='sign_up'){clerk.mountSignUp(document.getElementById('box'),{routing:'hash',signInUrl:new URL('login.html?lang='+lang,home).href,forceRedirectUrl:next});msg('');return}
   const ses=clerk.session;
   // Already signed in (with nothing left to do): straight back, no form.
   if(ses&&ses.status==='active'&&!ses.currentTask){msg('back');location.replace(clerk.buildUrlWithAuth(next));return}
