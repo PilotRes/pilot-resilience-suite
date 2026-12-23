@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="shut">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilot Resilience Suite</title>
-<meta name="claude:search" content="The start screen of the Pilot Resilience suite: one sign-in and a card for each module, from governance, risks and the impact analyses to recovery plans, exercises, training, incidents and AI contingency. English, Portuguese and Spanish.">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="The client area of Pilot Resilience: sign in to open the Suite. English, Portuguese and Spanish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,6 +80,10 @@ section.how h2{font-size:clamp(26px,3.4vw,36px);max-width:22em}
 .gate{margin-top:20px;color:#F7D9A8;font-size:15px}
 
 [hidden]{display:none!important}
+/* Nobody signed in: no module is named on the screen. render() takes the class away. */
+.shut .flow,.shut #intro,.shut #mods,.shut .how{display:none}
+.shut .hero .wrap{grid-template-columns:minmax(0,1fr)}
+.shut body{min-height:100vh;display:flex;flex-direction:column}.shut main{flex:1;width:100%;padding-bottom:48px}.shut .hero{padding-bottom:64px}.shut #stList li{grid-column:1/-1}
 .note{margin-top:34px;font-size:14px;color:var(--sub)}
 
 footer{background:var(--deeper);color:#9FBEC1;font-size:14px;padding:22px 0}
@@ -126,7 +131,7 @@ dialog small{color:var(--sub);font-weight:400}
   <div class="wrap">
     <div>
       <h1 data-t="h1">One place to start your resilience program.</h1>
-      <p data-t="intro">Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.</p>
+      <p id="intro" data-t="intro">Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.</p>
       <div class="org" id="orgSignedIn" hidden><span data-t="company">Company</span><b id="orgName"></b><select id="orgPick" hidden></select><span id="orgCode" class="oid"></span></div>
       <p class="gate" id="gate" role="status" hidden></p>
       <div class="alt" id="alt" role="status" hidden></div>
@@ -196,7 +201,7 @@ dialog small{color:var(--sub);font-weight:400}
 {
 const T={
 en:{copy:{ok:'Security copy up to date',late:'Security copy LATE',off:'Security copy off'},svgRead:'Reading',stTitle:'Service status',stAgain:'Check again',stAccess:'Access (sign-in)',stAll:'All services are online.',stSome:'Services offline: ',stWait:'Checking the services…',stAt:'Checked at ',
- alt:'The usual sign-in is unavailable. Incident and Crisis Management accepts the contingency access.',altGo:'Open incidents',altOn:'The contingency access of Incident and Crisis Management is on.',signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',expired:'Plan expired',signToOpen:'Sign in to open',
+ alt:'The usual sign-in is unavailable. Incident and Crisis Management accepts the contingency access.',altGo:'Open incidents',altOn:'The contingency access of Incident and Crisis Management is on.',signIn:'Sign in',signOut:'Sign out',team:'Manage team',account:'My account',talk:'Talk to us',locked:'Not in your plan',expired:'Plan expired',stMods:'Suite modules',
  gOut:'Access is by invitation. Sign in to open your company’s modules.',gLoading:'Checking your sign-in…',gTask:'One step is left before you can go on.',gError:'The sign-in service did not load. Reload the page; if it happens again, write to contact@pilotresilience.com.',gNoOrg:'Your account is not linked to a company yet. Write to contact@pilotresilience.com.',gNoCode:'This company is not fully set up yet. Write to contact@pilotresilience.com.',
  connections:'Connections',h1:'One place to start your resilience program.',
  intro:'Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.',
@@ -225,7 +230,7 @@ en:{copy:{ok:'Security copy up to date',late:'Security copy LATE',off:'Security 
   incidents:{step:'When something happens',name:'Incident and Crisis Management',desc:'Declare the incident, follow each affected service against its RTO, decide whether it is a crisis, record decisions and approve messages.',cta:'Open incidents',short:'Incident and Crisis Management',chain:'Runs the response against the same targets when something fails.'},
   aic:{step:'Additional module',name:'AI Contingency',short:'AI Contingency',desc:'Choose the AI you use and the one you want as backup. Get a step-by-step procedure to export, encrypt, back up, check and recover your data, with tests that show whether the backup works.',cta:'Start AI contingency'}}},
 pt:{copy:{ok:'Cópia de segurança em dia',late:'Cópia de segurança ATRASADA',off:'Cópia de segurança desligada'},svgRead:'Leitura',stTitle:'Status dos serviços',stAgain:'Verificar de novo',stAccess:'Acesso (login)',stAll:'Todos os serviços estão no ar.',stSome:'Serviços fora do ar: ',stWait:'Verificando os serviços…',stAt:'Verificado às ',
- alt:'O login normal está indisponível. A Gestão de Incidentes e de Crise aceita o acesso de contingência.',altGo:'Abrir incidentes',altOn:'O acesso de contingência da Gestão de Incidentes e de Crise está ligado.',signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',signToOpen:'Entre para abrir',
+ alt:'O login normal está indisponível. A Gestão de Incidentes e de Crise aceita o acesso de contingência.',altGo:'Abrir incidentes',altOn:'O acesso de contingência da Gestão de Incidentes e de Crise está ligado.',signIn:'Entrar',signOut:'Sair',team:'Gerenciar equipe',account:'Minha conta',talk:'Fale conosco',locked:'Fora do seu plano',expired:'Plano vencido',stMods:'Módulos da Suite',
  gOut:'O acesso é por convite. Entre para abrir os módulos da sua empresa.',gLoading:'Verificando seu acesso…',gTask:'Falta uma etapa para continuar.',gError:'O serviço de login não carregou. Recarregue a página; se continuar, escreva para contact@pilotresilience.com.',gNoOrg:'Sua conta ainda não está ligada a uma empresa. Escreva para contact@pilotresilience.com.',gNoCode:'A configuração desta empresa ainda não terminou. Escreva para contact@pilotresilience.com.',
  connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
  intro:'Defina a governança, conecte os documentos da sua empresa e faça as análises de impacto em ordem. Cada módulo é um sistema próprio; esta tela liga todos eles e informa quem você é.',
@@ -254,7 +259,7 @@ pt:{copy:{ok:'Cópia de segurança em dia',late:'Cópia de segurança ATRASADA',
   incidents:{step:'Quando algo acontece',name:'Gestão de Incidentes e de Crise',desc:'Declare o incidente, acompanhe cada serviço afetado em relação ao RTO, avalie se é uma crise, registre as decisões e aprove as mensagens.',cta:'Abrir incidentes',short:'Gestão de Incidentes e de Crise',chain:'Conduz a resposta pelas mesmas metas quando algo falha.'},
   aic:{step:'Módulo adicional',name:'Contingência de IA',short:'Contingência de IA',desc:'Escolha a IA que você usa e a que quer ter como backup. Receba um procedimento passo a passo para extrair, criptografar, guardar, checar e recuperar seus dados, com testes que mostram se a contingência funciona.',cta:'Iniciar contingência de IA'}}},
 es:{copy:{ok:'Copia de seguridad al día',late:'Copia de seguridad ATRASADA',off:'Copia de seguridad desactivada'},svgRead:'Lectura',stTitle:'Estado de los servicios',stAgain:'Verificar de nuevo',stAccess:'Acceso (inicio de sesión)',stAll:'Todos los servicios están en línea.',stSome:'Servicios fuera de línea: ',stWait:'Verificando los servicios…',stAt:'Verificado a las ',
- alt:'El inicio de sesión normal no está disponible. La Gestión de Incidentes y de Crisis acepta el acceso de contingencia.',altGo:'Abrir incidentes',altOn:'El acceso de contingencia de la Gestión de Incidentes y de Crisis está activo.',signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',signToOpen:'Inicie sesión para abrir',
+ alt:'El inicio de sesión normal no está disponible. La Gestión de Incidentes y de Crisis acepta el acceso de contingencia.',altGo:'Abrir incidentes',altOn:'El acceso de contingencia de la Gestión de Incidentes y de Crisis está activo.',signIn:'Iniciar sesión',signOut:'Cerrar sesión',team:'Gestionar equipo',account:'Mi cuenta',talk:'Hable con nosotros',locked:'Fuera de su plan',expired:'Plan vencido',stMods:'Módulos de la Suite',
  gOut:'El acceso es por invitación. Inicie sesión para abrir los módulos de su empresa.',gLoading:'Verificando su acceso…',gTask:'Falta un paso para continuar.',gError:'El servicio de inicio de sesión no se cargó. Recargue la página; si continúa, escriba a contact@pilotresilience.com.',gNoOrg:'Su cuenta aún no está vinculada a una empresa. Escriba a contact@pilotresilience.com.',gNoCode:'La configuración de esta empresa aún no ha terminado. Escriba a contact@pilotresilience.com.',
  connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
  intro:'Defina la gobernanza, conecte los documentos de su empresa y realice los análisis de impacto en orden. Cada módulo es un sistema propio; esta pantalla los conecta e informa quién es usted.',
@@ -372,9 +377,13 @@ function renderStatus(){
   const s=t(),chip=v=>v==='online'?`<span class="chip on">${s.online}</span>`:v==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
   const copy=m=>auth.admin&&!m.host&&s.copy[copies[m.id]]?`<br><small style="color:var(--sub)">${s.copy[copies[m.id]]}</small>`:'';
   const rows=MODS.map(m=>({n:s.mods[m.id].name+copy(m),v:health[hostOf(m)]||'checking'}));
+  const open=!LOGIN||auth.state==='in';
   const all=LOGIN?[{n:s.stAccess,v:access,a:1},...rows]:rows,down=all.filter(r=>r.v==='offline').length,wait=all.some(r=>r.v==='checking');
   $('stSum').textContent=(down?s.stSome+down+'.':wait?s.stWait:s.stAll)+(checkedAt&&!wait?' '+s.stAt+checkedAt.toLocaleTimeString(lang==='pt'?'pt-BR':lang,{hour:'2-digit',minute:'2-digit'})+'.':'');
-  $('stList').innerHTML=all.map(r=>`<li${r.a?' class="acc"':''}><span>${r.n}</span>${chip(r.v)}</li>`).join('');
+  // Before the sign-in the modules are one line, without their names.
+  const n=rows.filter(r=>r.v==='offline').length,busy=rows.some(r=>r.v==='checking');
+  const list=open?all:[all[0],{n:s.stMods,v:n?'offline':busy?'checking':'online'}];
+  $('stList').innerHTML=list.map(r=>`<li${r.a?' class="acc"':''}><span>${r.n}</span>${chip(r.v)}</li>`).join('');
   const on=LOGIN&&contingency;$('alt').hidden=!on;
   if(on){const u=new URL(addr('incidents'));u.searchParams.set('lang',lang);$('alt').innerHTML=`<span>${access==='offline'?s.alt:s.altOn}</span><a class="btn go" href="${esc(u.href)}" target="_blank" rel="noopener">${s.altGo}</a>`}
 }
@@ -398,12 +407,12 @@ function applyStatic(){
 }
 function render(){
   const s=t();renderStatus();
+  const shut=LOGIN&&auth.state!=='in';document.documentElement.classList.toggle('shut',shut);
   $('orgIdShow').textContent=s.companyId+': '+orgId;
   if(LOGIN)renderAuth();
-  $('mods').innerHTML=MODS.map(m=>{
+  $('mods').innerHTML=shut?'':MODS.map(m=>{
     const x=s.mods[m.id],head=c=>`<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>`;
-    if(LOGIN&&auth.state!=='in')return head(s.signToOpen)+'</article>';
     if(LOGIN&&!m.ready&&!addr(m.id))return head(s.soon)+'</article>';
     if(LOGIN&&!inPlan(hostOf(m)))return head(auth.modules.includes(hostOf(m))&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
     const h=link(m);
@@ -414,7 +423,7 @@ function render(){
     return `<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
       <div class="act">${btn}${!m.local&&(!LOGIN||auth.admin)?`<button type="button" class="lnk" data-cfg="${hostOf(m)}">${s.setAddr}</button>`:''}</div></article>`}).join('');
-  $('chain').innerHTML=MODS.filter(m=>!m.local).map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
+  $('chain').innerHTML=shut?'':MODS.filter(m=>!m.local).map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
   const s=t();

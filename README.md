@@ -24,7 +24,7 @@ The fields, codes and endpoints the modules share are set out in the Pilot Resil
 
 ## Sign-in (Clerk)
 
-`config.js` holds the Clerk **Publishable key**. While it is empty the hub works without sign-in. With a key, visitors sign in by invitation and see only their company's modules. Never put a Secret key (`sk_...`) in this repository.
+`config.js` holds the Clerk **Publishable key**. While it is empty the hub works without sign-in. With a key, visitors sign in by invitation and see only their company's modules. Before the sign-in the page names no module: no cards, no steps, and the status shows only the access and one line for all modules. `ai/gate.js` does the same for the AI Contingency page. This hides the screen only: this repository and the page's files are public, so nothing confidential may be written in them. Never put a Secret key (`sk_...`) in this repository.
 
 The hub reads five claims from the Clerk session token:
 

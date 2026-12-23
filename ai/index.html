@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="shut">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Contingency | Pilot Resilience</title>
+<meta name="robots" content="noindex">
+<title>Pilot Resilience Suite</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -78,9 +79,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:26px}nav{position:static}#toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.acts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.pair svg{transform:rotate(90deg);margin:0 auto}}
 @media print{:root{color-scheme:light}header .langs,.hero,nav,.box button,footer{display:none!important}header{background:none;color:#0B2A33}.lay{display:block;padding-top:0}.st,.box,.verdict{break-inside:avoid}.phase h2{break-after:avoid}.box pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+#gate{display:none}.shut body>*{display:none}.shut #gate{display:block;margin:0 auto;padding:40px 16px;max-width:30em;text-align:center}
 </style>
 </head>
 <body>
+<p id="gate" role="status"></p>
 <header><div class="wrap">
   <a class="brand" id="home" href="../"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg><div>Pilot <span>Resilience</span></div></a>
   <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="es" lang="es" title="Español">ES</button></div>
@@ -109,6 +112,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <footer><div class="wrap"><span data-t="footer"></span><span>pilotresilience.com</span></div></footer>
 <script src="content.js"></script>
 <script type="module" src="../idle.js"></script><!-- work here counts as use of the Suite -->
+<script src="../config.js"></script>
+<script src="gate.js"></script>
 <script>
 {
 const UI={
