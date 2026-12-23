@@ -103,6 +103,8 @@ $('test').hidden=!/^pk_test_/.test(CFG.clerkPublishableKey||'');
 document.querySelector('[data-contact]').href='https://pilotresilience.com/contact';
 f.size.innerHTML='<option value=""></option>'+SIZES.map(s=>`<option>${s}</option>`).join('');
 $('svc').innerHTML=Object.keys(T.en.svc).map(k=>`<label class="ck"><input type="checkbox" name="services" value="${k}"><span data-s="${k}"></span></label>`).join('');
+// "Not sure yet" and the services exclude each other.
+$('svc').onchange=e=>{if(e.target.checked)f.querySelectorAll('[name=services]').forEach(x=>{if((x.value==='unsure')!==(e.target.value==='unsure'))x.checked=false})};
 // Changing the language keeps what was typed.
 function draw(){
   const s=T[lang];document.documentElement.lang=lang==='pt'?'pt-BR':lang;document.title=s.h1+' | Pilot Resilience';
