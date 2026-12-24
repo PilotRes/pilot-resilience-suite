@@ -46,6 +46,8 @@ Each organization's public metadata: `{ "org_code": "acme-pagamentos", "modules"
 
 `request.html` is the public form "Request a proposal", linked from the closed hub and from `login.html`. It sends the request to the BIA service (`modules.bia` in `config.js`), where only Pilot Resilience reads and approves it at `/requests`; the "Requests" button in the header is for the platform administrator. With a `pk_test_` key it warns that requests may be lost and points to the contact page. The codes of the services must match `public/access-options.js` of the BIA repository.
 
+`companies.html` is for Pilot Resilience only (link "Companies" of the hub): it ends the access of a company and, at the end of the contract, deletes its data in the 11 services and removes it from the sign-in service. Each service checks the session again and accepts this page's address through `HUB_ORIGINS` (`BIA_CORS_ORIGINS` in the API).
+
 A test copy can run as a static site with this build command, so no `pk_test_` key enters the repository: `sh scripts/test-config.sh` (it reads `CLERK_PUBLISHABLE_KEY` and `RETURN_TO`, comma separated).
 
 To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.server 8080` (or `npx serve -l 8080`) in this folder and open http://localhost:8080. Do not publish the hub with a `pk_test_` key.

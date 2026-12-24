@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<title>Pilot Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#F5FAF9;color:#0B2A33;font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:#0F3D4C;color:#EAF4F3;padding:12px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:inherit;text-decoration:none}.brand span{color:#2BB3A3}
+.langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
+.langs button{background:transparent;color:#BFD7D8;border:0;padding:0 12px;min-width:44px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#2BB3A3;color:#062A2A}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:36px 16px 56px}
+h1{font:800 clamp(28px,5vw,38px)/1.12 Manrope,sans-serif;margin:0 0 10px;text-wrap:balance}
+main p{margin:0 0 14px;color:#4A6670}
+a{color:#0F7F72}
+.test{background:#FFF4DF;color:#6B4300;border:1px solid #F0CF94;border-radius:12px;padding:12px 16px;margin:18px 0}
+.test a{color:inherit;font-weight:600}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.all{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px;align-content:start}
+label.f small{font-weight:400;color:#4A6670;font-size:14px}
+label.f input,label.f select,label.f textarea{font:16px Inter,sans-serif;width:100%;min-height:46px;border-radius:10px;border:1px solid #8FA9AC;background:#fff;color:inherit;padding:9px 12px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0F7F72}
+.go{font:600 16px Inter,sans-serif;min-height:48px;border:0;border-radius:10px;padding:0 24px;background:#0F7F72;color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:default}
+main p.err{color:#A62B1F;margin:0;font-weight:600}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #D5E3E3;border-radius:12px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E3ECEC;vertical-align:top}th{font-size:14px;color:#4A6670}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+.lk{background:none;border:0;padding:6px 0;min-height:32px;font:600 15px Inter,sans-serif;color:#0F7F72;text-decoration:underline;cursor:pointer;text-align:left}
+.step{background:#fff;border:1px solid #D5E3E3;border-radius:14px;padding:20px;margin:18px 0}.step h2{font:800 20px/1.3 Manrope,sans-serif;margin:0 0 8px}.step ul{margin:0 0 14px;padding-left:20px;color:#4A6670}
+.step.off{opacity:.55}
+.sec{font:600 16px Inter,sans-serif;min-height:48px;border:1px solid #8FA9AC;border-radius:10px;padding:0 20px;background:#fff;color:#0B2A33;cursor:pointer}
+.danger{background:#A62B1F}.sec:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.code input{font:16px Inter,sans-serif;min-height:48px;border-radius:10px;border:1px solid #8FA9AC;padding:9px 12px;width:min(320px,100%)}
+.good{color:#0A6B3D;font-weight:600}.bad{color:#A62B1F;font-weight:600}
+h2.t{font:800 22px Manrope,sans-serif;margin:34px 0 4px}
+@media(max-width:560px){.step{padding:16px}th,td{padding:9px 6px;font-size:14px}.row>*{width:100%}}
+@media(max-width:560px){form,.svc{grid-template-columns:minmax(0,1fr)}.go{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="home" href="./"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg>
+    Pilot <span>Resilience</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="es" lang="es">ES</button>
+  </div>
+</header>
+<main id="main" aria-live="polite"></main>
+<script src="config.js"></script>
+<script>
+// Companies of the Suite, for Pilot Resilience only: end the access of a company and, at the end of the contract, delete
+// everything it has in every module. This page decides nothing: each service checks again who is asking (platform_admin).
+(()=>{
+const T={
+en:{h1:'Companies',lead:'End a company\'s access and delete its data at the end of the contract. Only Pilot Resilience sees this page.',loading:'Loading…',wake:'Services that were asleep can take up to a minute to answer.',only:'Only Pilot Resilience can open this page.',back:'Back to the Suite',fail:'The list could not be loaded. Try again.',retry:'Try again',signOff:'Sign-in is not available on this page.',
+ name:'Company',code:'Code',plan:'Plan',until:d=>'until '+d,ended:d=>'ended on '+d,noPlan:'no plan',open:'Close contract',none:'No companies.',closedT:'Deleted companies',closedOn:'Deleted on',copies:'Security copies expire by',records:'Records',accounts:'Accounts',
+ all:'All companies',own:'This is the company you are using now. Switch to another one on the main page before closing it.',shared:'Another company uses the same code, so deleting would affect both. Fix the codes in the sign-in service first.',noCode:'This company has no code, so its data cannot be found.',
+ s1:'1. End the access',s1p:'People of this company can no longer open any module. Their data stays until step 3.',s1b:'End access now',s1c:n=>'End the access of '+n+' now?',s1d:d=>'Access ended. Last day of the plan: '+d+'.',limit:d=>'The AI and data policy promises deletion within 90 days: by '+d+'.',wait:n=>'Waiting for open sessions to expire: '+n+' s.',
+ s2:'2. See what will be deleted',module:'Module',st:'Status',ready:'answered',asleep:'did not answer',asking:'asking…',total:'Total',refresh:'Check again',people:'People',gone:'the account is deleted',stays:'only leaves the company: uses another one',pilot:'only leaves the company: Pilot Resilience',noPeople:'Nobody belongs to this company.',
+ s3:'3. Delete for good',s3p:'This cannot be undone. The company\'s records, drafts, files, history and accounts are deleted from every module, and the company leaves the sign-in service.',keep:'Before going on, check whether the client asked for a copy of the reports.',type:c=>'Type the code '+c+' to confirm',s3b:'Delete everything',need:'All modules must answer before deleting.',working:'Deleting…',part:'Some modules did not finish. What was deleted stays deleted: try again to finish the rest.',last:'The modules are clean, but the company is still in the sign-in service. Try again.',
+ deleted:'deleted',done:n=>n+' was deleted',doneP:'Keep this record: it answers a client who asks for written confirmation.',copy:'Copy record',copied:'Copied',rec:(n,c,d,r,a,b)=>'Pilot Resilience Suite. Data of '+n+' (code '+c+') deleted on '+d+': '+r+' records in 11 modules. Accounts deleted: '+a+'. The encrypted security copies expire by '+b+'.'},
+pt:{h1:'Empresas',lead:'Encerre o acesso de uma empresa e apague os dados dela no fim do contrato. Só a Pilot Resilience vê esta página.',loading:'Carregando…',wake:'Serviços que estavam parados podem levar até um minuto para responder.',only:'Só a Pilot Resilience pode abrir esta página.',back:'Voltar para a Suite',fail:'Não foi possível carregar a lista. Tente de novo.',retry:'Tentar de novo',signOff:'O login não está disponível nesta página.',
+ name:'Empresa',code:'Código',plan:'Plano',until:d=>'até '+d,ended:d=>'encerrado em '+d,noPlan:'sem plano',open:'Encerrar contrato',none:'Nenhuma empresa.',closedT:'Empresas apagadas',closedOn:'Apagada em',copies:'Cópias de segurança expiram até',records:'Registros',accounts:'Contas',
+ all:'Todas as empresas',own:'Esta é a empresa que você está usando agora. Troque para outra na página principal antes de encerrar.',shared:'Outra empresa usa o mesmo código, e apagar afetaria as duas. Corrija os códigos no serviço de login antes.',noCode:'Esta empresa não tem código, então não é possível localizar os dados dela.',
+ s1:'1. Encerrar o acesso',s1p:'As pessoas desta empresa deixam de abrir qualquer módulo. Os dados continuam guardados até a etapa 3.',s1b:'Encerrar acesso agora',s1c:n=>'Encerrar agora o acesso de '+n+'?',s1d:d=>'Acesso encerrado. Último dia do plano: '+d+'.',limit:d=>'A política de IA e dados promete a exclusão em 90 dias: até '+d+'.',wait:n=>'Esperando as sessões abertas expirarem: '+n+' s.',
+ s2:'2. Conferir o que será apagado',module:'Módulo',st:'Situação',ready:'respondeu',asleep:'não respondeu',asking:'consultando…',total:'Total',refresh:'Consultar de novo',people:'Pessoas',gone:'a conta é apagada',stays:'só sai da empresa: usa outra',pilot:'só sai da empresa: Pilot Resilience',noPeople:'Ninguém pertence a esta empresa.',
+ s3:'3. Apagar para sempre',s3p:'Não dá para desfazer. Os registros, rascunhos, arquivos, histórico e contas da empresa são apagados de todos os módulos, e a empresa sai do serviço de login.',keep:'Antes de seguir, confira se o cliente pediu uma cópia dos relatórios.',type:c=>'Digite o código '+c+' para confirmar',s3b:'Apagar tudo',need:'Todos os módulos precisam responder antes de apagar.',working:'Apagando…',part:'Alguns módulos não terminaram. O que foi apagado continua apagado: tente de novo para concluir o resto.',last:'Os módulos estão limpos, mas a empresa ainda está no serviço de login. Tente de novo.',
+ deleted:'apagado',done:n=>n+' foi apagada',doneP:'Guarde este registro: ele responde a um cliente que peça a confirmação por escrito.',copy:'Copiar registro',copied:'Copiado',rec:(n,c,d,r,a,b)=>'Pilot Resilience Suite. Dados de '+n+' (código '+c+') apagados em '+d+': '+r+' registros em 11 módulos. Contas apagadas: '+a+'. As cópias de segurança criptografadas expiram até '+b+'.'},
+es:{h1:'Empresas',lead:'Termine el acceso de una empresa y elimine sus datos al final del contrato. Solo Pilot Resilience ve esta página.',loading:'Cargando…',wake:'Los servicios que estaban detenidos pueden tardar hasta un minuto en responder.',only:'Solo Pilot Resilience puede abrir esta página.',back:'Volver a la Suite',fail:'No se pudo cargar la lista. Inténtelo de nuevo.',retry:'Intentar de nuevo',signOff:'El inicio de sesión no está disponible en esta página.',
+ name:'Empresa',code:'Código',plan:'Plan',until:d=>'hasta '+d,ended:d=>'terminado el '+d,noPlan:'sin plan',open:'Cerrar contrato',none:'Ninguna empresa.',closedT:'Empresas eliminadas',closedOn:'Eliminada el',copies:'Las copias de seguridad vencen hasta el',records:'Registros',accounts:'Cuentas',
+ all:'Todas las empresas',own:'Esta es la empresa que usted usa ahora. Cambie a otra en la página principal antes de cerrarla.',shared:'Otra empresa usa el mismo código, y eliminar afectaría a las dos. Corrija antes los códigos en el servicio de acceso.',noCode:'Esta empresa no tiene código, por lo que no se pueden localizar sus datos.',
+ s1:'1. Terminar el acceso',s1p:'Las personas de esta empresa ya no podrán abrir ningún módulo. Los datos se conservan hasta el paso 3.',s1b:'Terminar acceso ahora',s1c:n=>'¿Terminar ahora el acceso de '+n+'?',s1d:d=>'Acceso terminado. Último día del plan: '+d+'.',limit:d=>'La política de IA y datos promete la eliminación en 90 días: hasta el '+d+'.',wait:n=>'Esperando que venzan las sesiones abiertas: '+n+' s.',
+ s2:'2. Revisar lo que se eliminará',module:'Módulo',st:'Estado',ready:'respondió',asleep:'no respondió',asking:'consultando…',total:'Total',refresh:'Consultar de nuevo',people:'Personas',gone:'se elimina la cuenta',stays:'solo sale de la empresa: usa otra',pilot:'solo sale de la empresa: Pilot Resilience',noPeople:'Nadie pertenece a esta empresa.',
+ s3:'3. Eliminar para siempre',s3p:'No se puede deshacer. Los registros, borradores, archivos, historial y cuentas de la empresa se eliminan de todos los módulos, y la empresa sale del servicio de acceso.',keep:'Antes de seguir, revise si el cliente pidió una copia de los informes.',type:c=>'Escriba el código '+c+' para confirmar',s3b:'Eliminar todo',need:'Todos los módulos deben responder antes de eliminar.',working:'Eliminando…',part:'Algunos módulos no terminaron. Lo eliminado sigue eliminado: inténtelo de nuevo para completar el resto.',last:'Los módulos están limpios, pero la empresa sigue en el servicio de acceso. Inténtelo de nuevo.',
+ deleted:'eliminado',done:n=>n+' fue eliminada',doneP:'Guarde este registro: responde a un cliente que pida la confirmación por escrito.',copy:'Copiar registro',copied:'Copiado',rec:(n,c,d,r,a,b)=>'Pilot Resilience Suite. Datos de '+n+' (código '+c+') eliminados el '+d+': '+r+' registros en 11 módulos. Cuentas eliminadas: '+a+'. Las copias de seguridad cifradas vencen hasta el '+b+'.'}};
+const NAMES={bia:'BIA',tia:'TIA',aia:'AIA',governance:{en:'Governance',pt:'Governança',es:'Gobernanza'},drp:'DRP',training:{en:'Training',pt:'Treinamento',es:'Capacitación'},incidents:{en:'Incidents and crisis',pt:'Incidentes e crise',es:'Incidentes y crisis'},tpr:{en:'Third parties',pt:'Terceiros',es:'Terceros'},exercises:{en:'Exercises',pt:'Exercícios',es:'Ejercicios'},climate:{en:'Climate risk',pt:'Risco climático',es:'Riesgo climático'},api:{en:'Document Reading',pt:'Leitura de Documentos',es:'Lectura de Documentos'}};
+const IDS=Object.keys(NAMES),LKEY='pr-suite-lang',CFG=window.PR_CONFIG||{},$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let lang=[q.get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en';
+const s=T[lang],esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=id=>typeof NAMES[id]==='string'?NAMES[id]:NAMES[id][lang],base=id=>((CFG.modules||{})[id]||'https://pilot-resilience-'+id+'.onrender.com').replace(/\/$/,'');
+const loc=lang==='pt'?'pt-BR':lang,day=d=>new Date(d).toLocaleDateString(loc,{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}),num=n=>Number(n).toLocaleString(loc),plus=(d,n)=>new Date(d).getTime()+n*864e5;
+const COPIES=45; // days, as the site's policy says
+document.documentElement.lang=loc;document.title=s.h1+' | Pilot Resilience';$('home').href='./?lang='+lang;
+document.querySelectorAll('.langs button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===lang));b.onclick=()=>{if(busy)return;try{localStorage.setItem(LKEY,b.dataset.lang)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',b.dataset.lang);location.replace(u.href)}});
+{const u=new URL(location.href);if(u.searchParams.has('signed-in')){u.searchParams.delete('signed-in');history.replaceState(null,'',u.href)}}
+let clerk=null,busy=false,list=null,cur=null,found={},gone={},typed='',note='',timer=0;
+class Refused extends Error{constructor(status,code){super(code||'http '+status);this.status=status;this.code=code}}
+async function call(id,path,body){
+  const token=await clerk.session.getToken();
+  const r=await fetch(base(id)+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+token,...(body&&{'Content-Type':'application/json'})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Refused(r.status,j.code||j.reason);return j;
+}
+const CO='/api/platform/companies',DATA='/api/platform/company-data';
+const page=h=>{$('main').innerHTML='<h1>'+esc(s.h1)+'</h1>'+h};
+function message(text,again){page('<p>'+esc(text)+'</p><p>'+(again?'<button class="go" data-do="list">'+esc(s.retry)+'</button> ':'')+'<a href="./?lang='+lang+'">'+esc(s.back)+'</a></p>')}
+const planText=c=>!c.plan_until?s.noPlan:(c.ended?s.ended:s.until)(day(c.plan_until));
+async function showList(){
+  clearTimeout(timer);cur=null;note='';page('<p>'+esc(s.loading)+' '+esc(s.wake)+'</p>');
+  try{list=await call('bia',CO)}catch(e){console.error('Companies:',e&&e.message);return message(e.status===403?s.only:s.fail,e.status!==403)}
+  const sum=c=>IDS.reduce((a,i)=>a+(c.results[i]||0),0);
+  page('<p>'+esc(s.lead)+'</p>'+(list.companies.length?'<div class="scroll"><table><thead><tr><th>'+esc(s.name)+'</th><th>'+esc(s.code)+'</th><th>'+esc(s.plan)+'</th><th></th></tr></thead><tbody>'+list.companies.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.code||'–')+'</td><td>'+esc(planText(c))+'</td><td><button class="lk" data-open="'+esc(c.id)+'" aria-label="'+esc(s.open+': '+c.name)+'">'+esc(s.open)+'</button></td></tr>').join('')+'</tbody></table></div>':'<p>'+esc(s.none)+'</p>')
+   +(list.closed.length?'<h2 class="t">'+esc(s.closedT)+'</h2><div class="scroll"><table><thead><tr><th>'+esc(s.code)+'</th><th>'+esc(s.closedOn)+'</th><th class="n">'+esc(s.records)+'</th><th class="n">'+esc(s.accounts)+'</th><th>'+esc(s.copies)+'</th></tr></thead><tbody>'+list.closed.map(c=>'<tr><td>'+esc(c.code)+'</td><td>'+day(c.closed_at)+'</td><td class="n">'+num(sum(c))+'</td><td class="n">'+num(c.results.accounts||0)+'</td><td>'+day(plus(c.closed_at,COPIES))+'</td></tr>').join('')+'</tbody></table></div>':''));
+}
+async function open(id){
+  clearTimeout(timer);note='';typed='';found={};gone={};page('<p>'+esc(s.loading)+'</p>');
+  try{cur=(await call('bia',CO+'/'+id)).company;cur.at=Date.now()}catch(e){return message(s.fail,true)}
+  draw();if(!blocked())count(IDS);
+}
+const mine=()=>clerk.organization&&cur.id===clerk.organization.id;
+const blocked=()=>!cur.code?s.noCode:mine()?s.own:cur.shared_code?s.shared:'';
+const left=()=>cur.ended?Math.max(0,Math.ceil(cur.wait-(Date.now()-cur.at)/1000)):Infinity;
+async function count(ids){
+  ids.forEach(i=>{found[i]='asking'});draw();const c=cur;
+  await Promise.all(ids.map(async i=>{let v;try{v=(await call(i,DATA,{org_code:c.code,action:'count'})).records}catch(e){console.error(i,e&&e.message);v='asleep'}if(cur===c){found[i]=v;draw()}}));
+}
+function draw(){
+  clearTimeout(timer);const c=cur,stop=blocked(),w=left(),all=IDS.every(i=>Number.isInteger(gone[i])||Number.isInteger(found[i])),total=IDS.reduce((a,i)=>a+(gone[i]??(Number.isInteger(found[i])?found[i]:0)),0);
+  const can=!stop&&w===0&&all&&!busy,old=document.activeElement&&document.activeElement.id;
+  page('<p><button class="lk" data-do="list"'+(busy?' disabled':'')+'>← '+esc(s.all)+'</button></p><h2 class="t">'+esc(c.name)+'</h2><p>'+esc(s.code)+': '+esc(c.code||'–')+' · '+esc(planText(c))+'</p>'+(stop?'<div class="test">'+esc(stop)+'</div>':
+   '<section class="step"><h2>'+esc(s.s1)+'</h2>'+(c.ended?'<p class="good">'+esc(s.s1d(c.plan_until?day(c.plan_until):'–'))+'</p>'+(c.plan_until?'<p>'+esc(s.limit(day(plus(c.plan_until,90))))+'</p>':'')+(w?'<p>'+esc(s.wait(w))+'</p>':''):'<p>'+esc(s.s1p)+'</p><button class="go" id="end" data-do="end"'+(busy?' disabled':'')+'>'+esc(s.s1b)+'</button>')+'</section>'
+  +'<section class="step"><h2>'+esc(s.s2)+'</h2><div class="scroll"><table><thead><tr><th>'+esc(s.module)+'</th><th class="n">'+esc(s.records)+'</th><th>'+esc(s.st)+'</th></tr></thead><tbody>'
+  +IDS.map(i=>{const g=gone[i],f=found[i],n=g??(Number.isInteger(f)?f:null);return '<tr><td>'+esc(nm(i))+'</td><td class="n">'+(n===null?'–':num(n))+'</td><td class="'+(f==='asleep'?'bad':g!==undefined?'good':'')+'">'+esc(g!==undefined?s.deleted:f==='asleep'?s.asleep:Number.isInteger(f)?s.ready:s.asking)+'</td></tr>'}).join('')
+  +'<tr><th>'+esc(s.total)+'</th><th class="n">'+num(total)+'</th><th></th></tr></tbody></table></div>'+(IDS.some(i=>found[i]==='asking')?'<p>'+esc(s.wake)+'</p>':'<p><button class="sec" id="again" data-do="again"'+(busy?' disabled':'')+'>'+esc(s.refresh)+'</button></p>')
+  +'<p><strong>'+esc(s.people)+'</strong></p>'+(c.people.length?'<ul>'+c.people.map(p=>'<li>'+esc(p.email)+': '+esc(p.pilot?s.pilot:p.only_here?s.gone:s.stays)+'</li>').join('')+'</ul>':'<p>'+esc(s.noPeople)+'</p>')+'</section>'
+  +'<section class="step'+(can||busy?'':' off')+'"><h2>'+esc(s.s3)+'</h2><p>'+esc(s.s3p)+'</p><p>'+esc(s.keep)+'</p>'+(w===0&&!all?'<p class="bad">'+esc(s.need)+'</p>':'')
+  +'<div class="row"><label class="f code">'+esc(s.type(c.code))+'<input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(typed)+'"'+(can?'':' disabled')+'></label><button class="go danger" id="erase" data-do="erase"'+(can&&typed===c.code?'':' disabled')+'>'+esc(busy?s.working:s.s3b)+'</button></div>'+(note?'<p class="bad" role="alert">'+esc(note)+'</p>':'')+'</section>'));
+  if(old&&$(old)){$(old).focus();if(old==='typed')$('typed').setSelectionRange(typed.length,typed.length)}
+  if(w>0&&w<Infinity)timer=setTimeout(draw,1000);
+}
+async function end(){
+  if(!confirm(s.s1c(cur.name)))return;
+  busy=true;draw();
+  try{cur=(await call('bia',CO+'/'+cur.id+'/end',{confirm:cur.code})).company;cur.at=Date.now()}catch(e){note=s.fail}
+  busy=false;draw();count(IDS); // what was written until now
+}
+async function erase(){
+  if(typed!==cur.code||busy)return;
+  busy=true;note='';draw();const c=cur,ids=c.people.filter(p=>p.only_here).map(p=>p.user_id);
+  await Promise.all(IDS.filter(i=>gone[i]===undefined).map(async i=>{try{gone[i]=(await call(i,DATA,{org_code:c.code,action:'erase',confirm:c.code,user_ids:ids})).records}catch(e){console.error(i,e&&e.message);found[i]='asleep'}draw()}));
+  if(!IDS.every(i=>gone[i]!==undefined)){busy=false;note=s.part;return count(IDS.filter(i=>gone[i]===undefined))}
+  let r;try{r=await call('bia',CO+'/'+c.id+'/remove',{confirm:c.code,results:gone})}catch(e){busy=false;note=s.last;return draw()}
+  busy=false;const n=IDS.reduce((a,i)=>a+gone[i],0),rec=s.rec(c.name,c.code,day(r.closed_at),num(n),num(r.results.accounts),day(plus(r.closed_at,COPIES)));
+  page('<h2 class="t" id="doneT" tabindex="-1">'+esc(s.done(c.name))+'</h2><p>'+esc(s.doneP)+'</p><div class="step"><p id="rec">'+esc(rec)+'</p><button class="go" id="copy">'+esc(s.copy)+'</button></div><p><button class="lk" data-do="list">'+esc(s.all)+'</button></p>');
+  $('doneT').focus();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(rec);$('copy').textContent=s.copied}catch(e){getSelection().selectAllChildren($('rec'))}};
+}
+$('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.open)return open(b.dataset.open);const d=b.dataset.do;if(d==='list')showList();if(d==='end')end();if(d==='again')count(IDS.filter(i=>gone[i]===undefined));if(d==='erase')erase()});
+$('main').addEventListener('input',e=>{if(e.target.id==='typed'){typed=e.target.value.trim();$('erase').disabled=typed!==cur.code}});
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.crossOrigin='anonymous';for(const k in attrs||{})e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.append(e)});
+const loginUrl=()=>{const u=new URL('login.html',location.href);u.searchParams.set('next',location.href);u.searchParams.set('lang',lang);return u.href};
+(async()=>{
+  const pk=String(CFG.clerkPublishableKey||'').trim();if(!/^pk_(test|live)_/.test(pk))return message(s.signOff);
+  page('<p>'+esc(s.loading)+'</p>');
+  const host=atob(pk.split('_')[2]).replace(/\$$/,'');if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
+  await Promise.all([addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':pk})]);
+  clerk=window.Clerk;await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});
+  if(!clerk.session||clerk.session.status!=='active'||clerk.session.currentTask)return location.replace(loginUrl());
+  clerk.addListener(({session})=>{if(session===null&&!busy)location.replace(loginUrl())});
+  import('./idle.js').then(m=>m.startIdle({clerk:()=>clerk,lang:()=>lang,loginUrl,hold:()=>busy})).catch(e=>console.error('Idle:',e&&e.message));
+  await showList();
+})().catch(e=>{console.error('Companies:',e&&e.message);message(s.fail)});
+})();
+</script>
+</body>
+</html>
