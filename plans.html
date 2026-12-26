@@ -31,6 +31,7 @@ a{color:#0F7F72}
 .tag{height:24px;font:800 13px/24px Manrope,sans-serif;color:#0F7F72}
 .plan h3{font:800 21px/1.2 Manrope,sans-serif;margin:0}
 .price{font:800 32px/1.1 Manrope,sans-serif}.price small{display:block;font:400 14px/1.4 Inter,sans-serif;color:#4A6670;margin-top:4px}
+.price.quote{font-size:21px;line-height:1.25;min-height:60px;display:flex;align-items:center}
 .plan p{margin:0;font-size:15px}
 .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;flex:1;align-content:start}
 .plan li,.adds li{padding-left:24px;position:relative}.plan li:before,.adds li:before{content:"";position:absolute;left:3px;top:.38em;width:9px;height:5px;border:solid #0F7F72;border-width:0 0 2px 2px;transform:rotate(-45deg)}
@@ -59,11 +60,11 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 16p
 // Plans and prices. Nothing is charged here: the buttons open the request for a proposal with the plan filled in.
 // Prices in US dollars, decided on 19 Dec 2026. The codes in PLANS are the ones request.html accepts in ?plan=.
 (()=>{
-const PLANS=[{id:'essentials',price:199,mods:['bia'],users:5},{id:'professional',price:499,mods:['bia','aia'],users:15},{id:'complete',price:999,mods:['bia','aia','tia'],users:30,top:true},{id:'enterprise',from:24000}];
+const PLANS=[{id:'essentials',price:199,mods:['bia'],users:5},{id:'professional',price:499,mods:['bia','aia'],users:15},{id:'complete',price:999,mods:['bia','aia','tia'],users:30,top:true},{id:'enterprise',quote:true}];
 const DOCS=[['bia',59,35],['aia',99,59],['tia',199,119]];
 const ADDS=['mapping','governance','api','climate','tpr','bcp','drp','exercises','training','incidents','aic'];
 const T={
-en:{title:'Plans and pricing',lead:'Choose the plan for your company. The subscription covers access and data storage; each document is charged once.',back:'All modules',month:'per month, per company',from:n=>'From '+n,year:'per year · price on request',users:n=>'Up to '+n+' users',docs:'Documents charged separately (see below)',contract:'Monthly or annual contract',hire:'Get this plan',talk:'Talk to us',
+en:{title:'Plans and pricing',lead:'Choose the plan for your company. The subscription covers access and data storage; each document is charged once.',back:'All modules',month:'per month, per company',quote:'Price on request only',users:n=>'Up to '+n+' users',docs:'Documents charged separately (see below)',contract:'Monthly or annual contract',hire:'Get this plan',talk:'Talk to us',
  names:{essentials:'Essentials',professional:'Professional',complete:'Complete',enterprise:'Enterprise'},tag:'Full view',
  who:{essentials:'For companies starting their continuity program.',professional:'For companies that need to link critical processes to their applications.',complete:'For a full view, from business processes to the technology behind them.',enterprise:'For groups with several companies or business units.'},
  ent:['Everything in Complete','Unlimited users','Several companies or units of the same group','Document volume on request','Dedicated account manager and quarterly review','Annual contract','Implementation quoted separately'],
@@ -71,7 +72,7 @@ en:{title:'Plans and pricing',lead:'Choose the plan for your company. The subscr
  dTitle:'Pay per document',dLead:'Each analysis you create in the Suite is charged once. Updating an existing analysis costs 40% less.',cols:['Document','New','Revision'],
  aTitle:'Additional modules',aLead:'Add only what you need to any plan. Price on request.',ask:'Ask for a price',
  fine:['The buttons send your request and we confirm by email. Nothing is charged on this page.','Prices in US dollars, per company, plus applicable taxes. Consulting work, such as interviews, workshops and plan writing, is quoted separately and can be combined with any plan.']},
-pt:{title:'Planos e preços',lead:'Escolha o plano da sua empresa. A assinatura cobre o acesso e a guarda dos dados; cada documento é cobrado uma vez.',back:'Todos os módulos',month:'por mês, por empresa',from:n=>'A partir de '+n,year:'por ano · valor sob consulta',users:n=>'Até '+n+' usuários',docs:'Documentos cobrados à parte (veja abaixo)',contract:'Contrato mensal ou anual',hire:'Contratar',talk:'Fale conosco',
+pt:{title:'Planos e preços',lead:'Escolha o plano da sua empresa. A assinatura cobre o acesso e a guarda dos dados; cada documento é cobrado uma vez.',back:'Todos os módulos',month:'por mês, por empresa',quote:'Somente sob consulta',users:n=>'Até '+n+' usuários',docs:'Documentos cobrados à parte (veja abaixo)',contract:'Contrato mensal ou anual',hire:'Contratar',talk:'Fale conosco',
  names:{essentials:'Essencial',professional:'Profissional',complete:'Completo',enterprise:'Empresarial'},tag:'Visão completa',
  who:{essentials:'Para empresas que estão começando o programa de continuidade.',professional:'Para empresas que precisam ligar os processos críticos às suas aplicações.',complete:'Para uma visão completa, dos processos de negócio à tecnologia por trás deles.',enterprise:'Para grupos com várias empresas ou unidades de negócio.'},
  ent:['Tudo do plano Completo','Usuários ilimitados','Várias empresas ou unidades do mesmo grupo','Volume de documentos sob consulta','Gerente de conta dedicado e reunião trimestral','Contrato anual','Implantação orçada à parte'],
@@ -79,7 +80,7 @@ pt:{title:'Planos e preços',lead:'Escolha o plano da sua empresa. A assinatura 
  dTitle:'Pague por documento',dLead:'Cada análise criada na Suite é cobrada uma única vez. Atualizar uma análise existente custa 40% menos.',cols:['Documento','Novo','Revisão'],
  aTitle:'Módulos adicionais',aLead:'Acrescente a qualquer plano só o que precisar. Preço sob consulta.',ask:'Pedir preço',
  fine:['Os botões enviam o seu pedido e nós confirmamos por e-mail. Nada é cobrado nesta página.','Preços em dólares americanos, por empresa, mais impostos aplicáveis. O trabalho de consultoria, como entrevistas, workshops e redação de planos, é orçado à parte e pode ser combinado com qualquer plano.']},
-es:{title:'Planes y precios',lead:'Elija el plan de su empresa. La suscripción cubre el acceso y el almacenamiento de los datos; cada documento se cobra una sola vez.',back:'Todos los módulos',month:'por mes, por empresa',from:n=>'Desde '+n,year:'por año · precio a consultar',users:n=>'Hasta '+n+' usuarios',docs:'Documentos cobrados aparte (vea abajo)',contract:'Contrato mensual o anual',hire:'Contratar',talk:'Hable con nosotros',
+es:{title:'Planes y precios',lead:'Elija el plan de su empresa. La suscripción cubre el acceso y el almacenamiento de los datos; cada documento se cobra una sola vez.',back:'Todos los módulos',month:'por mes, por empresa',quote:'Solo a consultar',users:n=>'Hasta '+n+' usuarios',docs:'Documentos cobrados aparte (vea abajo)',contract:'Contrato mensual o anual',hire:'Contratar',talk:'Hable con nosotros',
  names:{essentials:'Esencial',professional:'Profesional',complete:'Completo',enterprise:'Empresarial'},tag:'Visión completa',
  who:{essentials:'Para empresas que están comenzando su programa de continuidad.',professional:'Para empresas que necesitan vincular sus procesos críticos a sus aplicaciones.',complete:'Para una visión completa, de los procesos de negocio a la tecnología que los sostiene.',enterprise:'Para grupos con varias empresas o unidades de negocio.'},
  ent:['Todo lo del plan Completo','Usuarios ilimitados','Varias empresas o unidades del mismo grupo','Volumen de documentos a consultar','Gerente de cuenta dedicado y reunión trimestral','Contrato anual','Implementación cotizada por separado'],
@@ -97,9 +98,9 @@ function draw(){
   document.getElementById('home').href='./?lang='+lang;
   document.getElementById('page').innerHTML=`<a class="back" href="./?lang=${lang}">← ${s.back}</a><h1>${s.title}</h1><p>${s.lead}</p>
   <div class="plans">${PLANS.map(p=>`<section class="plan${p.top?' top':''}"><div class="tag">${p.top?s.tag:''}</div><h3>${s.names[p.id]}</h3>
-    <div class="price">${p.from?s.from(usd(p.from)):usd(p.price)}<small>${p.from?s.year:s.month}</small></div><p>${s.who[p.id]}</p>
-    <ul>${li(p.from?s.ent:[...p.mods.map(m=>s.m[m]),s.users(p.users),s.docs,s.contract])}</ul>
-    <a class="go${p.top?'':' alt'}" href="${ask(p.id)}" aria-label="${p.from?s.talk:s.hire}: ${s.names[p.id]}">${p.from?s.talk:s.hire}</a></section>`).join('')}</div>
+    ${p.quote?`<div class="price quote">${s.quote}</div>`:`<div class="price">${usd(p.price)}<small>${s.month}</small></div>`}<p>${s.who[p.id]}</p>
+    <ul>${li(p.quote?s.ent:[...p.mods.map(m=>s.m[m]),s.users(p.users),s.docs,s.contract])}</ul>
+    <a class="go${p.top?'':' alt'}" href="${ask(p.id)}" aria-label="${p.quote?s.talk:s.hire}: ${s.names[p.id]}">${p.quote?s.talk:s.hire}</a></section>`).join('')}</div>
   <p class="fine" style="margin-top:16px">${s.fine[0]}</p>
   <h2>${s.dTitle}</h2><p>${s.dLead}</p>
   <div class="tw"><table><thead><tr>${s.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${DOCS.map(([m,a,b])=>`<tr><th scope="row">${s.m[m]}</th><td>${usd(a)}</td><td>${usd(b)}</td></tr>`).join('')}</tbody></table></div>
