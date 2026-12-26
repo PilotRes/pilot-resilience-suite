@@ -116,13 +116,13 @@ function draw(){
   fillPlan();f.size.options[0].textContent=s.pick;$('home').href='./?lang='+lang;
   // Back to where the person came from: the plans, or the first page.
   $('back').textContent='← '+(plan?{en:'Plans and pricing',pt:'Planos e preços',es:'Planes y precios'}:{en:'Home page',pt:'Página principal',es:'Página principal'})[lang];
-  $('back').href=(plan?'plans.html?lang='+lang+(from==='addons'?'#addons':''):'./?lang='+lang);
+  $('back').href=(plan?'plans.html?lang='+lang+(TERM?'&term='+termId:'')+(from==='addons'?'#addons':''):'./?lang='+lang);
   $('send').disabled=busy;if(busy)$('send').textContent=s.sending;
   $('err').hidden=!err;$('err').textContent=err?s[err]:'';
 }
 // Coming from plans.html (?plan=): the plan and its services come filled in, and the person can change both.
 const PLAN={essentials:[['Essentials','Essencial','Esencial'],['bia']],professional:[['Professional','Profissional','Profesional'],['bia','aia']],complete:[['Complete','Completo','Completo'],['bia','aia','tia']],enterprise:[['Enterprise','Empresarial','Empresarial'],['bia','aia','tia']],addons:[['Additional modules: ','Módulos adicionais: ','Módulos adicionales: '],[]]};
-const from=new URLSearchParams(location.search).get('plan'),plan=PLAN[from],planText=()=>{const n=plan[0][['en','pt','es'].indexOf(lang)];return n.endsWith(' ')?n:({en:'Plan: ',pt:'Plano: ',es:'Plan: '})[lang]+n};
+const from=new URLSearchParams(location.search).get('plan'),termId=new URLSearchParams(location.search).get('term'),plan=PLAN[from],TERM={quarterly:['quarterly contract','contrato trimestral','contrato trimestral'],semiannual:['six-month contract','contrato semestral','contrato semestral'],annual:['annual contract','contrato anual','contrato anual']}[termId],planText=()=>{const n=plan[0][['en','pt','es'].indexOf(lang)];return n.endsWith(' ')?n:({en:'Plan: ',pt:'Plano: ',es:'Plan: '})[lang]+n+(TERM?' · '+TERM[['en','pt','es'].indexOf(lang)]:'')};
 let filled='';
 function fillPlan(){if(plan&&f.message.value===filled)f.message.value=filled=planText()}
 if(plan)plan[1].forEach(v=>{f.querySelector(`[name=services][value=${v}]`).checked=true});

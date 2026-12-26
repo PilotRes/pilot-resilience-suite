@@ -78,7 +78,7 @@ Process Mapping is contracted on its own: the BIA does not include it. The BIA, 
 
 ## Plans and pricing
 
-The first row, every button to add a module (in the hub and in the modules) and `plans.html#addons` lead to `plans.html`: plans, price per document and additional modules, in the three languages. Prices are in `PLANS` and `DOCS` of that file (and the starting price in `planFrom` of `index.html`). Nothing is charged there: the buttons open `request.html?plan=<code>`, which fills in the plan.
+The first row, every button to add a module (in the hub and in the modules) and `plans.html#addons` lead to `plans.html`: plans, price per document and additional modules, in the three languages. Prices are in `PLANS`, `TERMS` (contract length: 5% off for six months, 15% for a year) and `DOCS` of that file (and the starting price in `planFrom` of `index.html`). Nothing is charged there: the buttons open `request.html?plan=<code>`, which fills in the plan.
 
 ## Service status
 
