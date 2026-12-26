@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<title>Pilot Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#F5FAF9;color:#0B2A33;font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:#0F3D4C;color:#EAF4F3;padding:12px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:inherit;text-decoration:none}.brand span{color:#2BB3A3}
+.langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
+.langs button{background:transparent;color:#BFD7D8;border:0;padding:0 12px;min-width:44px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#2BB3A3;color:#062A2A}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:36px 16px 56px}
+h1{font:800 clamp(28px,5vw,38px)/1.12 Manrope,sans-serif;margin:0 0 10px;text-wrap:balance}
+main p{margin:0 0 14px;color:#4A6670}
+a{color:#0F7F72}
+.test{background:#FFF4DF;color:#6B4300;border:1px solid #F0CF94;border-radius:12px;padding:12px 16px;margin:18px 0}
+.test a{color:inherit;font-weight:600}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.all{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px;align-content:start}
+label.f small{font-weight:400;color:#4A6670;font-size:14px}
+label.f input,label.f select,label.f textarea{font:16px Inter,sans-serif;width:100%;min-height:46px;border-radius:10px;border:1px solid #8FA9AC;background:#fff;color:inherit;padding:9px 12px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0F7F72}
+.go{font:600 16px Inter,sans-serif;min-height:48px;border:0;border-radius:10px;padding:0 24px;background:#0F7F72;color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:default}
+main p.err{color:#A62B1F;margin:0;font-weight:600}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #D5E3E3;border-radius:12px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E3ECEC;vertical-align:top}th{font-size:14px;color:#4A6670}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+.lk{background:none;border:0;padding:6px 0;min-height:32px;font:600 15px Inter,sans-serif;color:#0F7F72;text-decoration:underline;cursor:pointer;text-align:left}
+.step{background:#fff;border:1px solid #D5E3E3;border-radius:14px;padding:20px;margin:18px 0}.step h2{font:800 20px/1.3 Manrope,sans-serif;margin:0 0 8px}.step ul{margin:0 0 14px;padding-left:20px;color:#4A6670}
+.step.off{opacity:.55}
+.sec{font:600 16px Inter,sans-serif;min-height:48px;border:1px solid #8FA9AC;border-radius:10px;padding:0 20px;background:#fff;color:#0B2A33;cursor:pointer}
+.danger{background:#A62B1F}.sec:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.code input{font:16px Inter,sans-serif;min-height:48px;border-radius:10px;border:1px solid #8FA9AC;padding:9px 12px;width:min(320px,100%)}
+.good{color:#0A6B3D;font-weight:600}.bad{color:#A62B1F;font-weight:600}
+h2.t{font:800 22px Manrope,sans-serif;margin:34px 0 4px}
+@media(max-width:560px){.step{padding:16px}th,td{padding:9px 6px;font-size:14px}.row>*{width:100%}}
+@media(max-width:560px){form,.svc{grid-template-columns:minmax(0,1fr)}.go{width:100%}}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}.filters label.f{flex:1 1 180px}
+.count{font-weight:600}.upd{margin-top:18px!important}
+@media(min-width:701px){.cards td:nth-child(2){min-width:200px}}
+.late{color:#8A4B00;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:#E3ECEC;color:#29454E;white-space:nowrap}
+.pill.waiting{background:#FFE9C2;color:#6B4300}.pill.approved,.pill.done{background:#D6F2E3;color:#0A5A33}
+td small{display:block;color:#4A6670;font-size:14px;overflow-wrap:anywhere}td b{overflow-wrap:anywhere}
+.open{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:0 16px;font-weight:600;text-decoration:none;border:1px solid #8FA9AC;color:#0B2A33;background:#fff}
+.open.main{background:#0F7F72;border-color:#0F7F72;color:#fff}
+@media(max-width:700px){table.cards,.cards tbody,.cards tr,.cards td{display:block;width:100%}.cards thead{display:none}.cards{border:0;background:none}
+.cards tr{background:#fff;border:1px solid #D5E3E3;border-radius:14px;padding:12px 14px;margin-bottom:12px}.cards td{border:0;padding:4px 0;font-size:15px}.open{width:100%;justify-content:center;margin-top:6px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="home" href="./"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg>
+    Pilot <span>Resilience</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="es" lang="es">ES</button>
+  </div>
+</header>
+<main id="main" aria-live="polite"></main>
+<script src="config.js"></script>
+<script>
+// Reviews waiting for Pilot Resilience in every module, in one list. This page only shows and links: each service checks again
+// who is asking (platform_admin), and the report is read and decided inside its own module.
+(()=>{
+const T={
+en:{h1:'Reviews',lead:'What clients sent to Pilot Resilience, from all modules. The oldest comes first. You read and decide inside the module.',loading:'Loading…',wake:'Services that were asleep can take up to a minute to answer.',only:'Only Pilot Resilience can open this page.',back:'Back to the Suite',fail:'The list could not be loaded. Try again.',retry:'Try again',signOff:'Sign-in is not available on this page.',
+ module:'Module',company:'Company',state:'Status',what:'What to review',sent:'Sent',all:'All',f:{waiting:'Waiting for review',going:'In progress',ended:'Finished',all:'All'},st:{waiting:'Waiting',changes:'Improvements requested',approved:'Approved',scheduled:'In preparation',done:'Completed'},
+ review:'Review',open:'Open',refresh:'Update list',asking:m=>'Waiting for an answer from: '+m+'.',miss:m=>'The list may be incomplete. No answer from: '+m+'.',none:'Nothing waiting for review.',noneF:'Nothing with these filters.',n:n=>n===1?'1 item':n+' items',days:n=>n<1?'today':n===1?'1 day ago':n+' days ago',by:'by',tabletop:'Tabletop exercise',untitled:'No title',newTab:'opens in a new tab'},
+pt:{h1:'Revisões',lead:'O que os clientes enviaram para a Pilot Resilience, de todos os módulos. O mais antigo vem primeiro. A leitura e a decisão são feitas dentro do módulo.',loading:'Carregando…',wake:'Serviços que estavam parados podem levar até um minuto para responder.',only:'Só a Pilot Resilience pode abrir esta página.',back:'Voltar para a Suite',fail:'Não foi possível carregar a lista. Tente de novo.',retry:'Tentar de novo',signOff:'O login não está disponível nesta página.',
+ module:'Módulo',company:'Empresa',state:'Situação',what:'O que revisar',sent:'Enviado',all:'Todos',allF:'Todas',f:{waiting:'Aguardando revisão',going:'Em andamento',ended:'Concluídas',all:'Todas'},st:{waiting:'Aguardando',changes:'Ajustes pedidos',approved:'Aprovado',scheduled:'Em preparação',done:'Concluído'},
+ review:'Revisar',open:'Abrir',refresh:'Atualizar lista',asking:m=>'Esperando a resposta de: '+m+'.',miss:m=>'A lista pode estar incompleta. Não responderam: '+m+'.',none:'Nada aguardando revisão.',noneF:'Nada com esses filtros.',n:n=>n===1?'1 item':n+' itens',days:n=>n<1?'hoje':n===1?'há 1 dia':'há '+n+' dias',by:'por',tabletop:'Exercício de mesa',untitled:'Sem título',newTab:'abre em nova aba'},
+es:{h1:'Revisiones',lead:'Lo que los clientes enviaron a Pilot Resilience, de todos los módulos. Lo más antiguo aparece primero. La lectura y la decisión se hacen dentro del módulo.',loading:'Cargando…',wake:'Los servicios que estaban detenidos pueden tardar hasta un minuto en responder.',only:'Solo Pilot Resilience puede abrir esta página.',back:'Volver a la Suite',fail:'No se pudo cargar la lista. Inténtelo de nuevo.',retry:'Intentar de nuevo',signOff:'El inicio de sesión no está disponible en esta página.',
+ module:'Módulo',company:'Empresa',state:'Estado',what:'Qué revisar',sent:'Enviado',all:'Todos',allF:'Todas',f:{waiting:'En espera de revisión',going:'En curso',ended:'Terminadas',all:'Todas'},st:{waiting:'En espera',changes:'Mejoras solicitadas',approved:'Aprobado',scheduled:'En preparación',done:'Terminado'},
+ review:'Revisar',open:'Abrir',refresh:'Actualizar lista',asking:m=>'Esperando la respuesta de: '+m+'.',miss:m=>'La lista puede estar incompleta. No respondieron: '+m+'.',none:'Nada en espera de revisión.',noneF:'Nada con estos filtros.',n:n=>n===1?'1 elemento':n+' elementos',days:n=>n<1?'hoy':n===1?'hace 1 día':'hace '+n+' días',by:'por',tabletop:'Ejercicio de mesa',untitled:'Sin título',newTab:'se abre en una pestaña nueva'}};
+const NAMES={bia:'BIA',tia:'TIA',aia:'AIA',governance:{en:'Governance',pt:'Governança',es:'Gobernanza'},drp:'DRP',training:{en:'Training',pt:'Treinamento',es:'Capacitación'},tpr:{en:'Third parties',pt:'Terceiros',es:'Terceros'},climate:{en:'Climate risk',pt:'Risco climático',es:'Riesgo climático'}};
+const GROUP={waiting:'waiting',changes:'going',scheduled:'going',approved:'ended',done:'ended'};
+const LATE=5; // days waiting, to stand out in the list
+const IDS=Object.keys(NAMES),LKEY='pr-suite-lang',CFG=window.PR_CONFIG||{},$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let lang=[q.get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en';
+const s=T[lang],esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=id=>typeof NAMES[id]==='string'?NAMES[id]:NAMES[id][lang],base=id=>((CFG.modules||{})[id]||'https://pilot-resilience-'+id+'.onrender.com').replace(/\/$/,'');
+const loc=lang==='pt'?'pt-BR':lang,day=d=>new Date(d).toLocaleDateString(loc,{day:'2-digit',month:'2-digit',year:'numeric'});
+const ago=d=>{const a=new Date(d),b=new Date();return Math.max(0,Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5))};
+document.documentElement.lang=loc;document.title=s.h1+' | Pilot Resilience';$('home').href='./?lang='+lang;
+document.querySelectorAll('.langs button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===lang));b.onclick=()=>{try{localStorage.setItem(LKEY,b.dataset.lang)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',b.dataset.lang);location.replace(u.href)}});
+{const u=new URL(location.href);if(u.searchParams.has('signed-in')){u.searchParams.delete('signed-in');history.replaceState(null,'',u.href)}}
+let clerk=null,got={},state={},names={},pick={state:'waiting',module:'',company:''},round=0,at=0;
+async function call(id,path){
+  const r=await fetch(base(id)+path,{cache:'no-store',headers:{Authorization:'Bearer '+await clerk.session.getToken()},signal:AbortSignal.timeout(90000)});
+  if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});return r.json();
+}
+function message(text,again){$('main').innerHTML='<h1>'+esc(s.h1)+'</h1><p>'+esc(text)+'</p><p>'+(again?'<button class="go" id="reload">'+esc(s.retry)+'</button> ':'')+'<a href="./?lang='+lang+'">'+esc(s.back)+'</a></p>';if(again)$('reload').onclick=()=>location.reload()}
+const sel=(k,label,opts)=>'<label class="f">'+esc(label)+'<select id="f-'+k+'" data-f="'+k+'">'+opts.map(([v,t])=>'<option value="'+esc(v)+'"'+(pick[k]===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+const company=c=>names[c]||c||'–';
+// The module is another site: the sign-in page, already signed in, sends the person on to the report at once.
+function href(r){const x=new URL(r.path.replace(/^\/?/,'/'),base(r.m)+'/');x.searchParams.set('lang',lang);if(x.origin!==new URL(base(r.m)).origin)return base(r.m);
+  if(!(CFG.returnTo||[]).includes(x.origin))return x.href;const l=new URL('login.html',location.href);l.search='';l.searchParams.set('next',x.href);l.searchParams.set('lang',lang);return l.href}
+function shell(){$('main').innerHTML='<h1>'+esc(s.h1)+'</h1><p>'+esc(s.lead)+'</p><div class="filters" id="filters"></div><div id="info" role="status"></div><div id="list"></div><p class="upd"><button class="sec" id="again">'+esc(s.refresh)+'</button></p>';$('again').onclick=()=>fetchAll();
+  $('filters').onchange=e=>{const k=e.target.dataset.f;if(k){pick[k]=e.target.value;draw()}};$('main').removeAttribute('aria-live')}
+function draw(){
+  const all=IDS.flatMap(m=>(got[m]||[]).map(r=>({...r,m}))),codes=[...new Set(all.map(r=>r.org_code||''))].sort((a,b)=>company(a).localeCompare(company(b)));
+  const old=document.activeElement&&document.activeElement.id;
+  const waits=all.filter(r=>r.status==='waiting').length;
+  $('filters').innerHTML=sel('state',s.state,['waiting','going','ended','all'].map(k=>[k==='all'?'':k,s.f[k]+(k==='waiting'?' ('+waits+')':'')]))+sel('module',s.module,[['',s.all],...IDS.map(m=>[m,nm(m)])])+sel('company',s.company,[['',s.allF||s.all],...codes.map(c=>[c||'–',company(c)])]);
+  const rows=all.filter(r=>(!pick.state||GROUP[r.status]===pick.state)&&(!pick.module||r.m===pick.module)&&(!pick.company||(r.org_code||'–')===pick.company))
+    .sort((a,b)=>(a.status!=='waiting')-(b.status!=='waiting')||(a.status==='waiting'?a.sent_at-b.sent_at:(b.decided_at||b.sent_at)-(a.decided_at||a.sent_at)));
+  const asking=IDS.filter(m=>state[m]==='asking'),miss=IDS.filter(m=>state[m]==='miss'),list=a=>a.map(nm).join(', ');
+  $('info').innerHTML=(rows.length?'<p class="count">'+esc(s.n(rows.length))+'</p>':'')+(asking.length?'<p>'+esc(s.asking(list(asking)))+' '+esc(s.wake)+'</p>':'')+(miss.length?'<div class="test">'+esc(s.miss(list(miss)))+'</div>':'');
+  $('list').innerHTML=rows.length?'<table class="cards"><thead><tr><th>'+esc(s.what)+'</th><th>'+esc(s.company)+'</th><th>'+esc(s.sent)+'</th><th>'+esc(s.state)+'</th><th></th></tr></thead><tbody>'+rows.map(r=>{const w=r.status==='waiting',t=r.title||s.untitled,go=w?s.review:s.open;
+    return '<tr><td><b>'+esc(t)+'</b><small>'+esc(nm(r.m)+(r.m==='training'?' · '+s.tabletop:''))+'</small></td><td>'+esc(company(r.org_code))+'<small>'+esc(s.by+' '+r.sent_by)+'</small></td><td>'+esc(day(r.sent_at))+'<small'+(w&&ago(r.sent_at)>=LATE?' class="late"':'')+'>'+esc(s.days(ago(r.sent_at)))+'</small></td><td><span class="pill '+esc(r.status)+'">'+esc(s.st[r.status])+'</span></td><td><a class="open'+(w?' main':'')+'" href="'+esc(href(r))+'" target="_blank" rel="noopener" aria-label="'+esc(go+': '+t+', '+nm(r.m)+' ('+s.newTab+')')+'">'+esc(go)+'</a></td></tr>'}).join('')+'</tbody></table>'
+    :asking.length?'':'<p>'+esc(all.some(r=>r.status==='waiting')||pick.state!=='waiting'?s.noneF:miss.length?'':s.none)+'</p>';
+  if(old&&old!=='again'&&$(old))$(old).focus();
+}
+async function fetchAll(){
+  const n=++round;at=Date.now();IDS.forEach(m=>{state[m]='asking'});draw();
+  call('bia','/api/platform/companies').then(r=>{names=Object.fromEntries(r.companies.filter(c=>c.code).map(c=>[c.code,c.name]));if(n===round)draw()}).catch(e=>console.error('Companies:',e&&e.message));
+  await Promise.all(IDS.map(async m=>{let v;try{v=(await call(m,'/api/platform/reviews')).reviews}catch(e){console.error(m,e&&e.message);if(e.status===403&&n===round){round++;return message(s.only)}}
+    if(n!==round)return;if(v)got[m]=v.filter(r=>GROUP[r.status]&&typeof r.path==='string');state[m]=v?'ok':'miss';draw()}));
+}
+const addScript=(src,attrs)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.crossOrigin='anonymous';for(const k in attrs||{})e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.append(e)});
+const loginUrl=()=>{const u=new URL('login.html',location.href);u.searchParams.set('next',location.href);u.searchParams.set('lang',lang);return u.href};
+(async()=>{
+  const pk=String(CFG.clerkPublishableKey||'').trim();if(!/^pk_(test|live)_/.test(pk))return message(s.signOff);
+  $('main').innerHTML='<h1>'+esc(s.h1)+'</h1><p>'+esc(s.loading)+'</p>';
+  const host=atob(pk.split('_')[2]).replace(/\$$/,'');if(!/^[a-z0-9.-]+$/i.test(host))throw new Error('Publishable key expected');
+  await Promise.all([addScript('https://'+host+'/npm/@clerk/ui@1/dist/ui.browser.js'),addScript('https://'+host+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':pk})]);
+  clerk=window.Clerk;await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});
+  if(!clerk.session||clerk.session.status!=='active'||clerk.session.currentTask)return location.replace(loginUrl());
+  clerk.addListener(({session})=>{if(session===null)location.replace(loginUrl())});
+  import('./idle.js').then(m=>m.startIdle({clerk:()=>clerk,lang:()=>lang,loginUrl})).catch(e=>console.error('Idle:',e&&e.message));
+  shell();await fetchAll();
+  // Back from the module after a decision: the list follows.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('list')&&Date.now()-at>5000)fetchAll()});
+})().catch(e=>{console.error('Reviews:',e&&e.message);message(s.fail,true)});
+})();
+</script>
+</body>
+</html>

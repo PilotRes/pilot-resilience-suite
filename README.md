@@ -46,6 +46,8 @@ Each organization's public metadata: `{ "org_code": "acme-pagamentos", "modules"
 
 `request.html` is the public form "Request a proposal", linked from the closed hub and from `login.html`. It sends the request to the BIA service (`modules.bia` in `config.js`), where only Pilot Resilience reads and approves it at `/requests`; the "Requests" button in the header is for the platform administrator. With a `pk_test_` key it warns that requests may be lost and points to the contact page. The codes of the services must match `public/access-options.js` of the BIA repository.
 
+`reviews.html` is for Pilot Resilience only (link "Reviews" of the hub, with the number waiting): one list of what clients sent for review in BIA, TIA, AIA, DRP, Governance, Third parties and Climate risk, and of the tabletops requested in Training. It only lists and links (`GET /api/platform/reviews` of each service, which checks the session again); the report is read and decided in its own module. Incidents are never listed: Pilot Resilience does not see them.
+
 `companies.html` is for Pilot Resilience only (link "Companies" of the hub): it ends the access of a company and, at the end of the contract, deletes its data in the 11 services and removes it from the sign-in service. Each service checks the session again and accepts this page's address through `HUB_ORIGINS` (`BIA_CORS_ORIGINS` in the API).
 
 A test copy can run as a static site with this build command, so no `pk_test_` key enters the repository: `sh scripts/test-config.sh` (it reads `CLERK_PUBLISHABLE_KEY` and `RETURN_TO`, comma separated).
