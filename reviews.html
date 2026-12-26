@@ -92,7 +92,8 @@ es:{h1:'Revisiones',lead:'Lo que los clientes enviaron a Pilot Resilience, de to
 const NAMES={bia:'BIA',tia:'TIA',aia:'AIA',governance:{en:'Governance',pt:'Governança',es:'Gobernanza'},drp:'DRP',training:{en:'Training',pt:'Treinamento',es:'Capacitación'},tpr:{en:'Third parties',pt:'Terceiros',es:'Terceros'},climate:{en:'Climate risk',pt:'Risco climático',es:'Riesgo climático'}};
 const GROUP={waiting:'waiting',changes:'going',scheduled:'going',approved:'ended',done:'ended'};
 const LATE=5; // days waiting, to stand out in the list
-const IDS=Object.keys(NAMES),LKEY='pr-suite-lang',CFG=window.PR_CONFIG||{},$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const CFG=window.PR_CONFIG||{};if((CFG.modules||{}).bcp)NAMES.bcp='BCP'; // only once the service exists
+const IDS=Object.keys(NAMES),LKEY='pr-suite-lang',$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let lang=[q.get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en';
 const s=T[lang],esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
