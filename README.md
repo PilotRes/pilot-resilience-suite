@@ -62,8 +62,8 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 |---|---|---|
 | Resilience Governance | `governance` | `pilot-resilience-governance` |
 | Document Reading (the API) | `api` | `pilot-resilience-api` |
-| Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
 | Process Mapping | `mapping`, or `bia`, which includes it (a page of the BIA portal) | `pilot-resilience-bia` |
+| Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
 | BIA, TIA, AIA | `bia`, `tia`, `aia` | one repository each |
 | Disaster Recovery Plan | `drp` | `pilot-resilience-drp` |
 | Awareness and Training | `training` | `pilot-resilience-training` |
@@ -72,6 +72,8 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | Third-Party Resilience | `tpr` | `pilot-resilience-tpr` |
 | Exercises and Tests | `exercises` | `pilot-resilience-exercises` |
 | Climate Risk | `climate` | `pilot-resilience-climate` |
+
+The Risk Assessment, BIA, TIA, AIA, Third-Party, DRP, Exercises and Incidents cards also carry a link to the process mapping interview when the plan has both that module and the mapping. It is only a link: today only the BIA reads the file the interview produces.
 
 ## Service status
 
