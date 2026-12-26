@@ -391,7 +391,7 @@ function renderStatus(){
   const list=open?all:[all[0],{n:s.stMods,v:n?'offline':busy?'checking':'online'}];
   $('stList').innerHTML=list.map(r=>`<li${r.a?' class="acc"':''}><span>${r.n}</span>${chip(r.v)}</li>`).join('');
   const on=LOGIN&&contingency;$('alt').hidden=!on;
-  if(on){const u=new URL(addr('incidents'));u.searchParams.set('lang',lang);$('alt').innerHTML=`<span>${access==='offline'?s.alt:s.altOn}</span><a class="btn go" href="${esc(u.href)}" target="_blank" rel="noopener">${s.altGo}</a>`}
+  if(on){const u=new URL(addr('incidents'));u.searchParams.set('lang',lang);$('alt').innerHTML=`<span>${access==='offline'?s.alt:s.altOn}</span><a class="btn go" href="${esc(u.href)}">${s.altGo}</a>`}
 }
 // The modules are other sites and cannot see this sign-in. login.html, already signed in, sends the person on at once.
 function viaLogin(x){
@@ -424,7 +424,7 @@ function render(){
     const h=link(m);
     const st=health[hostOf(m)]||'checking';
     const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
-    const btn=h?`<a class="btn go" href="${esc(h)}" target="_blank" rel="noopener">${x.cta}</a>`
+    const btn=h?`<a class="btn go" href="${esc(h)}">${x.cta}</a>`
       :`<button type="button" class="go" aria-disabled="true"${!LOGIN||auth.admin?` data-cfg="${hostOf(m)}"`:''}>${x.cta}</button>`;
     return `<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
