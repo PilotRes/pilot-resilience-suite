@@ -65,8 +65,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .mod a.sec{border:1px solid var(--line)}
 .lnk{background:transparent;color:var(--sub);padding:0 8px}
 .lnk:hover{color:var(--ink)}
-.maps{align-self:flex-start;margin:-6px 0 -8px;padding:6px 0;color:var(--sub);font-size:14px;text-underline-offset:3px}
-.maps:hover{color:var(--ink)}
 .step{font:700 13px Manrope,sans-serif;color:var(--amber)}
 
 section.how{padding:64px 0 72px}
@@ -221,7 +219,7 @@ en:{copy:{ok:'Security copy up to date',late:'Security copy LATE',off:'Security 
  note:'Each module opens with <code>?org=&lt;company ID&gt;&amp;org_name=&lt;company name&gt;&amp;lang=&lt;language&gt;</code>, as the shared data spec sets out. Addresses you change and the company ID are kept in this browser only. The status badge checks each module’s <code>/health</code> address when this page opens; a module on a free hosting plan can take up to a minute to wake up.',
  idHelp:'Sent to every module as <code>org</code>. Use one fixed code per company (letters, digits, <code>-</code> <code>_</code> <code>.</code>, up to 64), for example <code>acme-pagamentos</code>. If it changes, modules open a new assessment instead of the existing one.',
  footer:'Pilot Resilience Suite · prototype',cancel:'Cancel',save:'Save',
- soon:'Coming soon',checking:'Checking…',online:'Online',offline:'Offline',off:'Not set up',setAddr:'Set address',mapAi:'Map processes with an AI agent',
+ soon:'Coming soon',checking:'Checking…',online:'Online',offline:'Offline',off:'Not set up',setAddr:'Set address',hire:'Add to my plan',
  addrHelp:'Web address of this system',addrLater:'Leave empty until this module exists',
  mods:{
   governance:{step:'Starting point',name:'Resilience Governance',short:'Resilience Governance',desc:'Interview an executive, by voice or in writing, choose the regulations you follow and get the resilience policy, procedures and test report templates.',cta:'Define governance',chain:'Sets the policy, the scope, the responsibilities and how often each analysis is reviewed.'},
@@ -251,7 +249,7 @@ pt:{copy:{ok:'Cópia de segurança em dia',late:'Cópia de segurança ATRASADA',
  note:'Cada módulo abre com <code>?org=&lt;ID da empresa&gt;&amp;org_name=&lt;nome da empresa&gt;&amp;lang=&lt;idioma&gt;</code>, conforme a especificação de dados compartilhados. Os endereços que você alterar e o ID da empresa ficam guardados apenas neste navegador. O selo de status consulta o endereço <code>/health</code> de cada módulo quando esta página abre; um módulo em plano de hospedagem gratuito pode levar até um minuto para acordar.',
  idHelp:'Enviado a todos os módulos como <code>org</code>. Use um código fixo por empresa (letras, números, <code>-</code> <code>_</code> <code>.</code>, até 64), por exemplo <code>acme-pagamentos</code>. Se ele mudar, os módulos abrem uma nova avaliação em vez da existente.',
  footer:'Pilot Resilience Suite · protótipo',cancel:'Cancelar',save:'Salvar',
- soon:'Em breve',checking:'Verificando…',online:'No ar',offline:'Fora do ar',off:'Não configurado',setAddr:'Definir endereço',mapAi:'Mapear processos com agente de IA',
+ soon:'Em breve',checking:'Verificando…',online:'No ar',offline:'Fora do ar',off:'Não configurado',setAddr:'Definir endereço',hire:'Contratar',
  addrHelp:'Endereço web deste sistema',addrLater:'Deixe em branco até este módulo existir',
  mods:{
   governance:{step:'Ponto de partida',name:'Governança de Resiliência',short:'Governança de Resiliência',desc:'Entreviste um executivo, por voz ou por escrito, escolha as regulamentações que a empresa segue e obtenha a política de resiliência, os procedimentos e os modelos de relatório de teste.',cta:'Definir governança',chain:'Define a política, o escopo, as responsabilidades e a frequência de revisão de cada análise.'},
@@ -281,7 +279,7 @@ es:{copy:{ok:'Copia de seguridad al día',late:'Copia de seguridad ATRASADA',off
  note:'Cada módulo se abre con <code>?org=&lt;ID de la empresa&gt;&amp;org_name=&lt;nombre de la empresa&gt;&amp;lang=&lt;idioma&gt;</code>, según la especificación de datos compartidos. Las direcciones que cambie y el ID de la empresa se guardan solo en este navegador. La insignia de estado consulta la dirección <code>/health</code> de cada módulo al abrir esta página; un módulo en un plan de alojamiento gratuito puede tardar hasta un minuto en activarse.',
  idHelp:'Se envía a todos los módulos como <code>org</code>. Use un código fijo por empresa (letras, dígitos, <code>-</code> <code>_</code> <code>.</code>, hasta 64), por ejemplo <code>acme-pagamentos</code>. Si cambia, los módulos abren una nueva evaluación en lugar de la existente.',
  footer:'Pilot Resilience Suite · prototipo',cancel:'Cancelar',save:'Guardar',
- soon:'Próximamente',checking:'Verificando…',online:'En línea',offline:'Fuera de línea',off:'No configurado',setAddr:'Definir dirección',mapAi:'Mapear procesos con agente de IA',
+ soon:'Próximamente',checking:'Verificando…',online:'En línea',offline:'Fuera de línea',off:'No configurado',setAddr:'Definir dirección',hire:'Contratar',
  addrHelp:'Dirección web de este sistema',addrLater:'Déjelo vacío hasta que este módulo exista',
  mods:{
   governance:{step:'Punto de partida',name:'Gobernanza de Resiliencia',short:'Gobernanza de Resiliencia',desc:'Entreviste a un ejecutivo, por voz o por escrito, elija las regulaciones que sigue la empresa y obtenga la política de resiliencia, los procedimientos y las plantillas de informe de prueba.',cta:'Definir gobernanza',chain:'Define la política, el alcance, las responsabilidades y la frecuencia de revisión de cada análisis.'},
@@ -316,12 +314,10 @@ aic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3
 // ready:false shows "Coming soon" while the module has no address in DEFAULTS.
 // ready:false = "Coming soon". host/path: a page inside another module, with that module's address, status and plan.
 // local: a page of this same site. The id is also the module's code in the company's plan (`modules`).
-const MODS=[{id:'governance',ready:true},{id:'api',ready:true},{id:'mapping',ready:true,host:'bia',path:'mapping',plan:['mapping','bia']},{id:'risk',ready:true,host:'bia',path:'risks'},{id:'climate',ready:true},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true},{id:'tpr',ready:true},{id:'drp',ready:true},{id:'exercises',ready:true},{id:'training',ready:true},{id:'incidents',ready:true},{id:'aic',ready:true,local:'ai/'}];
+const MODS=[{id:'governance',ready:true},{id:'api',ready:true},{id:'mapping',ready:true,host:'bia',path:'mapping',plan:['mapping']},{id:'risk',ready:true,host:'bia',path:'risks'},{id:'climate',ready:true},{id:'bia',ready:true},{id:'tia',ready:true},{id:'aia',ready:true},{id:'tpr',ready:true},{id:'drp',ready:true},{id:'exercises',ready:true},{id:'training',ready:true},{id:'incidents',ready:true},{id:'aic',ready:true,local:'ai/'}];
 const hostOf=m=>m.host||m.id;
-// plan: codes that open the card, when it is not only the code of its host (process mapping is included in the BIA).
+// plan: codes that open the card, when it is not only the code of its host (process mapping: a page of the BIA service, contracted on its own).
 const codesOf=m=>m.plan||[hostOf(m)];
-// Cards that also offer the process mapping interview, under their button. Only a link: today only the BIA reads its file.
-const MAPS=['risk','bia','tia','aia','tpr','drp','exercises','incidents'],MAPPING=MODS.find(m=>m.id==='mapping');
 const OWN=MODS.filter(m=>!m.host&&!m.local);
 // Public addresses built into the hub. No keys here: this page is public.
 const DEFAULTS={api:'https://pilot-resilience-api.onrender.com',bia:'https://pilot-resilience-bia.onrender.com',tia:'https://pilot-resilience-tia.onrender.com',aia:'https://pilot-resilience-aia.onrender.com',governance:'https://pilot-resilience-governance.onrender.com',drp:'https://pilot-resilience-drp.onrender.com',training:'https://pilot-resilience-training.onrender.com',incidents:'https://pilot-resilience-incidents.onrender.com',tpr:'https://pilot-resilience-tpr.onrender.com',exercises:'https://pilot-resilience-exercises.onrender.com',climate:'https://pilot-resilience-climate.onrender.com',...(window.PR_CONFIG||{}).modules};
@@ -431,16 +427,15 @@ function render(){
     const x=s.mods[m.id],head=c=>`<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div><span class="chip soon">${c}</span></div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>`;
     if(LOGIN&&!m.ready&&!addr(m.id))return head(s.soon)+'</article>';
-    if(LOGIN&&!inPlan(m))return head(has(m)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${s.talk}</a></div></article>`;
+    if(LOGIN&&!inPlan(m))return head(has(m)&&/^\d{4}-\d{2}-\d{2}$/.test(auth.until)?s.expired:s.locked)+`<div class="act"><a class="btn sec" href="${CONTACT}">${m.plan&&!has(m)?s.hire:s.talk}</a></div></article>`;
     const h=link(m);
     const st=health[hostOf(m)]||'checking';
     const chip=!h?(m.ready?`<span class="chip off">${s.off}</span>`:`<span class="chip soon">${s.soon}</span>`):st==='online'?`<span class="chip on">${s.online}</span>`:st==='offline'?`<span class="chip off">${s.offline}</span>`:`<span class="chip soon">${s.checking}</span>`;
     const btn=h?`<a class="btn go" href="${esc(h)}">${x.cta}</a>`
       :`<button type="button" class="go" aria-disabled="true"${!LOGIN||auth.admin?` data-cfg="${hostOf(m)}"`:''}>${x.cta}</button>`;
-    const map=MAPS.includes(m.id)&&(!LOGIN||inPlan(MAPPING))?link(MAPPING):'';
     return `<article class="mod${m.local?' wide':''}"><div class="top"><div class="ico">${ICON[m.id]}</div>${chip}</div>
       <span class="step">${x.step}</span><h3>${x.name}</h3><p>${x.desc}</p>
-      <div class="act">${btn}${!m.local&&(!LOGIN||auth.admin)?`<button type="button" class="lnk" data-cfg="${hostOf(m)}">${s.setAddr}</button>`:''}</div>${map?`<a class="maps" href="${esc(map)}">${s.mapAi}</a>`:''}</article>`}).join('');
+      <div class="act">${btn}${!m.local&&(!LOGIN||auth.admin)?`<button type="button" class="lnk" data-cfg="${hostOf(m)}">${s.setAddr}</button>`:''}</div></article>`}).join('');
   $('chain').innerHTML=shut?'':MODS.filter(m=>!m.local).map(m=>`<div><b>${s.mods[m.id].short}</b><span>${s.mods[m.id].chain}</span></div>`).join('');
 }
 function openCfg(focus){
