@@ -65,6 +65,7 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | Process Mapping | `mapping` (a page of the BIA portal, contracted on its own) | `pilot-resilience-bia` |
 | Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
 | BIA, TIA, AIA | `bia`, `tia`, `aia` | one repository each |
+| Business Continuity Plan | `bcp` | not built yet: the card shows "Coming soon" |
 | Disaster Recovery Plan | `drp` | `pilot-resilience-drp` |
 | Awareness and Training | `training` | `pilot-resilience-training` |
 | Incident and Crisis Management | `incidents` | `pilot-resilience-incidents` |
@@ -77,7 +78,7 @@ Process Mapping is contracted on its own: the BIA does not include it. The BIA, 
 
 ## Plans and pricing
 
-The first card, every button to add a module (in the hub and in the modules) and `plans.html#addons` lead to `plans.html`: plans, price per document and additional modules, in the three languages. Prices are in `PLANS` and `DOCS` of that file (and the starting price in `planFrom` of `index.html`). Nothing is charged there: the buttons open `request.html?plan=<code>`, which fills in the plan.
+The first row, every button to add a module (in the hub and in the modules) and `plans.html#addons` lead to `plans.html`: plans, price per document and additional modules, in the three languages. Prices are in `PLANS` and `DOCS` of that file (and the starting price in `planFrom` of `index.html`). Nothing is charged there: the buttons open `request.html?plan=<code>`, which fills in the plan.
 
 ## Service status
 
