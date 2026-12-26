@@ -65,7 +65,7 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | Process Mapping | `mapping` (a page of the BIA portal, contracted on its own) | `pilot-resilience-bia` |
 | Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
 | BIA, TIA, AIA | `bia`, `tia`, `aia` | one repository each |
-| Business Continuity Plan | `bcp` | `pilot-resilience-bcp`, being built: "Coming soon" until its address is in `RETURN_TO` of the test copy (or in `modules` of `config.js`) |
+| Business Continuity Plan | `bcp` | `pilot-resilience-bcp` ("Coming soon" where `modules` of `config.js` does not have its address) |
 | Disaster Recovery Plan | `drp` | `pilot-resilience-drp` |
 | Awareness and Training | `training` | `pilot-resilience-training` |
 | Incident and Crisis Management | `incidents` | `pilot-resilience-incidents` |
