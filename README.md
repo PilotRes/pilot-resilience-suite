@@ -63,6 +63,7 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 | Resilience Governance | `governance` | `pilot-resilience-governance` |
 | Document Reading (the API) | `api` | `pilot-resilience-api` |
 | Risk Assessment | `bia` (a page of the BIA portal) | `pilot-resilience-bia` |
+| Process Mapping | `mapping`, or `bia`, which includes it (a page of the BIA portal) | `pilot-resilience-bia` |
 | BIA, TIA, AIA | `bia`, `tia`, `aia` | one repository each |
 | Disaster Recovery Plan | `drp` | `pilot-resilience-drp` |
 | Awareness and Training | `training` | `pilot-resilience-training` |
