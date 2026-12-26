@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<title>Pilot Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#F5FAF9;color:#0B2A33;font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:#0F3D4C;color:#EAF4F3;padding:12px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:inherit;text-decoration:none}.brand span{color:#2BB3A3}
+.langs{display:flex;border:1px solid #2E6474;border-radius:10px;overflow:hidden}
+.langs button{background:transparent;color:#BFD7D8;border:0;padding:0 12px;min-width:44px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#2BB3A3;color:#062A2A}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 56px}
+h1{font:800 clamp(28px,5vw,38px)/1.12 Manrope,sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:800 24px/1.2 Manrope,sans-serif;margin:44px 0 6px}
+main p{margin:0 0 14px;color:#4A6670;max-width:62em}
+a{color:#0F7F72}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;min-height:24px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.plan{background:#fff;border:1px solid #D5E3E2;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.top{border:2px solid #0F7F72}
+.tag{height:24px;font:800 13px/24px Manrope,sans-serif;color:#0F7F72}
+.plan h3{font:800 21px/1.2 Manrope,sans-serif;margin:0}
+.price{font:800 32px/1.1 Manrope,sans-serif}.price small{display:block;font:400 14px/1.4 Inter,sans-serif;color:#4A6670;margin-top:4px}
+.plan p{margin:0;font-size:15px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;flex:1;align-content:start}
+.plan li,.adds li{padding-left:24px;position:relative}.plan li:before,.adds li:before{content:"";position:absolute;left:3px;top:.38em;width:9px;height:5px;border:solid #0F7F72;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.adds li:before{content:"+";border:0;transform:none;top:0;left:4px;width:auto;height:auto;font-weight:600;color:#0F7F72}
+.go{display:flex;align-items:center;justify-content:center;text-align:center;font:600 16px Inter,sans-serif;min-height:48px;border-radius:10px;padding:8px 18px;background:#0F7F72;color:#fff;text-decoration:none}
+.go.alt{background:#fff;color:#0F7F72;border:1px solid #0F7F72}.go:hover{filter:brightness(.93)}
+.tw{overflow-x:auto;background:#fff;border:1px solid #D5E3E2;border-radius:16px;max-width:760px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 16px;border-top:1px solid #E3ECEB}thead th{border-top:0;font-size:14px;color:#4A6670}tbody th{font-weight:400}td{font-weight:600;white-space:nowrap}
+.adds{list-style:none;margin:14px 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 24px}
+.fine{font-size:14px}main .go.solo{display:inline-flex}
+@media(max-width:1080px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.adds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plans,.adds{grid-template-columns:minmax(0,1fr)}.tag:empty{display:none}th,td{padding:11px 12px}main .go.solo{display:flex}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="home" href="./"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="14" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="6" r="3.2" fill="#2BB3A3"/><circle cx="14" cy="22" r="3.2" fill="#2BB3A3"/><circle cx="23" cy="14" r="3.6" fill="#F2A541"/><path d="M5 14 L14 6 L23 14 L14 22 Z" fill="none" stroke="#2BB3A3" stroke-width="1.6"/></svg>
+    Pilot <span>Resilience</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="es" lang="es">ES</button>
+  </div>
+</header>
+<main id="page"></main>
+<script>
+// Plans and prices. Nothing is charged here: the buttons open the request for a proposal with the plan filled in.
+// Prices in US dollars, decided on 19 Dec 2026. The codes in PLANS are the ones request.html accepts in ?plan=.
+(()=>{
+const PLANS=[{id:'essentials',price:199,mods:['bia'],users:5},{id:'professional',price:499,mods:['bia','aia'],users:15},{id:'complete',price:999,mods:['bia','aia','tia'],users:30,top:true},{id:'enterprise',from:24000}];
+const DOCS=[['bia',59,35],['aia',99,59],['tia',199,119]];
+const ADDS=['mapping','governance','api','climate','tpr','drp','exercises','training','incidents','aic'];
+const T={
+en:{title:'Plans and pricing',lead:'Choose the plan for your company. The subscription covers access and data storage; each document is charged once.',back:'All modules',month:'per month, per company',from:n=>'From '+n,year:'per year · price on request',users:n=>'Up to '+n+' users',docs:'Documents charged separately (see below)',contract:'Monthly or annual contract',hire:'Get this plan',talk:'Talk to us',
+ names:{essentials:'Essentials',professional:'Professional',complete:'Complete',enterprise:'Enterprise'},tag:'Full view',
+ who:{essentials:'For companies starting their continuity program.',professional:'For companies that need to link critical processes to their applications.',complete:'For a full view, from business processes to the technology behind them.',enterprise:'For groups with several companies or business units.'},
+ ent:['Everything in Complete','Unlimited users','Several companies or units of the same group','Document volume on request','Dedicated account manager and quarterly review','Annual contract','Implementation quoted separately'],
+ m:{bia:'Business Impact Analysis (BIA)',aia:'Application Impact Analysis (AIA)',tia:'Technology Impact Analysis (TIA)',mapping:'Process Mapping with an AI agent',governance:'Resilience Governance',api:'Document Reading',climate:'Climate Risk',tpr:'Third-Party Resilience',drp:'Disaster Recovery Plan (DRP)',exercises:'Exercises and Tests',training:'Awareness and Training',incidents:'Incident and Crisis Management',aic:'AI Contingency'},
+ dTitle:'Pay per document',dLead:'Each analysis you create in the Suite is charged once. Updating an existing analysis costs 40% less.',cols:['Document','New','Revision'],
+ aTitle:'Additional modules',aLead:'Add only what you need to any plan. Price on request.',ask:'Ask for a price',
+ fine:['The buttons send your request and we confirm by email. Nothing is charged on this page.','Prices in US dollars, per company, plus applicable taxes. Consulting work, such as interviews, workshops and plan writing, is quoted separately and can be combined with any plan.']},
+pt:{title:'Planos e preços',lead:'Escolha o plano da sua empresa. A assinatura cobre o acesso e a guarda dos dados; cada documento é cobrado uma vez.',back:'Todos os módulos',month:'por mês, por empresa',from:n=>'A partir de '+n,year:'por ano · valor sob consulta',users:n=>'Até '+n+' usuários',docs:'Documentos cobrados à parte (veja abaixo)',contract:'Contrato mensal ou anual',hire:'Contratar',talk:'Fale conosco',
+ names:{essentials:'Essencial',professional:'Profissional',complete:'Completo',enterprise:'Empresarial'},tag:'Visão completa',
+ who:{essentials:'Para empresas que estão começando o programa de continuidade.',professional:'Para empresas que precisam ligar os processos críticos às suas aplicações.',complete:'Para uma visão completa, dos processos de negócio à tecnologia por trás deles.',enterprise:'Para grupos com várias empresas ou unidades de negócio.'},
+ ent:['Tudo do plano Completo','Usuários ilimitados','Várias empresas ou unidades do mesmo grupo','Volume de documentos sob consulta','Gerente de conta dedicado e reunião trimestral','Contrato anual','Implantação orçada à parte'],
+ m:{bia:'Análise de Impacto no Negócio (BIA)',aia:'Análise de Impacto em Aplicações (AIA)',tia:'Análise de Impacto em Tecnologia (TIA)',mapping:'Mapeamento de Processos com agente de IA',governance:'Governança de Resiliência',api:'Leitura de Documentos',climate:'Risco Climático',tpr:'Resiliência de Terceiros',drp:'Plano de Recuperação de Desastres (DRP)',exercises:'Exercícios e Testes',training:'Conscientização e Treinamento',incidents:'Gestão de Incidentes e de Crise',aic:'Contingência de IA'},
+ dTitle:'Pague por documento',dLead:'Cada análise criada na Suite é cobrada uma única vez. Atualizar uma análise existente custa 40% menos.',cols:['Documento','Novo','Revisão'],
+ aTitle:'Módulos adicionais',aLead:'Acrescente a qualquer plano só o que precisar. Preço sob consulta.',ask:'Pedir preço',
+ fine:['Os botões enviam o seu pedido e nós confirmamos por e-mail. Nada é cobrado nesta página.','Preços em dólares americanos, por empresa, mais impostos aplicáveis. O trabalho de consultoria, como entrevistas, workshops e redação de planos, é orçado à parte e pode ser combinado com qualquer plano.']},
+es:{title:'Planes y precios',lead:'Elija el plan de su empresa. La suscripción cubre el acceso y el almacenamiento de los datos; cada documento se cobra una sola vez.',back:'Todos los módulos',month:'por mes, por empresa',from:n=>'Desde '+n,year:'por año · precio a consultar',users:n=>'Hasta '+n+' usuarios',docs:'Documentos cobrados aparte (vea abajo)',contract:'Contrato mensual o anual',hire:'Contratar',talk:'Hable con nosotros',
+ names:{essentials:'Esencial',professional:'Profesional',complete:'Completo',enterprise:'Empresarial'},tag:'Visión completa',
+ who:{essentials:'Para empresas que están comenzando su programa de continuidad.',professional:'Para empresas que necesitan vincular sus procesos críticos a sus aplicaciones.',complete:'Para una visión completa, de los procesos de negocio a la tecnología que los sostiene.',enterprise:'Para grupos con varias empresas o unidades de negocio.'},
+ ent:['Todo lo del plan Completo','Usuarios ilimitados','Varias empresas o unidades del mismo grupo','Volumen de documentos a consultar','Gerente de cuenta dedicado y reunión trimestral','Contrato anual','Implementación cotizada por separado'],
+ m:{bia:'Análisis de Impacto al Negocio (BIA)',aia:'Análisis de Impacto en Aplicaciones (AIA)',tia:'Análisis de Impacto Tecnológico (TIA)',mapping:'Mapeo de Procesos con agente de IA',governance:'Gobernanza de Resiliencia',api:'Lectura de Documentos',climate:'Riesgo Climático',tpr:'Resiliencia de Terceros',drp:'Plan de Recuperación ante Desastres (DRP)',exercises:'Ejercicios y Pruebas',training:'Concientización y Capacitación',incidents:'Gestión de Incidentes y Crisis',aic:'Contingencia de IA'},
+ dTitle:'Pague por documento',dLead:'Cada análisis creado en la Suite se cobra una sola vez. Actualizar un análisis existente cuesta un 40% menos.',cols:['Documento','Nuevo','Revisión'],
+ aTitle:'Módulos adicionales',aLead:'Agregue a cualquier plan solo lo que necesite. Precio a consultar.',ask:'Pedir precio',
+ fine:['Los botones envían su solicitud y nosotros la confirmamos por correo. En esta página no se cobra nada.','Precios en dólares estadounidenses, por empresa, más los impuestos aplicables. El trabajo de consultoría, como entrevistas, talleres y redacción de planes, se cotiza por separado y puede combinarse con cualquier plan.']}};
+const LKEY='pr-suite-lang',load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let lang=[new URLSearchParams(location.search).get('lang'),load(LKEY),...(navigator.languages||[navigator.language])].map(x=>String(x||'').slice(0,2).toLowerCase()).find(x=>T[x])||'en';
+const usd=n=>lang==='en'?'$'+n.toLocaleString('en-US'):'US$\u00a0'+n.toLocaleString('de-DE');
+function draw(){
+  const s=T[lang],ask=p=>`request.html?plan=${p}&amp;lang=${lang}`,li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;document.title=s.title+' | Pilot Resilience';
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.getElementById('home').href='./?lang='+lang;
+  document.getElementById('page').innerHTML=`<a class="back" href="./?lang=${lang}">← ${s.back}</a><h1>${s.title}</h1><p>${s.lead}</p>
+  <div class="plans">${PLANS.map(p=>`<section class="plan${p.top?' top':''}"><div class="tag">${p.top?s.tag:''}</div><h3>${s.names[p.id]}</h3>
+    <div class="price">${p.from?s.from(usd(p.from)):usd(p.price)}<small>${p.from?s.year:s.month}</small></div><p>${s.who[p.id]}</p>
+    <ul>${li(p.from?s.ent:[...p.mods.map(m=>s.m[m]),s.users(p.users),s.docs,s.contract])}</ul>
+    <a class="go${p.top?'':' alt'}" href="${ask(p.id)}" aria-label="${p.from?s.talk:s.hire}: ${s.names[p.id]}">${p.from?s.talk:s.hire}</a></section>`).join('')}</div>
+  <p class="fine" style="margin-top:16px">${s.fine[0]}</p>
+  <h2>${s.dTitle}</h2><p>${s.dLead}</p>
+  <div class="tw"><table><thead><tr>${s.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${DOCS.map(([m,a,b])=>`<tr><th scope="row">${s.m[m]}</th><td>${usd(a)}</td><td>${usd(b)}</td></tr>`).join('')}</tbody></table></div>
+  <h2 id="addons">${s.aTitle}</h2><p>${s.aLead}</p><ul class="adds">${li(ADDS.map(m=>s.m[m]))}</ul><a class="go alt solo" href="${ask('addons')}">${s.ask}</a>
+  <p class="fine" style="margin-top:28px">${s.fine[1]}</p>`;
+}
+document.querySelector('.langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch(x){}
+  const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',lang);history.replaceState(null,'',u)}draw()};
+draw();
+if(location.hash==='#addons'){const go=()=>document.getElementById('addons').scrollIntoView();go();document.fonts&&document.fonts.ready.then(go)}
+})();
+</script>
+</body>
+</html>

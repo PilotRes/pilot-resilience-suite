@@ -75,6 +75,10 @@ To try it locally, put the `pk_test_` key in `config.js`, run `python3 -m http.s
 
 Process Mapping is contracted on its own: the BIA does not include it. The BIA, Risk Assessment, TIA, AIA and Climate modules show it as the first item of their start page, with the link when the plan has `mapping` or a button to add it.
 
+## Plans and pricing
+
+The first card, every button to add a module (in the hub and in the modules) and `plans.html#addons` lead to `plans.html`: plans, price per document and additional modules, in the three languages. Prices are in `PLANS` and `DOCS` of that file (and the starting price in `planFrom` of `index.html`). Nothing is charged there: the buttons open `request.html?plan=<code>`, which fills in the plan.
+
 ## Service status
 
 Below the cards, everyone sees the status of the access (sign-in) and of each module. The access is checked every minute; the modules when the page opens and with **Check again**, so an open page does not keep them awake. Pilot Resilience accounts also see whether each module's daily security copy is up to date (`backup` in `/health`). When the Incidents module says `contingency: true` in `/health`, the hub shows a link straight to it.

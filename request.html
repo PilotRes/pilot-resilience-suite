@@ -111,10 +111,16 @@ function draw(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=s[e.dataset.t]});
   document.querySelectorAll('[data-s]').forEach(e=>{e.textContent=s.svc[e.dataset.s]});
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
-  f.size.options[0].textContent=s.pick;$('home').href='./?lang='+lang;
+  fillPlan();f.size.options[0].textContent=s.pick;$('home').href='./?lang='+lang;
   $('send').disabled=busy;if(busy)$('send').textContent=s.sending;
   $('err').hidden=!err;$('err').textContent=err?s[err]:'';
 }
+// Coming from plans.html (?plan=): the plan and its services come filled in, and the person can change both.
+const PLAN={essentials:[['Essentials','Essencial','Esencial'],['continuity']],professional:[['Professional','Profissional','Profesional'],['continuity','technology']],complete:[['Complete','Completo','Completo'],['continuity','technology']],enterprise:[['Enterprise','Empresarial','Empresarial'],['continuity','technology']],addons:[['Additional modules: ','Módulos adicionais: ','Módulos adicionales: '],[]]};
+const plan=PLAN[new URLSearchParams(location.search).get('plan')],planText=()=>{const n=plan[0][['en','pt','es'].indexOf(lang)];return n.endsWith(' ')?n:({en:'Plan: ',pt:'Plano: ',es:'Plan: '})[lang]+n};
+let filled='';
+function fillPlan(){if(plan&&f.message.value===filled)f.message.value=filled=planText()}
+if(plan)plan[1].forEach(v=>{f.querySelector(`[name=services][value=${v}]`).checked=true});
 document.querySelector('.langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch(x){}draw()};
 f.onsubmit=async e=>{
   e.preventDefault();if(busy)return;
