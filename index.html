@@ -32,12 +32,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .ghost:hover{border-color:var(--teal)}
 
 .hero{background:var(--deep);color:var(--mist);padding:28px 0 120px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 .hero p{color:#BFD7D8;max-width:34em;font-size:17px;margin:16px 0 0}
 .org{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#BFD7D8;font-size:14px}
 .org input{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid #2E6474;background:var(--deeper);color:var(--mist);padding:0 14px;width:min(320px,100%)}
 .flow svg{width:100%;height:auto;display:block}
+@media(max-width:1100px){.flow{width:100%;max-width:440px;justify-self:center}}
 .oid{font:12.5px ui-monospace,Menlo,monospace;color:#8FB3B6;flex-basis:100%;overflow-wrap:anywhere}
 
 .mods{margin-top:-84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
@@ -100,7 +101,7 @@ dialog small{color:var(--sub);font-weight:400}
 .row{display:flex;justify-content:flex-end;gap:8px}
 .sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.flow{order:-1;max-width:460px}.hero{padding-bottom:110px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.flow{order:-1}.hero{padding-bottom:110px}}
 .sig{display:none}
 @media(prefers-reduced-motion:no-preference){.sig{display:inline;stroke-dasharray:7 110;stroke-dashoffset:7;animation:sig 3.3s linear infinite}@keyframes sig{to{stroke-dashoffset:-110}}}
 </style>
@@ -144,25 +145,7 @@ dialog small{color:var(--sub);font-weight:400}
       <div class="org" id="orgTyped"><label for="org" data-t="company">Company</label><input id="org" maxlength="150" placeholder="Your company name" autocomplete="organization"><span id="orgIdShow" class="oid"></span></div>
     </div>
     <figure class="flow" style="margin:0">
-      <svg id="flowSvg" viewBox="0 14 560 292" role="img" aria-label="Documents go through Document Reading, which feeds Business, Technology and Application Impact Analysis">
-        <!-- Documents, the layers of a neural network, and the three analyses. -->
-        <path fill="none" stroke="#2E6474" stroke-width="1" d="M62 60L150 45M62 60L150 115M62 60L150 185M62 60L150 255M62 150L150 45M62 150L150 115M62 150L150 185M62 150L150 255M62 240L150 45M62 240L150 115M62 240L150 185M62 240L150 255M150 45L215 30M150 45L215 90M150 45L215 150M150 45L215 210M150 45L215 270M150 115L215 30M150 115L215 90M150 115L215 150M150 115L215 210M150 115L215 270M150 185L215 30M150 185L215 90M150 185L215 150M150 185L215 210M150 185L215 270M150 255L215 30M150 255L215 90M150 255L215 150M150 255L215 210M150 255L215 270M215 30L280 45M215 30L280 115M215 30L280 185M215 30L280 255M215 90L280 45M215 90L280 115M215 90L280 185M215 90L280 255M215 150L280 45M215 150L280 115M215 150L280 185M215 150L280 255M215 210L280 45M215 210L280 115M215 210L280 185M215 210L280 255M215 270L280 45M215 270L280 115M215 270L280 185M215 270L280 255M280 45L380 60M280 45L380 150M280 45L380 240M280 115L380 60M280 115L380 150M280 115L380 240M280 185L380 60M280 185L380 150M280 185L380 240M280 255L380 60M280 255L380 150M280 255L380 240"/>
-        <g fill="none" stroke="#2BB3A3" stroke-width="2" opacity=".55"><path d="M62 60L150 115L215 150L280 45L380 60"/><path d="M62 150L150 185L215 90L280 185L380 150"/><path d="M62 240L150 255L215 210L280 255L380 240"/></g>
-        <g fill="none" stroke="#F2A541" stroke-width="3" stroke-linecap="round"><path class="sig" style="animation-delay:0s" pathLength="100" d="M62 60L150 115L215 150L280 45L380 60"/><path class="sig" style="animation-delay:-1.1s" pathLength="100" d="M62 150L150 185L215 90L280 185L380 150"/><path class="sig" style="animation-delay:-2.2s" pathLength="100" d="M62 240L150 255L215 210L280 255L380 240"/></g>
-        <g fill="#0F3D4C" stroke="#2BB3A3" stroke-width="2"><circle cx="150" cy="45" r="6"/><circle cx="150" cy="115" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="150" cy="185" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="150" cy="255" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="215" cy="30" r="6"/><circle cx="215" cy="90" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="215" cy="150" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="215" cy="210" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="215" cy="270" r="6"/><circle cx="280" cy="45" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="280" cy="115" r="6"/><circle cx="280" cy="185" r="8" fill="#F2A541" stroke="#F2A541"/><circle cx="280" cy="255" r="8" fill="#F2A541" stroke="#F2A541"/></g>
-        <g transform="translate(22 35)"><rect width="40" height="50" rx="5" fill="#fff" stroke="#A9C4C6"/><g stroke="#2BB3A3" stroke-width="3" stroke-linecap="round"><path d="M9 15h22M9 25h22M9 35h13"/></g></g><g transform="translate(22 125)"><rect width="40" height="50" rx="5" fill="#fff" stroke="#A9C4C6"/><g stroke="#A9C4C6" stroke-width="3" stroke-linecap="round"><path d="M9 15h22M9 25h22M9 35h13"/></g></g><g transform="translate(22 215)"><rect width="40" height="50" rx="5" fill="#fff" stroke="#A9C4C6"/><g stroke="#F2A541" stroke-width="3" stroke-linecap="round"><path d="M9 15h22M9 25h22M9 35h13"/></g></g>
-        <g font-family="Inter" font-size="13" fill="#BFD7D8" text-anchor="middle"><text x="57" y="298" data-t="svgDocs">Your documents</text><text x="215" y="298" data-t="svgAnalyze">Analyze</text></g>
-        <g font-family="Manrope" font-weight="800" font-size="15" text-anchor="middle">
-          <rect x="380" y="38" width="80" height="44" rx="10" fill="#2BB3A3"/><text x="420" y="65" fill="#062A2A">BIA</text>
-          <rect x="380" y="128" width="80" height="44" rx="10" fill="#0B2A33" stroke="#2BB3A3"/><text x="420" y="155" fill="#EAF4F3">TIA</text>
-          <rect x="380" y="218" width="80" height="44" rx="10" fill="#0B2A33" stroke="#2BB3A3"/><text x="420" y="245" fill="#EAF4F3">AIA</text>
-        </g>
-        <g font-family="Inter" font-size="11.5" fill="#BFD7D8">
-          <text x="470" y="57" data-t="svgB1">Business</text><text x="470" y="72" data-t="svgB2">processes</text>
-          <text x="470" y="147" data-t="svgT1">Technology</text><text x="470" y="162" data-t="svgT2">assets</text>
-          <text x="470" y="237" data-t="svgA1">Applications</text><text x="470" y="252" data-t="svgA2">and data</text>
-        </g>
-      </svg>
+      <svg id="flowSvg" role="img"></svg>
     </figure>
   </div>
 </section>
@@ -203,8 +186,8 @@ en:{copy:{ok:'Security copy up to date',late:'Security copy LATE',off:'Security 
  connections:'Connections',h1:'One place to start your resilience program.',
  intro:'Define the governance, connect your company documents, then run the impact analyses in order. Each module is its own system; this screen links them and passes along who you are.',
  company:'Company',companyPh:'Your company name',companyId:'Company ID',
- svgLabel:'Documents go through Document Reading, which feeds Business, Technology and Application Impact Analysis',
- svgDocs:'Your documents',svgAnalyze:'Analyze',svgB1:'Business',svgB2:'processes',svgT1:'Technology',svgT2:'assets',svgA1:'Applications',svgA2:'and data',
+ svgLabel:'What the company already has (documents, risk assessment, process mapping and governance) is analyzed and feeds the BIA, TIA and AIA, which connect to the BCP, the DRP and third parties, and then to training, incident management and exercises',
+ svgDocs:'Your documents',svgAnalyze:'Analyze',svgIn:['Risk|assessment', 'Process|mapping', 'Governance'],svgPlan:['BCP', 'DRP', 'Third|parties'],svgAct:['Training', 'Incident|management', 'Exercises'],
  howTitle:'Each step builds on the one before it.',
  howLead:'Governance sets the rules. Document Reading finds what the company already has. The BIA decides what matters. The technology and application analyses check whether the systems underneath can meet those targets.',
  note:'Each module opens with <code>?org=&lt;company ID&gt;&amp;org_name=&lt;company name&gt;&amp;lang=&lt;language&gt;</code>, as the shared data spec sets out. Addresses you change and the company ID are kept in this browser only. The status badge checks each module’s <code>/health</code> address when this page opens; a module on a free hosting plan can take up to a minute to wake up.',
@@ -233,8 +216,8 @@ pt:{copy:{ok:'Cópia de segurança em dia',late:'Cópia de segurança ATRASADA',
  connections:'Conexões',h1:'Um só lugar para começar seu programa de resiliência.',
  intro:'Defina a governança, conecte os documentos da sua empresa e faça as análises de impacto em ordem. Cada módulo é um sistema próprio; esta tela liga todos eles e informa quem você é.',
  company:'Empresa',companyPh:'Nome da sua empresa',companyId:'ID da empresa',
- svgLabel:'Os documentos passam pela Leitura de Documentos, que alimenta as análises de impacto no negócio, em tecnologia e em aplicações',
- svgDocs:'Seus documentos',svgAnalyze:'Analisar',svgB1:'Processos',svgB2:'de negócio',svgT1:'Ativos de',svgT2:'tecnologia',svgA1:'Aplicações',svgA2:'e dados',
+ svgLabel:'O que a empresa já tem (documentos, avaliação de riscos, mapeamento de processos e governança) é analisado e alimenta a BIA, a TIA e a AIA, que se ligam ao BCP, ao DRP e aos terceiros e, depois, a treinamento, gestão de incidentes e exercícios',
+ svgDocs:'Seus documentos',svgAnalyze:'Analisar',svgIn:['Avaliação|de riscos', 'Mapeamento|de processos', 'Governança'],svgPlan:['BCP', 'DRP', 'Terceiros'],svgAct:['Treinamento', 'Gestão de|incidentes', 'Exercícios'],
  howTitle:'Cada etapa se apoia na anterior.',
  howLead:'A governança define as regras. A Leitura de Documentos encontra o que a empresa já tem. A BIA define o que importa. As análises de tecnologia e de aplicações verificam se os sistemas por trás conseguem cumprir essas metas.',
  note:'Cada módulo abre com <code>?org=&lt;ID da empresa&gt;&amp;org_name=&lt;nome da empresa&gt;&amp;lang=&lt;idioma&gt;</code>, conforme a especificação de dados compartilhados. Os endereços que você alterar e o ID da empresa ficam guardados apenas neste navegador. O selo de status consulta o endereço <code>/health</code> de cada módulo quando esta página abre; um módulo em plano de hospedagem gratuito pode levar até um minuto para acordar.',
@@ -263,8 +246,8 @@ es:{copy:{ok:'Copia de seguridad al día',late:'Copia de seguridad ATRASADA',off
  connections:'Conexiones',h1:'Un solo lugar para iniciar su programa de resiliencia.',
  intro:'Defina la gobernanza, conecte los documentos de su empresa y realice los análisis de impacto en orden. Cada módulo es un sistema propio; esta pantalla los conecta e informa quién es usted.',
  company:'Empresa',companyPh:'Nombre de su empresa',companyId:'ID de la empresa',
- svgLabel:'Los documentos pasan por la Lectura de Documentos, que alimenta los análisis de impacto al negocio, tecnológico y en aplicaciones',
- svgDocs:'Sus documentos',svgAnalyze:'Analizar',svgB1:'Procesos',svgB2:'de negocio',svgT1:'Activos',svgT2:'tecnológicos',svgA1:'Aplicaciones',svgA2:'y datos',
+ svgLabel:'Lo que la empresa ya tiene (documentos, evaluación de riesgos, mapeo de procesos y gobernanza) se analiza y alimenta el BIA, el TIA y el AIA, que se conectan con el BCP, el DRP y los terceros y, después, con capacitación, gestión de incidentes y ejercicios',
+ svgDocs:'Sus documentos',svgAnalyze:'Analizar',svgIn:['Evaluación|de riesgos', 'Mapeo de|procesos', 'Gobernanza'],svgPlan:['BCP', 'DRP', 'Terceros'],svgAct:['Capacitación', 'Gestión de|incidentes', 'Ejercicios'],
  howTitle:'Cada paso se apoya en el anterior.',
  howLead:'La gobernanza define las reglas. La Lectura de Documentos encuentra lo que la empresa ya tiene. El BIA define lo que importa. Los análisis de tecnología y de aplicaciones verifican si los sistemas que los sostienen pueden cumplir esas metas.',
  note:'Cada módulo se abre con <code>?org=&lt;ID de la empresa&gt;&amp;org_name=&lt;nombre de la empresa&gt;&amp;lang=&lt;idioma&gt;</code>, según la especificación de datos compartidos. Las direcciones que cambie y el ID de la empresa se guardan solo en este navegador. La insignia de estado consulta la dirección <code>/health</code> de cada módulo al abrir esta página; un módulo en un plan de alojamiento gratuito puede tardar hasta un minuto en activarse.',
@@ -407,9 +390,36 @@ function applyStatic(){
   document.querySelectorAll('[data-t]').forEach(el=>{const v=s[el.dataset.t];if(v!=null)el.textContent=v});
   document.querySelectorAll('[data-h]').forEach(el=>{const v=s[el.dataset.h];if(v!=null)el.innerHTML=v});
   org.placeholder=s.companyPh;
-  $('flowSvg').setAttribute('aria-label',s.svgLabel);
+  drawFlow();
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
 }
+// Image at the top: documents, a neural network, the three analyses, the plans and what keeps them alive.
+// Left to right on wide screens, top to bottom on narrow ones, where the names would be too small to read.
+const NARROW=matchMedia('(max-width:1100px)');
+function drawFlow(){
+  const s=t(),v=NARROW.matches,svg=$('flowSvg'),MID=v?[57,170,283]:[62,150,238];
+  // rank: position along the flow; lane: position across it
+  const at=(rank,lane)=>v?[lane,rank]:[rank,lane],spread=(n,a,b)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+  const [IN,L1,L2,L3,AN,PL,AC]=v?[48,128,170,212,276,350,424]:[52,150,200,250,335,460,610];
+  const four=v?spread(4,40,300):spread(4,42,258),five=v?spread(5,22,318):spread(5,28,272);
+  const cols=[[IN,MID],[L1,four],[L2,five],[L3,four],[AN,MID],[PL,MID],[AC,MID]].map(([r,l])=>l.map(x=>at(r,x)));
+  const routes=[[0,1,2,0,0,0,0],[1,2,1,2,1,1,1],[2,3,3,3,2,2,2]].map(r=>r.map((k,c)=>cols[c][k]));
+  const d=p=>'M'+p.map(q=>q.join(' ')).join('L'),on=new Set(routes.flat().map(String));
+  const links=cols.slice(1).map((c,i)=>cols[i].flatMap(a=>c.map(b=>d([a,b]))).join('')).join('');
+  const text=(x,y,w,fill,size=12.5)=>{const l=w.split('|');return l.map((k,i)=>`<text x="${x}" y="${y+4.5+(i-(l.length-1)/2)*14.5}" font-size="${size}" fill="${fill}">${k}</text>`).join('')};
+  const box=(c,names,w,h,fill,line,ink,size)=>cols[c].map(([x,y],i)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="9" fill="${fill(i)}" stroke="${line}"/>`+text(x,y,names[i],ink(i),size)).join('');
+  const sheet=([x,y],i)=>`<path d="M${x-50} ${y-24}h86l14 14v34h-100z" fill="#fff" stroke="#A9C4C6" stroke-linejoin="round"/><path d="M${x+36} ${y-24}v14h14" fill="#D7EFEC" stroke="#A9C4C6" stroke-linejoin="round"/>`+text(x,y+2,s.svgIn[i],'#0B2A33');
+  const cap=(x,y,w)=>`<text x="${x}" y="${y}" font-size="13" font-weight="500" fill="#BFD7D8">${w}</text>`;
+  svg.setAttribute('viewBox',v?'0 0 340 452':'-6 14 686 296');svg.setAttribute('aria-label',s.svgLabel);
+  svg.innerHTML=`<path fill="none" stroke="#2E6474" d="${links}"/>
+    <path fill="none" stroke="#2BB3A3" stroke-width="2" opacity=".6" d="${routes.map(d).join('')}"/>
+    <g fill="none" stroke="#F2A541" stroke-width="3" stroke-linecap="round">${routes.map((r,i)=>`<path class="sig" style="animation-delay:${-i*1.5}s" pathLength="100" d="${d(r)}"/>`).join('')}</g>
+    <g fill="#0F3D4C" stroke="#2BB3A3" stroke-width="2">${cols.slice(1,4).flat().map(p=>on.has(String(p))?`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#F2A541" stroke="#F2A541"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</g>
+    <g font-family="Inter" font-weight="600" text-anchor="middle">${cols[0].map(sheet).join('')}
+    ${box(4,['BIA','TIA','AIA'],v?80:66,42,()=>'#2BB3A3','#2BB3A3',()=>'#062A2A',15)}${box(5,s.svgPlan,v?88:82,42,()=>'#0B2A33','#2BB3A3',()=>'#EAF4F3')}${box(6,s.svgAct,v?102:116,42,()=>'#0B2A33','#F2A541',()=>'#EAF4F3')}
+    ${v?cap(170,14,s.svgDocs)+`<rect x="130" y="85" width="80" height="24" rx="12" fill="#0F3D4C"/>`+cap(170,102,s.svgAnalyze):cap(52,304,s.svgDocs)+cap(200,304,s.svgAnalyze)}</g>`;
+}
+NARROW.addEventListener('change',drawFlow);
 function render(){
   const s=t();renderStatus();
   const shut=LOGIN&&auth.state!=='in';document.documentElement.classList.toggle('shut',shut);
